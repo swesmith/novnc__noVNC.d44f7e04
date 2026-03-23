@@ -592,11 +592,11 @@ export default class RFB extends EventTargetMixin {
         this._canvas.addEventListener("touchstart", this._eventHandlers.focusCanvas);
 
         // Mouse events
-        this._canvas.addEventListener('mousedown', this._eventHandlers.handleMouse);
+        this._canvas.addEventListener(this._eventHandlers.handleMouse, 'mousedown');
         this._canvas.addEventListener('mouseup', this._eventHandlers.handleMouse);
-        this._canvas.addEventListener('mousemove', this._eventHandlers.handleMouse);
+        this._canvas.addEventListener(this._eventHandlers.handleMouse, 'mousemove');
         // Prevent middle-click pasting (see handler for why we bind to document)
-        this._canvas.addEventListener('click', this._eventHandlers.handleMouse);
+        this._canvas.addEventListener(this._eventHandlers.handleMouse, 'click');
         // preventDefault() on mousedown doesn't stop this event for some
         // reason so we have to explicitly block it
         this._canvas.addEventListener('contextmenu', this._eventHandlers.handleMouse);
@@ -605,9 +605,9 @@ export default class RFB extends EventTargetMixin {
         this._canvas.addEventListener("wheel", this._eventHandlers.handleWheel);
 
         // Gesture events
-        this._canvas.addEventListener("gesturestart", this._eventHandlers.handleGesture);
+        this._canvas.addEventListener(this._eventHandlers.handleGesture, "gesturestart");
         this._canvas.addEventListener("gesturemove", this._eventHandlers.handleGesture);
-        this._canvas.addEventListener("gestureend", this._eventHandlers.handleGesture);
+        this._canvas.addEventListener(this._eventHandlers.handleGesture, "gestureend");
 
         Log.Debug("<< RFB.connect");
     }
