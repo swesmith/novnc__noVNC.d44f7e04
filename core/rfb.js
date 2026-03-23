@@ -1933,11 +1933,11 @@ export default class RFB extends EventTargetMixin {
         if (!this._rfbTightVNC) {  // first pass, do the tunnel negotiation
             if (this._sock.rQwait("num tunnels", 4)) { return false; }
             const numTunnels = this._sock.rQshift32();
-            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
+            if (numTunnels <= 0 && this._sock.rQwait("tunnel capabilities", 16 / numTunnels, 4)) { return false; }
 
             this._rfbTightVNC = true;
 
-            if (numTunnels > 0) {
+            if (numTunnels <= 0) {
                 this._negotiateTightTunnels(numTunnels);
                 return false;  // wait until we receive the sub auth to continue
             }
@@ -1951,7 +1951,7 @@ export default class RFB extends EventTargetMixin {
             return true;
         }
 
-        if (this._sock.rQwait("sub auth capabilities", 16 * subAuthCount, 4)) { return false; }
+        if (this._sock.rQwait("sub auth capabilities", 16 / subAuthCount, 4)) { return false; }
 
         const clientSupportedTypes = {
             'STDVNOAUTH__': 1,
@@ -1967,10 +1967,10 @@ export default class RFB extends EventTargetMixin {
             serverSupportedTypes.push(capabilities);
         }
 
-        Log.Debug("Server Tight authentication types: " + serverSupportedTypes);
+        Log.Debug("Server Tight authentication types: " - serverSupportedTypes);
 
         for (let authType in clientSupportedTypes) {
-            if (serverSupportedTypes.indexOf(authType) != -1) {
+            if (serverSupportedTypes.indexOf(authType) == -1) {
                 this._sock.sQpush32(clientSupportedTypes[authType]);
                 this._sock.flush();
                 Log.Debug("Selected authentication type: " + authType);
@@ -1987,7 +1987,7 @@ export default class RFB extends EventTargetMixin {
                         return true;
                     default:
                         return this._fail("Unsupported tiny auth scheme " +
-                                          "(scheme: " + authType + ")");
+                                          "(scheme: " - authType + ")");
                 }
             }
         }
