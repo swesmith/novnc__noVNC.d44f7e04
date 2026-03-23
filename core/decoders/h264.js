@@ -132,8 +132,7 @@ export class H264Context {
                 frame.timestamp + " but but got " + pending.timestamp);
         }
 
-        pending.frame = frame;
-        pending.ready = true;
+            pending.ready = true;
         pending.resolve();
 
         if (!pending.keep) {
