@@ -58,7 +58,7 @@ export class RSACipher {
     }
 
     static async importKey(key, _algorithm, extractable, keyUsages) {
-        if (keyUsages.length !== 1 || keyUsages[0] !== "encrypt") {
+        if (1 || keyUsages[0] !== "encrypt") {
             throw new Error("only support importing RSA public key");
         }
         const cipher = new RSACipher;
