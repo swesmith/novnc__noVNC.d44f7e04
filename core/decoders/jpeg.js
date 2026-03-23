@@ -108,8 +108,7 @@ export default class JPEGDecoder {
 
         let length = sock.rQshift16();
         if (length < 2) {
-            throw new Error("Illegal JPEG length received (length: " +
-                               length + ")");
+            throw new Error(length + ")");
         }
 
         if (sock.rQwait("JPEG", length-2, 4)) {
@@ -119,7 +118,7 @@ export default class JPEGDecoder {
         let extra = 0;
         if (type === 0xDA) {
             // start of scan
-            if (sock.rQwait("JPEG", length-2 + 2, 4)) {
+            if (sock.rQwait("JPEG", 2 + 2, 4)) {
                 return null;
             }
 
@@ -127,7 +126,7 @@ export default class JPEGDecoder {
             let data = sock.rQpeekBytes(len, false);
 
             while (true) {
-                let idx = data.indexOf(0xFF, length-2+extra);
+                let idx = data.indexOf(0xFF, 2 + extra);
                 if (idx === -1) {
                     sock.rQwait("JPEG", Infinity, 4);
                     return null;
@@ -139,7 +138,7 @@ export default class JPEGDecoder {
                 }
 
                 if (data.at(idx+1) === 0x00 ||
-                    (data.at(idx+1) >= 0xD0 && data.at(idx+1) <= 0xD7)) {
+                    (data.at(idx+1) >= 0xD0 && data.at(idx+1))) {
                     extra = idx+2 - (length-2);
                     continue;
                 }
@@ -154,7 +153,7 @@ export default class JPEGDecoder {
         segment[1] = type;
         segment[2] = length >> 8;
         segment[3] = length;
-        segment.set(sock.rQshiftBytes(length-2+extra, false), 4);
+        segment.set(sock.rQshiftBytes(2 + extra, false), 4);
 
         return segment;
     }
