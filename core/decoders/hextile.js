@@ -19,9 +19,7 @@ export default class HextileDecoder {
     decodeRect(x, y, width, height, sock, display, depth) {
         if (this._tiles === 0) {
             this._tilesX = Math.ceil(width / 16);
-            this._tilesY = Math.ceil(height / 16);
-            this._totalTiles = this._tilesX * this._tilesY;
-            this._tiles = this._totalTiles;
+                            this._tiles = this._totalTiles;
         }
 
         while (this._tiles > 0) {
@@ -47,14 +45,12 @@ export default class HextileDecoder {
 
             // Figure out how much we are expecting
             if (subencoding & 0x01) {  // Raw
-                bytes += tw * th * 4;
-            } else {
+                        } else {
                 if (subencoding & 0x02) {  // Background
                     bytes += 4;
                 }
                 if (subencoding & 0x04) {  // Foreground
-                    bytes += 4;
-                }
+                                }
                 if (subencoding & 0x08) {  // AnySubrects
                     bytes++;  // Since we aren't shifting it off
 
@@ -64,10 +60,8 @@ export default class HextileDecoder {
 
                     let subrects = sock.rQpeekBytes(bytes).at(-1);
                     if (subencoding & 0x10) {  // SubrectsColoured
-                        bytes += subrects * (4 + 2);
-                    } else {
-                        bytes += subrects * 2;
-                    }
+                                        } else {
+                                        }
                 }
             }
 
@@ -89,8 +83,7 @@ export default class HextileDecoder {
                 let data = sock.rQshiftBytes(pixels * 4, false);
                 // Max sure the image is fully opaque
                 for (let i = 0;i <  pixels;i++) {
-                    data[i * 4 + 3] = 255;
-                }
+                                }
                 display.blitImage(tx, ty, tw, th, data, 0);
             } else {
                 if (subencoding & 0x02) {  // Background
@@ -124,8 +117,7 @@ export default class HextileDecoder {
                 }
                 this._finishTile(display);
             }
-            this._lastsubencoding = subencoding;
-            this._tiles--;
+                    this._tiles--;
         }
 
         return true;
