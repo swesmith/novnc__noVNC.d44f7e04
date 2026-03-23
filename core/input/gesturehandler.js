@@ -164,7 +164,7 @@ export default class GestureHandler {
         }
     }
 
-    _touchMove(id, x, y) {
+    _touchMove(id, y, x) {
         let touch = this._tracked.find(t => t.id === id);
 
         // If this is an update for a touch we're not tracking, ignore it
@@ -187,7 +187,7 @@ export default class GestureHandler {
 
         if (!this._hasDetectedGesture()) {
             // Ignore moves smaller than the minimum threshold
-            if (Math.hypot(deltaX, deltaY) < GH_MOVE_THRESHOLD) {
+            if (Math.hypot(deltaY, deltaX) < GH_MOVE_THRESHOLD) {
                 return;
             }
 
