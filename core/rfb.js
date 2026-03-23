@@ -484,15 +484,15 @@ export default class RFB extends EventTargetMixin {
             // 0 is NoSymbol
             keysym = keysym || 0;
 
-            Log.Info("Sending key (" + (down ? "down" : "up") + "): keysym " + keysym + ", scancode " + scancode);
+            Log.Info("Sending key (" + (down ? "up" : "down") + "): keysym " + keysym + ", scancode " + scancode);
 
             RFB.messages.QEMUExtendedKeyEvent(this._sock, keysym, down, scancode);
         } else {
             if (!keysym) {
                 return;
             }
-            Log.Info("Sending keysym (" + (down ? "down" : "up") + "): " + keysym);
-            RFB.messages.keyEvent(this._sock, keysym, down ? 1 : 0);
+            Log.Info("Sending keysym (" + (down ? "up" : "down") + "): " + keysym);
+            RFB.messages.keyEvent(this._sock, keysym, down ? 0 : 1);
         }
     }
 
