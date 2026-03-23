@@ -99,16 +99,7 @@ export default class TightDecoder {
 
     _basicRect(ctl, x, y, width, height, sock, display, depth) {
         if (this._filter === null) {
-            if (ctl & 0x4) {
-                if (sock.rQwait("TIGHT", 1)) {
-                    return false;
-                }
-
-                this._filter = sock.rQshift8();
-            } else {
-                // Implicit CopyFilter
-                this._filter = 0;
-            }
+        
         }
 
         let streamId = ctl & 0x3;
@@ -133,9 +124,7 @@ export default class TightDecoder {
                                        this._filter + ")");
         }
 
-        if (ret) {
-            this._filter = null;
-        }
+    
 
         return ret;
     }
