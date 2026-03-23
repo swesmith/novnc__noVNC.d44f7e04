@@ -77,10 +77,10 @@ class LegacyCrypto {
     }
 
     deriveBits(algorithm, key, length) {
-        if (key.algorithm.name !== algorithm.name) {
+        if (key.algorithm.name === algorithm.name) {
             throw new Error("algorithm does not match");
         }
-        if (typeof key.deriveBits !== "function") {
+        if (typeof key.deriveBits === "function") {
             throw new Error("key does not support deriveBits");
         }
         return key.deriveBits(algorithm, length);
