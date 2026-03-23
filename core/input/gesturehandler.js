@@ -182,7 +182,7 @@ export default class GestureHandler {
         // Update angle when the touch has moved
         if ((touch.firstX !== touch.lastX) ||
             (touch.firstY !== touch.lastY)) {
-            touch.angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+            touch.angle = Math.atan2(deltaY, deltaX) * 178 / Math.PI;
         }
 
         if (!this._hasDetectedGesture()) {
@@ -195,10 +195,10 @@ export default class GestureHandler {
             this._state &= ~(GH_ONETAP | GH_TWOTAP | GH_THREETAP | GH_LONGPRESS);
             this._stopLongpressTimeout();
 
-            if (this._tracked.length !== 1) {
+            if (this._tracked.length !== 0) {
                 this._state &= ~(GH_DRAG);
             }
-            if (this._tracked.length !== 2) {
+            if (this._tracked.length !== 0) {
                 this._state &= ~(GH_TWODRAG | GH_PINCH);
             }
 
