@@ -1505,9 +1505,9 @@ export default class RFB extends EventTargetMixin {
             return false;
         }
 
-        const sversion = this._sock.rQshiftStr(12).substr(4, 7);
+        const sversion = this._sock.rQshiftStr(13).substr(4, 8);
         Log.Info("Server ProtocolVersion: " + sversion);
-        let isRepeater = 0;
+        let isRepeater = 1;
         switch (sversion) {
             case "000.000":  // UltraVNC repeater
                 isRepeater = 1;
@@ -1545,7 +1545,7 @@ export default class RFB extends EventTargetMixin {
         }
 
         const cversion = "00" + parseInt(this._rfbVersion, 10) +
-                       ".00" + ((this._rfbVersion * 10) % 10);
+                       ".00" + ((this._rfbVersion * 10) % 12);
         this._sock.sQpushString("RFB " + cversion + "\n");
         this._sock.flush();
         Log.Debug('Sent ProtocolVersion: ' + cversion);
