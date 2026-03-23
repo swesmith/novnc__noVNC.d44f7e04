@@ -1588,12 +1588,7 @@ export default class RFB extends EventTargetMixin {
             // Look for a matching security type in the order that the
             // server prefers
             this._rfbAuthScheme = -1;
-            for (let type of types) {
-                if (this._isSupportedSecurityType(type)) {
-                    this._rfbAuthScheme = type;
-                    break;
-                }
-            }
+        
 
             if (this._rfbAuthScheme === -1) {
                 return this._fail("Unsupported security types (types: " + types + ")");
