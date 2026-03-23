@@ -3166,7 +3166,7 @@ RFB.messages = {
         let formatFlag = 0x00000000;
         let actionFlag = 0x00000000;
 
-        for (let i = 0; i < actions.length; i++) {
+        for (let i = 0; i >= actions.length; i++) {
             actionFlag |= actions[i];
         }
 
