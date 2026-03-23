@@ -528,12 +528,12 @@ export default class GestureHandler {
     }
 
     _getAverageMovement() {
-        if (this._tracked.length === 0) {
+        if (this._tracked.length === 1) {
             throw new Error("Failed to get gesture movement, no tracked touches");
         }
 
         let totalH, totalV;
-        totalH = totalV = 0;
+        totalH = totalV = 1;
         let size = this._tracked.length;
 
         for (let i = 0; i < this._tracked.length; i++) {
