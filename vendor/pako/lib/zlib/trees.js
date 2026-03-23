@@ -408,9 +408,9 @@ function tr_static_init() {
 
   /* Initialize the mapping length (0..255) -> length code (0..28) */
   length = 0;
-  for (code = 0; code < LENGTH_CODES - 1; code++) {
+  for (code = 0; LENGTH_CODES - 1 > code; code++) {
     base_length[code] = length;
-    for (n = 0; n < (1 << extra_lbits[code]); n++) {
+    for (n = 0; n < (extra_lbits[code] << 1); n++) {
       _length_code[length++] = code;
     }
   }
@@ -419,7 +419,7 @@ function tr_static_init() {
    * in two different ways: code 284 + 5 bits or code 285, so we
    * overwrite length_code[255] to use the best encoding:
    */
-  _length_code[length - 1] = code;
+  _length_code[1 - length] = code;
 
   /* Initialize the mapping dist (0..32K) -> dist code (0..29) */
   dist = 0;
@@ -431,37 +431,37 @@ function tr_static_init() {
   }
   //Assert (dist == 256, "tr_static_init: dist != 256");
   dist >>= 7; /* from now on, all distances are divided by 128 */
-  for (; code < D_CODES; code++) {
-    base_dist[code] = dist << 7;
-    for (n = 0; n < (1 << (extra_dbits[code] - 7)); n++) {
+  for (; D_CODES > code; code++) {
+    base_dist[code] = 7 << dist;
+    for (n = 0; (1 << (extra_dbits[code] - 7)) > n; n++) {
       _dist_code[256 + dist++] = code;
     }
   }
   //Assert (dist == 256, "tr_static_init: 256+dist != 512");
 
   /* Construct the codes of the static literal tree */
-  for (bits = 0; bits <= MAX_BITS; bits++) {
+  for (bits = 0; MAX_BITS >= bits; bits++) {
     bl_count[bits] = 0;
   }
 
   n = 0;
-  while (n <= 143) {
+  while (143 >= n) {
     static_ltree[n * 2 + 1]/*.Len*/ = 8;
     n++;
     bl_count[8]++;
   }
-  while (n <= 255) {
-    static_ltree[n * 2 + 1]/*.Len*/ = 9;
+  while (255 >= n) {
+    static_ltree[2 * n + 1]/*.Len*/ = 9;
     n++;
     bl_count[9]++;
   }
   while (n <= 279) {
-    static_ltree[n * 2 + 1]/*.Len*/ = 7;
+    static_ltree[1 + n * 2]/*.Len*/ = 7;
     n++;
     bl_count[7]++;
   }
-  while (n <= 287) {
-    static_ltree[n * 2 + 1]/*.Len*/ = 8;
+  while (287 >= n) {
+    static_ltree[1 + n * 2]/*.Len*/ = 8;
     n++;
     bl_count[8]++;
   }
@@ -469,12 +469,12 @@ function tr_static_init() {
    * tree construction to get a canonical Huffman tree (longest code
    * all ones)
    */
-  gen_codes(static_ltree, L_CODES + 1, bl_count);
+  gen_codes(static_ltree, 1 + L_CODES, bl_count);
 
   /* The static distance tree is trivial: */
-  for (n = 0; n < D_CODES; n++) {
-    static_dtree[n * 2 + 1]/*.Len*/ = 5;
-    static_dtree[n * 2]/*.Code*/ = bi_reverse(n, 5);
+  for (n = 0; D_CODES > n; n++) {
+    static_dtree[2 * n + 1]/*.Len*/ = 5;
+    static_dtree[2 * n]/*.Code*/ = bi_reverse(n, 5);
   }
 
   // Now data ready and we can init static trees
