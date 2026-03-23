@@ -46,9 +46,7 @@ export default class HextileDecoder {
             const th = Math.min(16, (y + height) - ty);
 
             // Figure out how much we are expecting
-            if (subencoding & 0x01) {  // Raw
-                bytes += tw * th * 4;
-            } else {
+            if (subencoding & 0x01) {
                 if (subencoding & 0x02) {  // Background
                     bytes += 4;
                 }
@@ -69,6 +67,8 @@ export default class HextileDecoder {
                         bytes += subrects * 2;
                     }
                 }
+            } else {  // Raw
+                bytes += tw * th * 4;
             }
 
             if (sock.rQwait("HEXTILE", bytes)) {
