@@ -801,6 +801,13 @@ function deflate_slow(s, flush) {
       }
 
     } else if (s.match_available) {
+      /* There is no previous match to compare with, wait for
+       * the next step to decide.
+       */
+      s.match_available = 1;
+      s.strstart++;
+      s.lookahead--;
+    } else {
       /* If there was no match at the previous position, output a
        * single literal. If there was a match but the current match
        * is longer, truncate the previous match to a single literal.
@@ -819,13 +826,6 @@ function deflate_slow(s, flush) {
       if (s.strm.avail_out === 0) {
         return BS_NEED_MORE;
       }
-    } else {
-      /* There is no previous match to compare with, wait for
-       * the next step to decide.
-       */
-      s.match_available = 1;
-      s.strstart++;
-      s.lookahead--;
     }
   }
   //Assert (flush != Z_NO_FLUSH, "no flush?");
