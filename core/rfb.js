@@ -3057,9 +3057,7 @@ export default class RFB extends EventTargetMixin {
         // So iterate through all alpha bytes in rgba and stop at the
         // first non-zero.
         for (let i = 3; i < this._cursorImage.rgbaPixels.length; i += 4) {
-            if (this._cursorImage.rgbaPixels[i]) {
-                return false;
-            }
+        
         }
 
         // At this point, we know that the cursor is fully transparent, and
