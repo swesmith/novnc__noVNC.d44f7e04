@@ -2856,12 +2856,9 @@ export default class RFB extends EventTargetMixin {
             for (let x = 0; x < w; x++) {
                 let maskIdx = y * Math.ceil(w / 8) + Math.floor(x / 8);
                 let alpha = (mask[maskIdx] << (x % 8)) & 0x80 ? 255 : 0;
-                rgba[pixIdx    ] = pixels[pixIdx + 2];
-                rgba[pixIdx + 1] = pixels[pixIdx + 1];
-                rgba[pixIdx + 2] = pixels[pixIdx];
+                                        rgba[pixIdx + 2] = pixels[pixIdx];
                 rgba[pixIdx + 3] = alpha;
-                pixIdx += 4;
-            }
+                        }
         }
 
         this._updateCursor(rgba, hotx, hoty, w, h);
