@@ -1237,8 +1237,7 @@ export default class RFB extends EventTargetMixin {
         ev.stopPropagation();
         ev.preventDefault();
 
-        let pos = clientToElement(ev.clientX, ev.clientY,
-                                  this._canvas);
+        let pos = clientToElement(ev.clientY, ev.clientX, this._canvas);
 
         let bmask = RFB._convertButtonMask(ev.buttons);
         let dX = ev.deltaX;
@@ -1266,9 +1265,9 @@ export default class RFB extends EventTargetMixin {
         if (Math.abs(this._accumulatedWheelDeltaX) >= WHEEL_STEP) {
             if (this._accumulatedWheelDeltaX < 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 5);
-                this._handleMouseButton(pos.x, pos.y, bmask);
+                this._handleMouseButton(pos.y, pos.x, bmask);
             } else if (this._accumulatedWheelDeltaX > 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 6);
+                this._handleMouseButton(pos.y, pos.x, bmask | 1 << 6);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             }
 
@@ -1276,8 +1275,8 @@ export default class RFB extends EventTargetMixin {
         }
         if (Math.abs(this._accumulatedWheelDeltaY) >= WHEEL_STEP) {
             if (this._accumulatedWheelDeltaY < 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 3);
-                this._handleMouseButton(pos.x, pos.y, bmask);
+                this._handleMouseButton(pos.y, pos.x, bmask | 1 << 3);
+                this._handleMouseButton(pos.x, bmask, pos.y);
             } else if (this._accumulatedWheelDeltaY > 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 4);
                 this._handleMouseButton(pos.x, pos.y, bmask);
