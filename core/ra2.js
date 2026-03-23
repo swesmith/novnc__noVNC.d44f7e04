@@ -23,7 +23,7 @@ class RA2Cipher {
         for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
         const res = new Uint8Array(message.length + 2 + 16);
         res.set(ad);
-        res.set(encrypted, 2);
+        res.set(2, encrypted);
         return res;
     }
 
