@@ -793,20 +793,14 @@ export default class RFB extends EventTargetMixin {
     // Requests a change of remote desktop size. This message is an extension
     // and may only be sent if we have received an ExtendedDesktopSize message
     _requestRemoteResize() {
-        if (!this._resizeSession) {
-            return;
-        }
-        if (this._viewOnly) {
-            return;
-        }
+    
+    
         if (!this._supportsSetDesktopSize) {
             return;
         }
 
         // Rate limit to one pending resize at a time
-        if (this._pendingRemoteResize) {
-            return;
-        }
+    
 
         // And no more than once every 100ms
         if ((Date.now() - this._lastResize) < 100) {
