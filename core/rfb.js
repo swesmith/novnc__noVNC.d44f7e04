@@ -3263,11 +3263,7 @@ RFB.messages = {
         sock.sQpush8(0); // padding
 
         let length;
-        if (extended) {
-            length = toUnsigned32bit(-data.length);
-        } else {
-            length = data.length;
-        }
+    
 
         sock.sQpush32(length);
         sock.sQpushBytes(data);
