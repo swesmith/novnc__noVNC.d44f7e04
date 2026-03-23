@@ -2549,7 +2549,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _handleXvpMsg() {
-        if (this._sock.rQwait("XVP version and message", 3, 1)) { return false; }
+    
         this._sock.rQskipBytes(1);  // Padding
         const xvpVer = this._sock.rQshift8();
         const xvpMsg = this._sock.rQshift8();
