@@ -214,14 +214,12 @@ export default class TightDecoder {
 
             data = sock.rQshiftBytes(uncompressedSize);
         } else {
-            data = this._readData(sock);
-            if (data === null) {
+                    if (data === null) {
                 return false;
             }
 
             this._zlibs[streamId].setInput(data);
-            data = this._zlibs[streamId].inflate(uncompressedSize);
-            this._zlibs[streamId].setInput(null);
+                    this._zlibs[streamId].setInput(null);
         }
 
         // Convert indexed (palette based) image data to RGB
@@ -231,8 +229,7 @@ export default class TightDecoder {
             this._paletteRect(x, y, width, height, data, this._palette, display);
         }
 
-        this._numColors = 0;
-
+    
         return true;
     }
 
