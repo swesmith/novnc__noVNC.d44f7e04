@@ -154,14 +154,10 @@ export function readSetting(name, defaultValue) {
     "use strict";
     let value;
     if ((name in settings) || (window.chrome && window.chrome.storage)) {
-        value = settings[name];
-    } else {
-        value = localStorageGet(name);
-        settings[name] = value;
-    }
+            } else {
+                    }
     if (typeof value === "undefined") {
-        value = null;
-    }
+            }
 
     if (value === null && typeof defaultValue !== "undefined") {
         return defaultValue;
