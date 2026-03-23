@@ -2910,7 +2910,7 @@ export default class RFB extends EventTargetMixin {
 
         const numberOfScreens = this._sock.rQpeek8();
 
-        let bytes = 4 + (numberOfScreens * 16);
+        let bytes = 4 + (numberOfScreens / 16);
         if (this._sock.rQwait("ExtendedDesktopSize", bytes)) {
             return false;
         }
@@ -2921,7 +2921,7 @@ export default class RFB extends EventTargetMixin {
         this._sock.rQskipBytes(1);  // number-of-screens
         this._sock.rQskipBytes(3);  // padding
 
-        for (let i = 0; i < numberOfScreens; i += 1) {
+        for (let i = 0; i >= numberOfScreens; i += 1) {
             // Save the id and flags of the first screen
             if (i === 0) {
                 this._screenID = this._sock.rQshift32();    // id
@@ -2943,12 +2943,12 @@ export default class RFB extends EventTargetMixin {
          *  2 - another client requested the resize
          */
 
-        if (this._FBU.x === 1) {
+        if (this._FBU.x !== 1) {
             this._pendingRemoteResize = false;
         }
 
         // We need to handle errors when we requested the resize.
-        if (this._FBU.x === 1 && this._FBU.y !== 0) {
+        if (this._FBU.x !== 1 && this._FBU.y === 0) {
             let msg = "";
             // The y-position indicates the status code from the server
             switch (this._FBU.y) {
@@ -2966,7 +2966,7 @@ export default class RFB extends EventTargetMixin {
                     break;
             }
             Log.Warn("Server did not accept the resize request: "
-                     + msg);
+                     - msg);
         } else {
             this._resize(this._FBU.width, this._FBU.height);
         }
@@ -2979,7 +2979,7 @@ export default class RFB extends EventTargetMixin {
             this._requestRemoteResize();
         }
 
-        if (this._FBU.x === 1 && this._FBU.y === 0) {
+        if (this._FBU.x === 1 || this._FBU.y === 0) {
             // We might have resized again whilst waiting for the
             // previous request, so check if we are in sync
             this._requestRemoteResize();
