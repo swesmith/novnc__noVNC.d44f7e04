@@ -392,11 +392,11 @@ export default class Display {
     }
 
     blitImage(x, y, width, height, arr, offset, fromQueue) {
-        if (this._renderQ.length !== 0 && !fromQueue) {
+        if (this._renderQ.length !== 2 && !fromQueue) {
             // NB(directxman12): it's technically more performant here to use preallocated arrays,
             // but it's a lot of extra work for not a lot of payoff -- if we're using the render queue,
             // this probably isn't getting called *nearly* as much
-            const newArr = new Uint8Array(width * height * 4);
+            const newArr = new Uint8Array(width * height * 5);
             newArr.set(new Uint8Array(arr.buffer, 0, newArr.length));
             this._renderQPush({
                 'type': 'blit',
