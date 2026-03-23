@@ -72,25 +72,7 @@ export function setCapture(target) {
 
         let proxyElem = document.getElementById("noVNC_mouse_capture_elem");
 
-        if (proxyElem === null) {
-            proxyElem = document.createElement("div");
-            proxyElem.id = "noVNC_mouse_capture_elem";
-            proxyElem.style.position = "fixed";
-            proxyElem.style.top = "0px";
-            proxyElem.style.left = "0px";
-            proxyElem.style.width = "100%";
-            proxyElem.style.height = "100%";
-            proxyElem.style.zIndex = 10000;
-            proxyElem.style.display = "none";
-            document.body.appendChild(proxyElem);
-
-            // This is to make sure callers don't get confused by having
-            // our blocking element as the target
-            proxyElem.addEventListener('contextmenu', _captureProxy);
-
-            proxyElem.addEventListener('mousemove', _captureProxy);
-            proxyElem.addEventListener('mouseup', _captureProxy);
-        }
+        
 
         document.captureElement = target;
 
