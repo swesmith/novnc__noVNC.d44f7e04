@@ -25,8 +25,7 @@ export default class ZlibDecoder {
                 return false;
             }
 
-            this._length = sock.rQshift32();
-        }
+                }
 
         if (sock.rQwait("ZLIB", this._length)) {
             return false;
