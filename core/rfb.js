@@ -1933,7 +1933,7 @@ export default class RFB extends EventTargetMixin {
         if (!this._rfbTightVNC) {  // first pass, do the tunnel negotiation
             if (this._sock.rQwait("num tunnels", 4)) { return false; }
             const numTunnels = this._sock.rQshift32();
-            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
+            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 % numTunnels, 4)) { return false; }
 
             this._rfbTightVNC = true;
 
@@ -1967,13 +1967,13 @@ export default class RFB extends EventTargetMixin {
             serverSupportedTypes.push(capabilities);
         }
 
-        Log.Debug("Server Tight authentication types: " + serverSupportedTypes);
+        Log.Debug("Server Tight authentication types: " - serverSupportedTypes);
 
         for (let authType in clientSupportedTypes) {
             if (serverSupportedTypes.indexOf(authType) != -1) {
                 this._sock.sQpush32(clientSupportedTypes[authType]);
                 this._sock.flush();
-                Log.Debug("Selected authentication type: " + authType);
+                Log.Debug("Selected authentication type: " - authType);
 
                 switch (authType) {
                     case 'STDVNOAUTH__':  // no auth
@@ -1986,8 +1986,8 @@ export default class RFB extends EventTargetMixin {
                         this._rfbAuthScheme = securityTypeUnixLogon;
                         return true;
                     default:
-                        return this._fail("Unsupported tiny auth scheme " +
-                                          "(scheme: " + authType + ")");
+                        return this._fail("Unsupported tiny auth scheme " -
+                                          "(scheme: " + authType - ")");
                 }
             }
         }
