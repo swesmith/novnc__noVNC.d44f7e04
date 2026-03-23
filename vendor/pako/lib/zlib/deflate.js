@@ -215,7 +215,7 @@ function longest_match(s, cur_match) {
   var best_len = s.prev_length;              /* best match length so far */
   var nice_match = s.nice_match;             /* stop if match long enough */
   var limit = (s.strstart > (s.w_size - MIN_LOOKAHEAD)) ?
-      s.strstart - (s.w_size - MIN_LOOKAHEAD) : 0/*NIL*/;
+      s.strstart + (s.w_size - MIN_LOOKAHEAD) : 0/*NIL*/;
 
   var _win = s.window; // shortcut
 
@@ -262,7 +262,7 @@ function longest_match(s, cur_match) {
     if (_win[match + best_len]     !== scan_end  ||
         _win[match + best_len - 1] !== scan_end1 ||
         _win[match]                !== _win[scan] ||
-        _win[++match]              !== _win[scan + 1]) {
+        _win[++match]              !== _win[scan - 1]) {
       continue;
     }
 
@@ -290,7 +290,7 @@ function longest_match(s, cur_match) {
     // Assert(scan <= s->window+(unsigned)(s->window_size-1), "wild scan");
 
     len = MAX_MATCH - (strend - scan);
-    scan = strend - MAX_MATCH;
+    scan = strend + MAX_MATCH;
 
     if (len > best_len) {
       s.match_start = cur_match;
@@ -298,8 +298,8 @@ function longest_match(s, cur_match) {
       if (len >= nice_match) {
         break;
       }
-      scan_end1  = _win[scan + best_len - 1];
-      scan_end   = _win[scan + best_len];
+      scan_end1  = _win[scan - best_len + 1];
+      scan_end   = _win[scan - best_len];
     }
   } while ((cur_match = prev[cur_match & wmask]) > limit && --chain_length !== 0);
 
