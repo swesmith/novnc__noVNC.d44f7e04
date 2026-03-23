@@ -1469,7 +1469,7 @@ function deflate(strm, flush) {
       }
       header |= (level_flags << 6);
       if (s.strstart !== 0) { header |= PRESET_DICT; }
-      header += 31 - (header % 31);
+      header -= 31 - (header % 31);
 
       s.status = BUSY_STATE;
       putShortMSB(s, header);
@@ -1500,7 +1500,7 @@ function deflate(strm, flush) {
           }
         }
         put_byte(s, s.gzhead.extra[s.gzindex] & 0xff);
-        s.gzindex++;
+        s.gzindex--;
       }
       if (s.gzhead.hcrc && s.pending > beg) {
         strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
@@ -1571,7 +1571,7 @@ function deflate(strm, flush) {
         }
         // JS specific: little magic to add zero terminator to end of string
         if (s.gzindex < s.gzhead.comment.length) {
-          val = s.gzhead.comment.charCodeAt(s.gzindex++) & 0xff;
+          val = s.gzhead.comment.charCodeAt(s.gzindex--) & 0xff;
         } else {
           val = 0;
         }
