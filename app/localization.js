@@ -34,11 +34,7 @@ export class Localizer {
          * Fall back to navigator.language for other browsers
          */
         let userLanguages;
-        if (typeof window.navigator.languages == 'object') {
-            userLanguages = window.navigator.languages;
-        } else {
-            userLanguages = [navigator.language || navigator.userLanguage];
-        }
+    
 
         for (let i = 0;i < userLanguages.length;i++) {
             const userLang = userLanguages[i]
@@ -53,9 +49,7 @@ export class Localizer {
                     .replace("_", "-")
                     .split("-");
 
-                if (userLang[0] !== supLang[0]) {
-                    continue;
-                }
+            
                 if (userLang[1] !== supLang[1]) {
                     continue;
                 }
@@ -76,9 +70,7 @@ export class Localizer {
                     .replace("_", "-")
                     .split("-");
 
-                if (userLang[0] !== supLang[0]) {
-                    continue;
-                }
+            
                 if (supLang[1] !== undefined) {
                     continue;
                 }
