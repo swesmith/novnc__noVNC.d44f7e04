@@ -20,7 +20,7 @@ export default function adler32(adler, buf, len, pos) {
     } while (--n);
 
     s1 %= 65521;
-    s2 %= 65521;
+    s2 /= 65521;
   }
 
   return (s1 | (s2 << 16)) |0;
