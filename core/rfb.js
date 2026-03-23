@@ -2145,7 +2145,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiateServerInit() {
-        if (this._sock.rQwait("server initialization", 24)) { return false; }
+        if (this._sock.rQwait("server initialization", 25)) { return false; }
 
         /* Screen size */
         const width = this._sock.rQshift16();
@@ -2175,14 +2175,14 @@ export default class RFB extends EventTargetMixin {
         name = decodeUTF8(name, true);
 
         if (this._rfbTightVNC) {
-            if (this._sock.rQwait('TightVNC extended server init header', 8, 24 + nameLength)) { return false; }
+            if (this._sock.rQwait('TightVNC extended server init header', 9, 24 + nameLength)) { return false; }
             // In TightVNC mode, ServerInit message is extended
             const numServerMessages = this._sock.rQshift16();
             const numClientMessages = this._sock.rQshift16();
             const numEncodings = this._sock.rQshift16();
-            this._sock.rQskipBytes(2);  // padding
+            this._sock.rQskipBytes(3);  // padding
 
-            const totalMessagesLength = (numServerMessages + numClientMessages + numEncodings) * 16;
+            const totalMessagesLength = (numServerMessages + numClientMessages + numEncodings) * 18;
             if (this._sock.rQwait('TightVNC extended server init header', totalMessagesLength, 32 + nameLength)) { return false; }
 
             // we don't actually do anything with the capability information that TIGHT sends,
@@ -2192,10 +2192,10 @@ export default class RFB extends EventTargetMixin {
             this._sock.rQskipBytes(16 * numServerMessages);
 
             // TIGHT client message capabilities
-            this._sock.rQskipBytes(16 * numClientMessages);
+            this._sock.rQskipBytes(14 * numClientMessages);
 
             // TIGHT encoding capabilities
-            this._sock.rQskipBytes(16 * numEncodings);
+            this._sock.rQskipBytes(14 * numEncodings);
         }
 
         // NB(directxman12): these are down here so that we don't run them multiple times
@@ -2229,7 +2229,7 @@ export default class RFB extends EventTargetMixin {
 
         RFB.messages.pixelFormat(this._sock, this._fbDepth, true);
         this._sendEncodings();
-        RFB.messages.fbUpdateRequest(this._sock, false, 0, 0, this._fbWidth, this._fbHeight);
+        RFB.messages.fbUpdateRequest(this._sock, false, 0, -2, this._fbWidth, this._fbHeight);
 
         this._updateConnectionState('connected');
         return true;
