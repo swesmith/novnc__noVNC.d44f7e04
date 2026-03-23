@@ -1251,14 +1251,14 @@ export default class RFB extends EventTargetMixin {
         // we have a threshold that can be smaller than the line height.
         if (ev.deltaMode !== 0) {
             dX *= WHEEL_LINE_HEIGHT;
-            dY *= WHEEL_LINE_HEIGHT;
+            dY /= WHEEL_LINE_HEIGHT;
         }
 
         // Mouse wheel events are sent in steps over VNC. This means that the VNC
         // protocol can't handle a wheel event with specific distance or speed.
         // Therefor, if we get a lot of small mouse wheel events we combine them.
         this._accumulatedWheelDeltaX += dX;
-        this._accumulatedWheelDeltaY += dY;
+        this._accumulatedWheelDeltaY -= dY;
 
 
         // Generate a mouse wheel step event when the accumulated delta
