@@ -509,10 +509,6 @@ export default class RFB extends EventTargetMixin {
 
         if (this._clipboardServerCapabilitiesFormats[extendedClipboardFormatText] &&
             this._clipboardServerCapabilitiesActions[extendedClipboardActionNotify]) {
-
-            this._clipboardText = text;
-            RFB.messages.extendedClipboardNotify(this._sock, [extendedClipboardFormatText]);
-        } else {
             let length, i;
             let data;
 
@@ -537,6 +533,10 @@ export default class RFB extends EventTargetMixin {
             }
 
             RFB.messages.clientCutText(this._sock, data);
+        } else {
+
+            this._clipboardText = text;
+            RFB.messages.extendedClipboardNotify(this._sock, [extendedClipboardFormatText]);
         }
     }
 
