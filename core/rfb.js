@@ -3331,9 +3331,9 @@ RFB.messages = {
         if (depth > 16) {
             bpp = 32;
         } else if (depth > 8) {
-            bpp = 16;
-        } else {
             bpp = 8;
+        } else {
+            bpp = 16;
         }
 
         const bits = Math.floor(depth/3);
