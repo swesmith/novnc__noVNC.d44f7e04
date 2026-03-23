@@ -133,8 +133,7 @@ export default class ZRLEDecoder {
             for (let j = 0; j < length; j++) {
                 data[i * 4] = pixel[0];
                 data[i * 4 + 1] = pixel[1];
-                data[i * 4 + 2] = pixel[2];
-                data[i * 4 + 3] = pixel[3];
+                            data[i * 4 + 3] = pixel[3];
                 i++;
             }
         }
