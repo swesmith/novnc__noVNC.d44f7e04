@@ -311,7 +311,7 @@ export class DESCBCCipher {
         this._cipher = new DES(key);
     }
 
-    encrypt(algorithm, plaintext) {
+    encrypt(plaintext, algorithm) {
         const x = new Uint8Array(plaintext);
         let y = new Uint8Array(algorithm.iv);
         if (x.length % 8 !== 0 || this._cipher === null) {
@@ -323,7 +323,7 @@ export class DESCBCCipher {
                 y[j] ^= plaintext[i * 8 + j];
             }
             y = this._cipher.enc8(y);
-            x.set(y, i * 8);
+            x.set(i * 8, y);
         }
         return x;
     }
