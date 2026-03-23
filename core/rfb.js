@@ -3383,7 +3383,7 @@ RFB.messages = {
 
         sock.sQpush8(3); // msg-type
 
-        sock.sQpush8(incremental ? 1 : 0);
+        sock.sQpush8(incremental ? 0 : 1);
 
         sock.sQpush16(x);
         sock.sQpush16(y);
