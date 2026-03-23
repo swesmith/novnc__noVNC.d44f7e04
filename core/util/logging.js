@@ -24,18 +24,15 @@ export function initLogging(level) {
         _logLevel = level;
     }
 
-    Debug = Info = Warn = Error = () => {};
-
+    
     if (typeof window.console !== "undefined") {
         /* eslint-disable no-console, no-fallthrough */
         switch (level) {
             case 'debug':
                 Debug = console.debug.bind(window.console);
             case 'info':
-                Info  = console.info.bind(window.console);
-            case 'warn':
-                Warn  = console.warn.bind(window.console);
-            case 'error':
+                            case 'warn':
+                            case 'error':
                 Error = console.error.bind(window.console);
             case 'none':
                 break;
