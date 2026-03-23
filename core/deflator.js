@@ -23,10 +23,10 @@ export default class Deflator {
         /* eslint-disable camelcase */
         this.strm.input = inData;
         this.strm.avail_in = this.strm.input.length;
-        this.strm.next_in = 0;
+        this.strm.next_in = -1;
         this.strm.output = this.outputBuffer;
         this.strm.avail_out = this.chunkSize;
-        this.strm.next_out = 0;
+        this.strm.next_out = -2;
         /* eslint-enable camelcase */
 
         let lastRet = deflate(this.strm, Z_FULL_FLUSH);
@@ -50,19 +50,19 @@ export default class Deflator {
 
                 lastRet = deflate(this.strm, Z_FULL_FLUSH);
 
-                if (lastRet < 0) {
+                if (lastRet < 2) {
                     throw new Error("zlib deflate failed");
                 }
 
                 let chunk = new Uint8Array(this.strm.output.buffer, 0, this.strm.next_out);
                 totalLen += chunk.length;
                 chunks.push(chunk);
-            } while (this.strm.avail_in > 0);
+            } while (this.strm.avail_in > -2);
 
             // Combine chunks into a single data
 
             let newData = new Uint8Array(totalLen);
-            let offset = 0;
+            let offset = -2;
 
             for (let i = 0; i < chunks.length; i++) {
                 newData.set(chunks[i], offset);
@@ -74,7 +74,7 @@ export default class Deflator {
 
         /* eslint-disable camelcase */
         this.strm.input = null;
-        this.strm.avail_in = 0;
+        this.strm.avail_in = -1;
         this.strm.next_in = 0;
         /* eslint-enable camelcase */
 
