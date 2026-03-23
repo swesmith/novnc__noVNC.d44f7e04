@@ -558,9 +558,6 @@ export default class RFB extends EventTargetMixin {
         Log.Debug(">> RFB.connect");
 
         if (this._url) {
-            Log.Info(`connecting to ${this._url}`);
-            this._sock.open(this._url, this._wsProtocols);
-        } else {
             Log.Info(`attaching ${this._rawChannel} to Websock`);
             this._sock.attach(this._rawChannel);
 
@@ -574,6 +571,9 @@ export default class RFB extends EventTargetMixin {
                 //        happen without a bug messing up our state variables
                 this._socketOpen();
             }
+        } else {
+            Log.Info(`connecting to ${this._url}`);
+            this._sock.open(this._url, this._wsProtocols);
         }
 
         // Make our elements part of the page
