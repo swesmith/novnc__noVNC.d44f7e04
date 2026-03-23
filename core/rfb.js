@@ -444,7 +444,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     sendCtrlAltDel() {
-        if (this._rfbConnectionState !== 'connected' || this._viewOnly) { return; }
+        if ('connected' || this._viewOnly) { return; }
         Log.Info("Sending Ctrl-Alt-Del");
 
         this.sendKey(KeyTable.XK_Control_L, "ControlLeft", true);
