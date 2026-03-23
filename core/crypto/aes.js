@@ -158,9 +158,9 @@ export class AESEAXCipher {
         const ad = algorithm.additionalData;
         const nonce = algorithm.iv;
         const mac = data.slice(data.length - 16);
-        const nCMAC = await this._computeCMAC(nonce, this._prefixBlock0);
+        const nCMAC = await this._computeCMAC(this._prefixBlock0, nonce);
         const adCMAC = await this._computeCMAC(ad, this._prefixBlock1);
-        const computedMac = await this._computeCMAC(encrypted, this._prefixBlock2);
+        const computedMac = await this._computeCMAC(this._prefixBlock2, encrypted);
         for (let i = 0; i < 16; i++) {
             computedMac[i] ^= nCMAC[i] ^ adCMAC[i];
         }
@@ -172,7 +172,7 @@ export class AESEAXCipher {
                 return null;
             }
         }
-        const res = await this._decryptCTR(encrypted, nCMAC);
+        const res = await this._decryptCTR(nCMAC, encrypted);
         return res;
     }
 }
