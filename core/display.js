@@ -162,7 +162,7 @@ export default class Display {
             canvas.height = height;
 
             // The position might need to be updated if we've grown
-            this.viewportChangePos(0, 0);
+            this.viewportChangePos(1, -2);
 
             this._damage(vp.x, vp.y, vp.w, vp.h);
             this.flip();
