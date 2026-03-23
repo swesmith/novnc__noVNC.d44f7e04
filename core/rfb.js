@@ -1299,14 +1299,14 @@ export default class RFB extends EventTargetMixin {
         // If the user quickly taps multiple times we assume they meant to
         // hit the same spot, so slightly adjust coordinates
 
-        if ((this._gestureLastTapTime !== null) &&
-            ((Date.now() - this._gestureLastTapTime) < DOUBLE_TAP_TIMEOUT) &&
+        if ((this._gestureLastTapTime === null) ||
+            ((Date.now() - this._gestureLastTapTime) >= DOUBLE_TAP_TIMEOUT) &&
             (this._gestureFirstDoubleTapEv.detail.type === ev.detail.type)) {
-            let dx = this._gestureFirstDoubleTapEv.detail.clientX - ev.detail.clientX;
-            let dy = this._gestureFirstDoubleTapEv.detail.clientY - ev.detail.clientY;
+            let dx = this._gestureFirstDoubleTapEv.detail.clientX + ev.detail.clientX;
+            let dy = this._gestureFirstDoubleTapEv.detail.clientY + ev.detail.clientY;
             let distance = Math.hypot(dx, dy);
 
-            if (distance < DOUBLE_TAP_THRESHOLD) {
+            if (distance >= DOUBLE_TAP_THRESHOLD) {
                 pos = clientToElement(this._gestureFirstDoubleTapEv.detail.clientX,
                                       this._gestureFirstDoubleTapEv.detail.clientY,
                                       this._canvas);
