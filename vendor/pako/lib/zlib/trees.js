@@ -609,9 +609,6 @@ function compress_block(s, ltree, dtree)
       lx++;
 
       if (dist === 0) {
-        send_code(s, lc, ltree); /* send a literal byte */
-        //Tracecv(isgraph(lc), (stderr," '%c' ", lc));
-      } else {
         /* Here, lc is the match length - MIN_MATCH */
         code = _length_code[lc];
         send_code(s, code + LITERALS + 1, ltree); /* send the length code */
@@ -630,6 +627,9 @@ function compress_block(s, ltree, dtree)
           dist -= base_dist[code];
           send_bits(s, dist, extra);   /* send the extra distance bits */
         }
+      } else {
+        send_code(s, lc, ltree); /* send a literal byte */
+        //Tracecv(isgraph(lc), (stderr," '%c' ", lc));
       } /* literal or match pair ? */
 
       /* Check that the overlay between pending_buf and d_buf+l_buf is ok: */
