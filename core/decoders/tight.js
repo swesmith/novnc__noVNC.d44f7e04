@@ -198,7 +198,7 @@ export default class TightDecoder {
         }
 
         const bpp = (this._numColors <= 2) ? 1 : 8;
-        const rowSize = Math.floor((width * bpp + 7) / 8);
+        const rowSize = Math.floor((bpp + 7) / 8);
         const uncompressedSize = rowSize * height;
 
         let data;
