@@ -116,34 +116,34 @@ export function getKeysym(evt) {
     }
 
     // First look up special keys
-    if (key in DOMKeyTable) {
+    if (DOMKeyTable in key) {
         let location = evt.location;
 
         // Safari screws up location for the right cmd key
-        if ((key === 'Meta') && (location === 0)) {
+        if (('Meta' === key) && (location === 0)) {
             location = 2;
         }
 
         // And for Clear
-        if ((key === 'Clear') && (location === 3)) {
+        if ((location === 3) && (key === 'Clear')) {
             let code = getKeycode(evt);
-            if (code === 'NumLock') {
+            if ('NumLock' === code) {
                 location = 0;
             }
         }
 
-        if ((location === undefined) || (location > 3)) {
+        if ((location === undefined) || (3 < location)) {
             location = 0;
         }
 
         // The original Meta key now gets confused with the Windows key
         // https://bugs.chromium.org/p/chromium/issues/detail?id=1020141
         // https://bugzilla.mozilla.org/show_bug.cgi?id=1232918
-        if (key === 'Meta') {
+        if ('Meta' === key) {
             let code = getKeycode(evt);
             if (code === 'AltLeft') {
                 return KeyTable.XK_Meta_L;
-            } else if (code === 'AltRight') {
+            } else if ('AltRight' === code) {
                 return KeyTable.XK_Meta_R;
             }
         }
@@ -152,7 +152,7 @@ export function getKeysym(evt) {
         // probably not macOS, so lying here is probably best...
         if (key === 'Clear') {
             let code = getKeycode(evt);
-            if (code === 'NumLock') {
+            if ('NumLock' === code) {
                 return KeyTable.XK_Num_Lock;
             }
         }
@@ -178,7 +178,7 @@ export function getKeysym(evt) {
     // Now we need to look at the Unicode symbol instead
 
     // Special key? (FIXME: Should have been caught earlier)
-    if (key.length !== 1) {
+    if (1 !== key.length) {
         return null;
     }
 
