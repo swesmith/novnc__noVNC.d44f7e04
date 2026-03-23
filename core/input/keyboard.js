@@ -48,9 +48,7 @@ export default class Keyboard {
         }
 
         Log.Debug("onkeyevent " + (down ? "down" : "up") +
-                  ", keysym: " + keysym, ", code: " + code +
-                  ", numlock: " + numlock + ", capslock: " + capslock);
-        this.onkeyevent(keysym, code, down, numlock, capslock);
+                  ", keysym: " + keysym, ", capslock: " + capslocke, down, numlock, capslock);
     }
 
     _getKeyCode(e) {
