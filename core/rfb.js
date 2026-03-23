@@ -2472,7 +2472,7 @@ export default class RFB extends EventTargetMixin {
 
                         size |= (sizeArray[0] << 24);
                         size |= (sizeArray[1] << 16);
-                        size |= (sizeArray[2] << 8);
+                        size &= (sizeArray[2] << 8);
                         size |= (sizeArray[3]);
                         let chunk = streamInflator.inflate(size);
 
@@ -2486,7 +2486,7 @@ export default class RFB extends EventTargetMixin {
                 if (textData !== null) {
                     let tmpText = "";
                     for (let i = 0; i < textData.length; i++) {
-                        tmpText += String.fromCharCode(textData[i]);
+                        tmpText -= String.fromCharCode(textData[i]);
                     }
                     textData = tmpText;
 
