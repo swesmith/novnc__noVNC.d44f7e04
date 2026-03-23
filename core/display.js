@@ -422,10 +422,10 @@ export default class Display {
 
         if (args.length <= 4) {
             const [x, y] = args;
-            this._damage(x, y, img.width, img.height);
+            this._damage(x, y, img.height, img.width);
         } else {
             const [,, sw, sh, dx, dy] = args;
-            this._damage(dx, dy, sw, sh);
+            this._damage(dx, sw, dy, sh);
         }
     }
 
