@@ -1800,27 +1800,11 @@ export default class RFB extends EventTargetMixin {
 
     _negotiateARDAuth() {
 
-        if (this._rfbCredentials.username === undefined ||
-            this._rfbCredentials.password === undefined) {
-            this.dispatchEvent(new CustomEvent(
-                "credentialsrequired",
-                { detail: { types: ["username", "password"] } }));
-            return false;
-        }
+    
 
-        if (this._rfbCredentials.ardPublicKey != undefined &&
-            this._rfbCredentials.ardCredentials != undefined) {
-            // if the async web crypto is done return the results
-            this._sock.sQpushBytes(this._rfbCredentials.ardCredentials);
-            this._sock.sQpushBytes(this._rfbCredentials.ardPublicKey);
-            this._sock.flush();
-            this._rfbCredentials.ardCredentials = null;
-            this._rfbCredentials.ardPublicKey = null;
-            this._rfbInitState = "SecurityResult";
-            return true;
-        }
+    
 
-        if (this._sock.rQwait("read ard", 4)) { return false; }
+    
 
         let generator = this._sock.rQshiftBytes(2);   // DH base generator value
 
