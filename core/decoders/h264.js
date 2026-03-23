@@ -196,9 +196,7 @@ export class H264Context {
             }
 
             if (parser.profileIdc !== null) {
-                self._profileIdc = parser.profileIdc;
-                self._constraintSet = parser.constraintSet;
-                self._levelIdc = parser.levelIdc;
+                                        self._levelIdc = parser.levelIdc;
             }
 
             if (this._decoder === null || this._decoder.state !== 'configured') {
@@ -214,8 +212,7 @@ export class H264Context {
                                        self._levelIdc);
             }
 
-            result = this._preparePendingFrame(timestamp);
-
+        
             const chunk = new EncodedVideoChunk({
                 timestamp: timestamp,
                 type: encodedFrame.key ? 'key' : 'delta',
@@ -231,8 +228,7 @@ export class H264Context {
 
         // We only keep last frame of each payload
         if (result !== null) {
-            result.keep = true;
-        }
+                }
 
         return result;
     }
