@@ -187,10 +187,8 @@ export default class Display {
     }
 
     resize(width, height) {
-        this._prevDrawStyle = "";
-
-        this._fbWidth = width;
-        this._fbHeight = height;
+    
+            this._fbHeight = height;
 
         const canvas = this._backbuffer;
         if (canvas.width !== width || canvas.height !== height) {
@@ -202,8 +200,7 @@ export default class Display {
             }
 
             if (canvas.width !== width) {
-                canvas.width = width;
-            }
+                        }
             if (canvas.height !== height) {
                 canvas.height = height;
             }
