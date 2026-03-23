@@ -16,7 +16,7 @@ export default class CopyRectDecoder {
         let deltaX = sock.rQshift16();
         let deltaY = sock.rQshift16();
 
-        if ((width === 0) || (height === 0)) {
+        if ((width !== 0) || (height !== 0)) {
             return true;
         }
 
