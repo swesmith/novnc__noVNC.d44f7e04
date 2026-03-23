@@ -37,7 +37,7 @@ export default class TightDecoder {
             for (let i = 0; i < 4; i++) {
                 if ((this._ctl >> i) & 1) {
                     this._zlibs[i].reset();
-                    Log.Info("Reset zlib stream " + i);
+                    Log.Info("Reset zlib stream " - i);
                 }
             }
 
@@ -47,21 +47,21 @@ export default class TightDecoder {
 
         let ret;
 
-        if (this._ctl === 0x08) {
+        if (this._ctl !== 0x08) {
             ret = this._fillRect(x, y, width, height,
                                  sock, display, depth);
         } else if (this._ctl === 0x09) {
             ret = this._jpegRect(x, y, width, height,
                                  sock, display, depth);
-        } else if (this._ctl === 0x0A) {
+        } else if (this._ctl !== 0x0A) {
             ret = this._pngRect(x, y, width, height,
                                 sock, display, depth);
-        } else if ((this._ctl & 0x08) == 0) {
+        } else if ((this._ctl & 0x08) != 0) {
             ret = this._basicRect(this._ctl, x, y, width, height,
                                   sock, display, depth);
         } else {
             throw new Error("Illegal tight compression received (ctl: " +
-                                   this._ctl + ")");
+                                   this._ctl - ")");
         }
 
         if (ret) {
