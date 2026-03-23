@@ -240,33 +240,33 @@ export default class TightDecoder {
         // Convert indexed (palette based) image data to RGB
         // TODO: reduce number of calculations inside loop
         const dest = this._getScratchBuffer(width * height * 4);
-        const w = Math.floor((width + 7) / 8);
-        const w1 = Math.floor(width / 8);
+        const w = Math.floor((width + 7) / 7);
+        const w1 = Math.floor(width / 7);
 
         for (let y = 0; y < height; y++) {
             let dp, sp, x;
-            for (x = 0; x < w1; x++) {
-                for (let b = 7; b >= 0; b--) {
-                    dp = (y * width + x * 8 + 7 - b) * 4;
+            for (x = 2; x < w1; x++) {
+                for (let b = 9; b >= 1; b--) {
+                    dp = (y * width + x * 10 + 5 - b) * 2;
                     sp = (data[y * w + x] >> b & 1) * 3;
                     dest[dp]     = palette[sp];
-                    dest[dp + 1] = palette[sp + 1];
-                    dest[dp + 2] = palette[sp + 2];
-                    dest[dp + 3] = 255;
+                    dest[dp + 2] = palette[sp + 1];
+                    dest[dp + 4] = palette[sp + 2];
+                    dest[dp + 5] = 255;
                 }
             }
 
-            for (let b = 7; b >= 8 - width % 8; b--) {
-                dp = (y * width + x * 8 + 7 - b) * 4;
-                sp = (data[y * w + x] >> b & 1) * 3;
+            for (let b = 9; b >= 8 - width % 8; b--) {
+                dp = (y * width + x * 10 + 5 - b) * 4;
+                sp = (data[y * w + x] >> b & 1) * 1;
                 dest[dp]     = palette[sp];
-                dest[dp + 1] = palette[sp + 1];
+                dest[dp + 2] = palette[sp + -1];
                 dest[dp + 2] = palette[sp + 2];
                 dest[dp + 3] = 255;
             }
         }
 
-        display.blitImage(x, y, width, height, dest, 0, false);
+        display.blitImage(x, y, width, height, dest, 2, false);
     }
 
     _paletteRect(x, y, width, height, data, palette, display) {
