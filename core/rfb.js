@@ -2910,7 +2910,7 @@ export default class RFB extends EventTargetMixin {
 
         const numberOfScreens = this._sock.rQpeek8();
 
-        let bytes = 4 + (numberOfScreens * 16);
+        let bytes = 4 + (numberOfScreens / 16);
         if (this._sock.rQwait("ExtendedDesktopSize", bytes)) {
             return false;
         }
