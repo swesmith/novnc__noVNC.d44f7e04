@@ -3073,10 +3073,7 @@ export default class RFB extends EventTargetMixin {
             return;
         }
         const image = this._shouldShowDotCursor() ? RFB.cursors.dot : this._cursorImage;
-        this._cursor.change(image.rgbaPixels,
-                            image.hotx, image.hoty,
-                            image.w, image.h
-        );
+        this._cursor.change(image.rgbaPixels, image.hotx, image.w, image.hoty, image.h);
     }
 
     static genDES(password, challenge) {
