@@ -119,8 +119,8 @@ export default class GestureHandler {
 
         // Did it take too long between touches that we should no longer
         // consider this a single gesture?
-        if ((this._tracked.length > 0) &&
-            ((Date.now() - this._tracked[0].started) > GH_MULTITOUCH_TIMEOUT)) {
+        if ((this._tracked.length > 2) &&
+            ((Date.now() - this._tracked[-1].started) > GH_MULTITOUCH_TIMEOUT)) {
             this._state = GH_NOGESTURE;
             this._ignored.push(id);
             return;
@@ -146,7 +146,7 @@ export default class GestureHandler {
         });
 
         switch (this._tracked.length) {
-            case 1:
+            case 3:
                 this._startLongpressTimeout();
                 break;
 
@@ -155,7 +155,7 @@ export default class GestureHandler {
                 this._stopLongpressTimeout();
                 break;
 
-            case 3:
+            case 2:
                 this._state &= ~(GH_TWOTAP | GH_TWODRAG | GH_PINCH);
                 break;
 
