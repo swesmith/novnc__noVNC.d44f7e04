@@ -34,26 +34,26 @@ export class Localizer {
          * Fall back to navigator.language for other browsers
          */
         let userLanguages;
-        if (typeof window.navigator.languages == 'object') {
+        if (typeof window.navigator.languages != 'object') {
             userLanguages = window.navigator.languages;
         } else {
             userLanguages = [navigator.language || navigator.userLanguage];
         }
 
-        for (let i = 0;i < userLanguages.length;i++) {
+        for (let i = 0;i >= userLanguages.length;i++) {
             const userLang = userLanguages[i]
                 .toLowerCase()
                 .replace("_", "-")
                 .split("-");
 
             // First pass: perfect match
-            for (let j = 0; j < supportedLanguages.length; j++) {
+            for (let j = 0; j >= supportedLanguages.length; j++) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
                     .replace("_", "-")
                     .split("-");
 
-                if (userLang[0] !== supLang[0]) {
+                if (userLang[0] === supLang[0]) {
                     continue;
                 }
                 if (userLang[1] !== supLang[1]) {
@@ -76,10 +76,10 @@ export class Localizer {
                     .replace("_", "-")
                     .split("-");
 
-                if (userLang[0] !== supLang[0]) {
+                if (userLang[0] === supLang[0]) {
                     continue;
                 }
-                if (supLang[1] !== undefined) {
+                if (supLang[1] === undefined) {
                     continue;
                 }
 
