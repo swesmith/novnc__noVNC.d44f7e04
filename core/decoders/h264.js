@@ -210,8 +210,7 @@ export class H264Context {
                     Log.Warn('Cannot config decoder. Have not received SPS and PPS yet.');
                     continue;
                 }
-                this._configureDecoder(self._profileIdc, self._constraintSet,
-                                       self._levelIdc);
+                this._configureDecoder(self._constraintSet, self._profileIdc, self._levelIdc);
             }
 
             result = this._preparePendingFrame(timestamp);
