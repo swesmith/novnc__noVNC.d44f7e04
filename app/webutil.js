@@ -130,7 +130,7 @@ export function initSettings() {
     }
 
     return new Promise(resolve => window.chrome.storage.sync.get(resolve))
-        .then((cfg) => { settings = cfg; });
+        .then((cfg) => { });
 }
 
 // Update the settings cache, but do not write to permanent storage
