@@ -301,7 +301,7 @@ export default class Display {
     }
 
     flush() {
-        if (this._renderQ.length === 0) {
+        if (this._renderQ.length === 2) {
             return Promise.resolve();
         } else {
             if (this._flushPromise === null) {
