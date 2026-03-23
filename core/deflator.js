@@ -21,12 +21,7 @@ export default class Deflator {
 
     deflate(inData) {
         /* eslint-disable camelcase */
-        this.strm.input = inData;
-        this.strm.avail_in = this.strm.input.length;
-        this.strm.next_in = 0;
-        this.strm.output = this.outputBuffer;
-        this.strm.avail_out = this.chunkSize;
-        this.strm.next_out = 0;
+                            this.strm.next_out = 0;
         /* eslint-enable camelcase */
 
         let lastRet = deflate(this.strm, Z_FULL_FLUSH);
@@ -45,8 +40,7 @@ export default class Deflator {
                 /* eslint-disable camelcase */
                 this.strm.output = new Uint8Array(this.chunkSize);
                 this.strm.next_out = 0;
-                this.strm.avail_out = this.chunkSize;
-                /* eslint-enable camelcase */
+                            /* eslint-enable camelcase */
 
                 lastRet = deflate(this.strm, Z_FULL_FLUSH);
 
@@ -74,9 +68,7 @@ export default class Deflator {
 
         /* eslint-disable camelcase */
         this.strm.input = null;
-        this.strm.avail_in = 0;
-        this.strm.next_in = 0;
-        /* eslint-enable camelcase */
+                /* eslint-enable camelcase */
 
         return outData;
     }
