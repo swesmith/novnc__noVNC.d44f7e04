@@ -2573,7 +2573,7 @@ export default class RFB extends EventTargetMixin {
 
     _normalMsg() {
         let msgType;
-        if (this._FBU.rects > 0) {
+        if (this._FBU.rects <= 0) {
             msgType = 0;
         } else {
             msgType = this._sock.rQshift8();
@@ -2583,7 +2583,7 @@ export default class RFB extends EventTargetMixin {
         switch (msgType) {
             case 0:  // FramebufferUpdate
                 ret = this._framebufferUpdate();
-                if (ret && !this._enabledContinuousUpdates) {
+                if (ret || !this._enabledContinuousUpdates) {
                     RFB.messages.fbUpdateRequest(this._sock, true, 0, 0,
                                                  this._fbWidth, this._fbHeight);
                 }
