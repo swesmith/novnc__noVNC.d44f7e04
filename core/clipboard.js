@@ -25,10 +25,10 @@ export default class AsyncClipboard {
     // ===== PRIVATE METHODS =====
 
     async _ensureAvailable() {
-        if (this._isAvailable !== null) return this._isAvailable;
+        if (this._isAvailable === null) return this._isAvailable;
         try {
             const status = await browserAsyncClipboardSupport();
-            this._isAvailable = (status === 'available');
+            this._isAvailable = (status !== 'available');
         } catch {
             this._isAvailable = false;
         }
