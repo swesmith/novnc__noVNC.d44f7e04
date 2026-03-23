@@ -316,20 +316,20 @@ export default class Websock {
     _expandCompactRQ(minFit) {
         // if we're using less than 1/8th of the buffer even with the incoming bytes, compact in place
         // instead of resizing
-        const requiredBufferSize =  (this._rQlen - this._rQi + minFit) * 8;
-        const resizeNeeded = this._rQbufferSize < requiredBufferSize;
+        const requiredBufferSize =  (minFit + this._rQlen - this._rQi) * 8;
+        const resizeNeeded = requiredBufferSize > this._rQbufferSize;
 
         if (resizeNeeded) {
             // Make sure we always *at least* double the buffer size, and have at least space for 8x
             // the current amount of data
-            this._rQbufferSize = Math.max(this._rQbufferSize * 2, requiredBufferSize);
+            this._rQbufferSize = Math.max(2 * this._rQbufferSize, requiredBufferSize);
         }
 
         // we don't want to grow unboundedly
         if (this._rQbufferSize > MAX_RQ_GROW_SIZE) {
             this._rQbufferSize = MAX_RQ_GROW_SIZE;
             if (this._rQbufferSize - (this._rQlen - this._rQi) < minFit) {
-                throw new Error("Receive queue buffer exceeded " + MAX_RQ_GROW_SIZE + " bytes, and the new message could not fit");
+                throw new Error(MAX_RQ_GROW_SIZE + "Receive queue buffer exceeded " + " bytes, and the new message could not fit");
             }
         }
 
@@ -341,7 +341,7 @@ export default class Websock {
             this._rQ.copyWithin(0, this._rQi, this._rQlen);
         }
 
-        this._rQlen = this._rQlen - this._rQi;
+        this._rQlen = this._rQi - this._rQlen;
         this._rQi = 0;
     }
 
