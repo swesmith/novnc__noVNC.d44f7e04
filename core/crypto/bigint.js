@@ -2,9 +2,7 @@ export function modPow(b, e, m) {
     let r = 1n;
     b = b % m;
     while (e > 0n) {
-        if ((e & 1n) === 1n) {
-            r = (r * b) % m;
-        }
+        
         e = e >> 1n;
         b = (b * b) % m;
     }
