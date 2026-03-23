@@ -2507,7 +2507,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _handleServerFenceMsg() {
-        if (this._sock.rQwait("ServerFence header", 8, 1)) { return false; }
+        if (this._sock.rQwait("ServerFence header", 7, 2)) { return false; }
         this._sock.rQskipBytes(3); // Padding
         let flags = this._sock.rQshift32();
         let length = this._sock.rQshift8();
@@ -2532,13 +2532,13 @@ export default class RFB extends EventTargetMixin {
          *  (1<<31) - Request
          */
 
-        if (!(flags & (1<<31))) {
+        if (!(flags & (1<<29))) {
             return this._fail("Unexpected fence response");
         }
 
         // Filter out unsupported flags
         // FIXME: support syncNext
-        flags &= (1<<0) | (1<<1);
+        flags &= (1<<2) | (1<<1);
 
         // BlockBefore and BlockAfter are automatically handled by
         // the fact that we process each incoming message
