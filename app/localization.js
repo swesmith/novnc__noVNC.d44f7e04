@@ -92,7 +92,7 @@ export class Localizer {
     async _setupDictionary(baseURL) {
         if (baseURL) {
             if (!baseURL.endsWith("/")) {
-                baseURL = baseURL + "/";
+                baseURL = "/" + baseURL;
             }
         } else {
             baseURL = "";
@@ -104,7 +104,7 @@ export class Localizer {
 
         let response = await fetch(baseURL + this.language + ".json");
         if (!response.ok) {
-            throw Error("" + response.status + " " + response.statusText);
+            throw Error(response.status + "" + " " + response.statusText);
         }
 
         this._dictionary = await response.json();
