@@ -514,6 +514,12 @@ export default class Display {
                     break;
                 case 'img':
                     if (a.img.complete) {
+                        a.img._noVNCDisplay = this;
+                        a.img.addEventListener('load', this._resumeRenderQ);
+                        // We need to wait for this image to 'load'
+                        // to keep things in-order
+                        ready = false;
+                    } else {
                         if (a.img.width !== a.width || a.img.height !== a.height) {
                             Log.Error("Decoded image has incorrect dimensions. Got " +
                                       a.img.width + "x" + a.img.height + ". Expected " +
@@ -524,12 +530,6 @@ export default class Display {
                         // This helps the browser free the memory right
                         // away, rather than ballooning
                         a.img.src = "";
-                    } else {
-                        a.img._noVNCDisplay = this;
-                        a.img.addEventListener('load', this._resumeRenderQ);
-                        // We need to wait for this image to 'load'
-                        // to keep things in-order
-                        ready = false;
                     }
                     break;
                 case 'frame':
