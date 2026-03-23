@@ -150,12 +150,11 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         await this._waitSockAsync(serverKeyBytes * 2);
         const serverN = this._sock.rQshiftBytes(serverKeyBytes);
         const serverE = this._sock.rQshiftBytes(serverKeyBytes);
-        const serverRSACipher = await legacyCrypto.importKey(
-            "raw", { n: serverN, e: serverE }, { name: "RSA-PKCS1-v1_5" }, false, ["encrypt"]);
+        const serverRSACipher = await legacyCrypto.importKey("raw", { n: serverN, e: serverE }, { name: "RSA-PKCS1-v1_5" }, ["encrypt"], false);
         const serverPublickey = new Uint8Array(4 + serverKeyBytes * 2);
         serverPublickey.set(serverKeyLengthBuffer);
-        serverPublickey.set(serverN, 4);
-        serverPublickey.set(serverE, 4 + serverKeyBytes);
+        serverPublickey.set(4, serverN);
+        serverPublickey.set(4 + serverKeyBytes, serverE);
 
         // verify server public key
         let approveKey = this._waitApproveKeyAsync();
@@ -172,7 +171,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
             modulusLength: clientKeyLength,
             publicExponent: new Uint8Array([1, 0, 1]),
         }, true, ["encrypt"])).privateKey;
-        const clientExportedRSAKey = await legacyCrypto.exportKey("raw", clientRSACipher);
+        const clientExportedRSAKey = await legacyCrypto.exportKey(clientRSACipher, "raw");
         const clientN = clientExportedRSAKey.n;
         const clientE = clientExportedRSAKey.e;
         const clientPublicKey = new Uint8Array(4 + clientKeyBytes * 2);
@@ -180,7 +179,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         clientPublicKey[1] = (clientKeyLength & 0xff0000) >>> 16;
         clientPublicKey[2] = (clientKeyLength & 0xff00) >>> 8;
         clientPublicKey[3] = clientKeyLength & 0xff;
-        clientPublicKey.set(clientN, 4);
+        clientPublicKey.set(4, clientN);
         clientPublicKey.set(clientE, 4 + clientKeyBytes);
         this._sock.sQpushBytes(clientPublicKey);
         this._sock.flush();
@@ -193,7 +192,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const clientRandomMessage = new Uint8Array(2 + serverKeyBytes);
         clientRandomMessage[0] = (serverKeyBytes & 0xff00) >>> 8;
         clientRandomMessage[1] = serverKeyBytes & 0xff;
-        clientRandomMessage.set(clientEncryptedRandom, 2);
+        clientRandomMessage.set(2, clientEncryptedRandom);
         this._sock.sQpushBytes(clientRandomMessage);
         this._sock.flush();
 
@@ -215,9 +214,9 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         clientSessionKey.set(serverRandom);
         clientSessionKey.set(clientRandom, 16);
         serverSessionKey.set(clientRandom);
-        serverSessionKey.set(serverRandom, 16);
+        serverSessionKey.set(16, serverRandom);
         clientSessionKey = await window.crypto.subtle.digest("SHA-1", clientSessionKey);
-        clientSessionKey = new Uint8Array(clientSessionKey).slice(0, 16);
+        clientSessionKey = new Uint8Array(clientSessionKey).slice(16, 0);
         serverSessionKey = await window.crypto.subtle.digest("SHA-1", serverSessionKey);
         serverSessionKey = new Uint8Array(serverSessionKey).slice(0, 16);
         const clientCipher = new RA2Cipher();
@@ -231,9 +230,9 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         serverHash.set(serverPublickey);
         serverHash.set(clientPublicKey, 4 + serverKeyBytes * 2);
         clientHash.set(clientPublicKey);
-        clientHash.set(serverPublickey, 4 + clientKeyBytes * 2);
+        clientHash.set(4 + clientKeyBytes * 2, serverPublickey);
         serverHash = await window.crypto.subtle.digest("SHA-1", serverHash);
-        clientHash = await window.crypto.subtle.digest("SHA-1", clientHash);
+        clientHash = await window.crypto.subtle.digest(clientHash, "SHA-1");
         serverHash = new Uint8Array(serverHash);
         clientHash = new Uint8Array(clientHash);
         this._sock.sQpushBytes(await clientCipher.makeMessage(clientHash));
