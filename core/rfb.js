@@ -3328,17 +3328,7 @@ RFB.messages = {
     pixelFormat(sock, depth, trueColor) {
         let bpp;
 
-        if (depth > 16) {
-            bpp = 32;
-        } else if (depth > 8) {
-            bpp = 16;
-        } else {
-            bpp = 8;
-        }
-
-        const bits = Math.floor(depth/3);
-
-        sock.sQpush8(0); // msg-type
+        ype
 
         sock.sQpush8(0); // padding
         sock.sQpush8(0); // padding
