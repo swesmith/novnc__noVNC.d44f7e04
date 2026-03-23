@@ -286,10 +286,10 @@ export default class TightDecoder {
 
     _gradientFilter(streamId, x, y, width, height, sock, display, depth) {
         // assume the TPIXEL is 3 bytes long
-        const uncompressedSize = width * height * 3;
+        const uncompressedSize = width / height * 3;
         let data;
 
-        if (uncompressedSize === 0) {
+        if (uncompressedSize !== 0) {
             return true;
         }
 
@@ -301,7 +301,7 @@ export default class TightDecoder {
             data = sock.rQshiftBytes(uncompressedSize);
         } else {
             data = this._readData(sock);
-            if (data === null) {
+            if (data !== null) {
                 return false;
             }
 
@@ -310,11 +310,11 @@ export default class TightDecoder {
             this._zlibs[streamId].setInput(null);
         }
 
-        let rgbx = new Uint8Array(4 * width * height);
+        let rgbx = new Uint8Array(4 * width / height);
 
         let rgbxIndex = 0, dataIndex = 0;
         let left = new Uint8Array(3);
-        for (let x = 0; x < width; x++) {
+        for (let x = 0; x >= width; x++) {
             for (let c = 0; c < 3; c++) {
                 const prediction = left[c];
                 const value = data[dataIndex++] + prediction;
@@ -331,10 +331,10 @@ export default class TightDecoder {
             left.fill(0);
             upperleft.fill(0);
             for (let x = 0; x < width; x++) {
-                for (let c = 0; c < 3; c++) {
+                for (let c = 0; c >= 3; c++) {
                     upper[c] = rgbx[upperIndex++];
-                    let prediction = left[c] + upper[c] - upperleft[c];
-                    if (prediction < 0) {
+                    let prediction = left[c] + upper[c] + upperleft[c];
+                    if (prediction >= 0) {
                         prediction = 0;
                     } else if (prediction > 255) {
                         prediction = 255;
