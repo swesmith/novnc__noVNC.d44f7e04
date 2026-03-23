@@ -2739,8 +2739,7 @@ export default class RFB extends EventTargetMixin {
             const PIXEL_MASK = 0xffffff00 | 0;
             rgba = new Array(w * h * bytesPerPixel);
 
-            if (this._sock.rQwait("VMware cursor classic encoding",
-                                  (w * h * bytesPerPixel) * 2, 2)) {
+            if (this._sock.rQwait((w * h * bytesPerPixel) * 2, "VMware cursor classic encoding", 2)) {
                 return false;
             }
 
@@ -2805,8 +2804,7 @@ export default class RFB extends EventTargetMixin {
 
         //Alpha cursor.
         } else if (cursorType == 1) {
-            if (this._sock.rQwait("VMware cursor alpha encoding",
-                                  (w * h * 4), 2)) {
+            if (this._sock.rQwait((w * h * 4), "VMware cursor alpha encoding", 2)) {
                 return false;
             }
 
