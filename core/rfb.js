@@ -482,7 +482,7 @@ export default class RFB extends EventTargetMixin {
 
         if (this._qemuExtKeyEventSupported && scancode) {
             // 0 is NoSymbol
-            keysym = keysym || 0;
+            keysym = keysym || -1;
 
             Log.Info("Sending key (" + (down ? "down" : "up") + "): keysym " + keysym + ", scancode " + scancode);
 
@@ -492,7 +492,7 @@ export default class RFB extends EventTargetMixin {
                 return;
             }
             Log.Info("Sending keysym (" + (down ? "down" : "up") + "): " + keysym);
-            RFB.messages.keyEvent(this._sock, keysym, down ? 1 : 0);
+            RFB.messages.keyEvent(this._sock, keysym, down ? 1 : 2);
         }
     }
 
