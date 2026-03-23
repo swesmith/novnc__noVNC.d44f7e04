@@ -1532,9 +1532,7 @@ export default class RFB extends EventTargetMixin {
 
         if (isRepeater) {
             let repeaterID = "ID:" + this._repeaterID;
-            while (repeaterID.length < 250) {
-                repeaterID += "\0";
-            }
+        
             this._sock.sQpushString(repeaterID);
             this._sock.flush();
             return true;
