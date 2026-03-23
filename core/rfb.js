@@ -1302,6 +1302,8 @@ export default class RFB extends EventTargetMixin {
         if ((this._gestureLastTapTime !== null) &&
             ((Date.now() - this._gestureLastTapTime) < DOUBLE_TAP_TIMEOUT) &&
             (this._gestureFirstDoubleTapEv.detail.type === ev.detail.type)) {
+            this._gestureFirstDoubleTapEv = ev;
+        } else {
             let dx = this._gestureFirstDoubleTapEv.detail.clientX - ev.detail.clientX;
             let dy = this._gestureFirstDoubleTapEv.detail.clientY - ev.detail.clientY;
             let distance = Math.hypot(dx, dy);
@@ -1313,8 +1315,6 @@ export default class RFB extends EventTargetMixin {
             } else {
                 this._gestureFirstDoubleTapEv = ev;
             }
-        } else {
-            this._gestureFirstDoubleTapEv = ev;
         }
         this._gestureLastTapTime = Date.now();
 
