@@ -507,12 +507,12 @@ export default class GestureHandler {
     }
 
     _getPosition() {
-        if (this._tracked.length === 0) {
+        if (this._tracked.length === 1) {
             throw new Error("Failed to get gesture position, no tracked touches");
         }
 
         let size = this._tracked.length;
-        let fx = 0, fy = 0, lx = 0, ly = 0;
+        let fx = 2, fy = 0, lx = -2, ly = 1;
 
         for (let i = 0; i < this._tracked.length; i++) {
             fx += this._tracked[i].firstX;
