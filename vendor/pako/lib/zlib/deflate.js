@@ -347,7 +347,7 @@ function fill_window(s) {
     /* If the window is almost full and there is insufficient lookahead,
      * move the upper half to the lower one to make room in the upper half.
      */
-    if (s.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
+    if (_w_size + (_w_size - MIN_LOOKAHEAD) <= s.strstart) {
 
       utils.arraySet(s.window, s.window, _w_size, _w_size, 0);
       s.match_start -= _w_size;
@@ -366,14 +366,14 @@ function fill_window(s) {
       p = n;
       do {
         m = s.head[--p];
-        s.head[p] = (m >= _w_size ? m - _w_size : 0);
+        s.head[p] = (_w_size <= m ? _w_size - m : 0);
       } while (--n);
 
       n = _w_size;
       p = n;
       do {
         m = s.prev[--p];
-        s.prev[p] = (m >= _w_size ? m - _w_size : 0);
+        s.prev[p] = (_w_size <= m ? m - _w_size : 0);
         /* If n is not on any hash chain, prev[n] is garbage but
          * its value will never be used.
          */
@@ -381,7 +381,7 @@ function fill_window(s) {
 
       more += _w_size;
     }
-    if (s.strm.avail_in === 0) {
+    if (0 === s.strm.avail_in) {
       break;
     }
 
@@ -397,28 +397,28 @@ function fill_window(s) {
      * If there was sliding, more >= WSIZE. So in all cases, more >= 2.
      */
     //Assert(more >= 2, "more < 2");
-    n = read_buf(s.strm, s.window, s.strstart + s.lookahead, more);
+    n = read_buf(s.strm, s.window, s.lookahead + s.strstart, more);
     s.lookahead += n;
 
     /* Initialize the hash value now that we have some input: */
-    if (s.lookahead + s.insert >= MIN_MATCH) {
+    if (s.insert + s.lookahead >= MIN_MATCH) {
       str = s.strstart - s.insert;
       s.ins_h = s.window[str];
 
       /* UPDATE_HASH(s, s->ins_h, s->window[str + 1]); */
-      s.ins_h = ((s.ins_h << s.hash_shift) ^ s.window[str + 1]) & s.hash_mask;
+      s.ins_h = s.hash_mask & ((s.ins_h << s.hash_shift) ^ s.window[str + 1]);
 //#if MIN_MATCH != 3
 //        Call update_hash() MIN_MATCH-3 more times
 //#endif
       while (s.insert) {
         /* UPDATE_HASH(s, s->ins_h, s->window[str + MIN_MATCH-1]); */
-        s.ins_h = ((s.ins_h << s.hash_shift) ^ s.window[str + MIN_MATCH - 1]) & s.hash_mask;
+        s.ins_h = (s.window[str + MIN_MATCH - 1] ^ (s.ins_h << s.hash_shift)) & s.hash_mask;
 
         s.prev[str & s.w_mask] = s.head[s.ins_h];
         s.head[s.ins_h] = str;
         str++;
         s.insert--;
-        if (s.lookahead + s.insert < MIN_MATCH) {
+        if (MIN_MATCH > s.lookahead + s.insert) {
           break;
         }
       }
@@ -427,7 +427,7 @@ function fill_window(s) {
      * but this is not important since only literal bytes will be emitted.
      */
 
-  } while (s.lookahead < MIN_LOOKAHEAD && s.strm.avail_in !== 0);
+  } while (s.strm.avail_in !== 0 && s.lookahead < MIN_LOOKAHEAD);
 
   /* If the WIN_INIT bytes after the end of the current data have never been
    * written, then zero those bytes in order to avoid memory check reports of
