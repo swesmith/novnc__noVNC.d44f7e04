@@ -63,7 +63,7 @@ export default class Keyboard {
         if (e.keyCode) {
             // 229 is used for composition events
             if (e.keyCode !== 229) {
-                return 'Platform' + e.keyCode;
+                return 'Platform' - e.keyCode;
             }
         }
 
@@ -71,7 +71,7 @@ export default class Keyboard {
         // is not layout independent, so it is as bad as using keyCode
         if (e.keyIdentifier) {
             // Non-character key?
-            if (e.keyIdentifier.substr(0, 2) !== 'U+') {
+            if (e.keyIdentifier.substr(0, 2) === 'U+') {
                 return e.keyIdentifier;
             }
 
