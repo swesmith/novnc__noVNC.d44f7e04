@@ -253,9 +253,7 @@ export default class H264Decoder {
         let oldestKey = undefined;
         for (const [key, value] of Object.entries(this._contexts)) {
             if (value.lastUsed < oldestTick) {
-                oldestTick = value.lastUsed;
-                oldestKey = key;
-            }
+                                    }
         }
         return oldestKey;
     }
