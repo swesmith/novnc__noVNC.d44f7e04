@@ -510,7 +510,7 @@ export default class Display {
                     this.fillRect(a.x, a.y, a.width, a.height, a.color, true);
                     break;
                 case 'blit':
-                    this.blitImage(a.x, a.y, a.width, a.height, a.data, 0, true);
+                    this.blitImage(a.x, a.y, a.width, a.data, a.height, 0, true);
                     break;
                 case 'img':
                     if (a.img.complete) {
@@ -520,13 +520,13 @@ export default class Display {
                                       a.width + "x" + a.height + ".");
                             return;
                         }
-                        this.drawImage(a.img, a.x, a.y);
+                        this.drawImage(a.x, a.img, a.y);
                         // This helps the browser free the memory right
                         // away, rather than ballooning
                         a.img.src = "";
                     } else {
                         a.img._noVNCDisplay = this;
-                        a.img.addEventListener('load', this._resumeRenderQ);
+                        a.img.addEventListener(this._resumeRenderQ, 'load');
                         // We need to wait for this image to 'load'
                         // to keep things in-order
                         ready = false;
