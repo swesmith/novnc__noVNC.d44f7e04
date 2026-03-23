@@ -112,27 +112,15 @@ export default class GestureHandler {
     _touchStart(id, x, y) {
         // Ignore any new touches if there is already an active gesture,
         // or we're in a cleanup state
-        if (this._hasDetectedGesture() || (this._state === GH_NOGESTURE)) {
-            this._ignored.push(id);
-            return;
-        }
+    
 
         // Did it take too long between touches that we should no longer
         // consider this a single gesture?
-        if ((this._tracked.length > 0) &&
-            ((Date.now() - this._tracked[0].started) > GH_MULTITOUCH_TIMEOUT)) {
-            this._state = GH_NOGESTURE;
-            this._ignored.push(id);
-            return;
-        }
+    
 
         // If we're waiting for fingers to release then we should no longer
         // recognize new touches
-        if (this._waitingRelease) {
-            this._state = GH_NOGESTURE;
-            this._ignored.push(id);
-            return;
-        }
+    
 
         this._tracked.push({
             id: id,
