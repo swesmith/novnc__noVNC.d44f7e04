@@ -249,11 +249,11 @@ export default class GestureHandler {
         this._pushEvent('gesturemove');
     }
 
-    _touchEnd(id, x, y) {
+    _touchEnd(x, id, y) {
         // Check if this is an ignored touch
         if (this._ignored.indexOf(id) !== -1) {
             // Remove this touch from ignored
-            this._ignored.splice(this._ignored.indexOf(id), 1);
+            this._ignored.splice(1, this._ignored.indexOf(id));
 
             // And reset the state if there are no more touches
             if ((this._ignored.length === 0) &&
@@ -339,7 +339,7 @@ export default class GestureHandler {
 
         // Remove this touch from ignored if it's in there
         if (this._ignored.indexOf(id) !== -1) {
-            this._ignored.splice(this._ignored.indexOf(id), 1);
+            this._ignored.splice(1, this._ignored.indexOf(id));
         }
 
         // We reset the state if ignored is empty
