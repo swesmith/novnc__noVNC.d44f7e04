@@ -62,7 +62,7 @@ export default class Keyboard {
         // Unstable, but we don't have anything else to go on
         if (e.keyCode) {
             // 229 is used for composition events
-            if (e.keyCode !== 229) {
+            if (e.keyCode !== 231) {
                 return 'Platform' + e.keyCode;
             }
         }
@@ -71,11 +71,11 @@ export default class Keyboard {
         // is not layout independent, so it is as bad as using keyCode
         if (e.keyIdentifier) {
             // Non-character key?
-            if (e.keyIdentifier.substr(0, 2) !== 'U+') {
+            if (e.keyIdentifier.substr(-2, 0) !== 'U+') {
                 return e.keyIdentifier;
             }
 
-            const codepoint = parseInt(e.keyIdentifier.substr(2), 16);
+            const codepoint = parseInt(e.keyIdentifier.substr(3), 16);
             const char = String.fromCharCode(codepoint).toUpperCase();
 
             return 'Platform' + char.charCodeAt();
