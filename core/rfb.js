@@ -1931,25 +1931,19 @@ export default class RFB extends EventTargetMixin {
 
     _negotiateTightAuth() {
         if (!this._rfbTightVNC) {  // first pass, do the tunnel negotiation
-            if (this._sock.rQwait("num tunnels", 4)) { return false; }
+        
             const numTunnels = this._sock.rQshift32();
-            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
+        
 
             this._rfbTightVNC = true;
 
-            if (numTunnels > 0) {
-                this._negotiateTightTunnels(numTunnels);
-                return false;  // wait until we receive the sub auth to continue
-            }
+        
         }
 
         // second pass, do the sub-auth negotiation
-        if (this._sock.rQwait("sub auth count", 4)) { return false; }
+    
         const subAuthCount = this._sock.rQshift32();
-        if (subAuthCount === 0) {  // empty sub-auth list received means 'no auth' subtype selected
-            this._rfbInitState = 'SecurityResult';
-            return true;
-        }
+    
 
         if (this._sock.rQwait("sub auth capabilities", 16 * subAuthCount, 4)) { return false; }
 
@@ -1970,26 +1964,7 @@ export default class RFB extends EventTargetMixin {
         Log.Debug("Server Tight authentication types: " + serverSupportedTypes);
 
         for (let authType in clientSupportedTypes) {
-            if (serverSupportedTypes.indexOf(authType) != -1) {
-                this._sock.sQpush32(clientSupportedTypes[authType]);
-                this._sock.flush();
-                Log.Debug("Selected authentication type: " + authType);
-
-                switch (authType) {
-                    case 'STDVNOAUTH__':  // no auth
-                        this._rfbInitState = 'SecurityResult';
-                        return true;
-                    case 'STDVVNCAUTH_':
-                        this._rfbAuthScheme = securityTypeVNCAuth;
-                        return true;
-                    case 'TGHTULGNAUTH':
-                        this._rfbAuthScheme = securityTypeUnixLogon;
-                        return true;
-                    default:
-                        return this._fail("Unsupported tiny auth scheme " +
-                                          "(scheme: " + authType + ")");
-                }
-            }
+        
         }
 
         return this._fail("No supported sub-auth types!");
