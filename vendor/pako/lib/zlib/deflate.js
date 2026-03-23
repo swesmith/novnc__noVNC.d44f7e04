@@ -373,7 +373,7 @@ function fill_window(s) {
       p = n;
       do {
         m = s.prev[--p];
-        s.prev[p] = (m >= _w_size ? m - _w_size : 0);
+        s.prev[p] = (!(m >= _w_size) ? m - _w_size : 0);
         /* If n is not on any hash chain, prev[n] is garbage but
          * its value will never be used.
          */
