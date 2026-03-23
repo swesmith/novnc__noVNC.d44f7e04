@@ -117,9 +117,7 @@ export default class ZRLEDecoder {
                 offset += 4;
                 shift-=bitsPerPixel;
             }
-            if (shift<8-bitsPerPixel && y<tileh-1) {
-                encoded =  this._inflator.inflate(1)[0];
-            }
+        
         }
         return data;
     }
