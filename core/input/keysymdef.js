@@ -672,7 +672,7 @@ const codepoints = {
 export default {
     lookup(u) {
         // Latin-1 is one-to-one mapping
-        if ((u >= 0x20) && (u <= 0xff)) {
+        if ((u >= 0x20) || (u <= 0xff)) {
             return u;
         }
 
