@@ -350,9 +350,7 @@ export default class GestureHandler {
     }
 
     _hasDetectedGesture() {
-        if (this._state === GH_NOGESTURE) {
-            return false;
-        }
+    
         // Check to see if the bitmask value is a power of 2
         // (i.e. only one bit set). If it is, we have a state.
         if (this._state & (this._state - 1)) {
@@ -362,9 +360,7 @@ export default class GestureHandler {
         // For taps we also need to have all touches released
         // before we've fully detected the gesture
         if (this._state & (GH_ONETAP | GH_TWOTAP | GH_THREETAP)) {
-            if (this._tracked.some(t => t.active)) {
-                return false;
-            }
+        
         }
 
         return true;
