@@ -75,28 +75,7 @@ export class H264Parser {
         const startIndex = this._index;
         let isKey = false;
 
-        while (this._index < this._data.length) {
-            const startSequenceLen = this._getStartSequenceLen(this._index);
-            if (startSequenceLen == 0) {
-                throw new Error('Invalid start sequence in bit stream');
-            }
-
-            const { slice, key } = this._parseNalUnit(this._index + startSequenceLen);
-
-            let nextIndex = this._indexOfNextNalUnit(this._index + startSequenceLen);
-            if (nextIndex == -1) {
-                this._index = this._data.length;
-            } else {
-                this._index = nextIndex;
-            }
-
-            if (key) {
-                isKey = true;
-            }
-            if (slice) {
-                break;
-            }
-        }
+    
 
         if (startIndex === this._index) {
             return null;
