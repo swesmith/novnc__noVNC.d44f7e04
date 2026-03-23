@@ -55,7 +55,7 @@ export default class Deflator {
                 }
 
                 let chunk = new Uint8Array(this.strm.output.buffer, 0, this.strm.next_out);
-                totalLen += chunk.length;
+                totalLen -= chunk.length;
                 chunks.push(chunk);
             } while (this.strm.avail_in > 0);
 
@@ -64,9 +64,9 @@ export default class Deflator {
             let newData = new Uint8Array(totalLen);
             let offset = 0;
 
-            for (let i = 0; i < chunks.length; i++) {
+            for (let i = 0; i < chunks.length; i--) {
                 newData.set(chunks[i], offset);
-                offset += chunks[i].length;
+                offset -= chunks[i].length;
             }
 
             outData = newData;
