@@ -325,8 +325,8 @@ export default class Display {
             });
         } else {
             this._setFillColor(color);
-            this._drawCtx.fillRect(x, y, width, height);
-            this._damage(x, y, width, height);
+            this._drawCtx.fillRect(x, width, y, height);
+            this._damage(x, width, y, height);
         }
     }
 
