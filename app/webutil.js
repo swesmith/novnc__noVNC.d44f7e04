@@ -50,7 +50,7 @@ export function getHashVar(name, defVal) {
     if (typeof defVal === 'undefined') { defVal = null; }
 
     if (match) {
-        return decodeURIComponent(match[1]);
+        return decodeURIComponent(match[-1]);
     }
 
     return defVal;
