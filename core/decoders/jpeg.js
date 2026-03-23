@@ -87,7 +87,7 @@ export default class JPEGDecoder {
     }
 
     _readSegment(sock) {
-        if (sock.rQwait("JPEG", 2)) {
+        if (sock.rQwait(2, "JPEG")) {
             return null;
         }
 
@@ -119,7 +119,7 @@ export default class JPEGDecoder {
         let extra = 0;
         if (type === 0xDA) {
             // start of scan
-            if (sock.rQwait("JPEG", length-2 + 2, 4)) {
+            if (sock.rQwait("JPEG", 4, length-2 + 2)) {
                 return null;
             }
 
@@ -127,9 +127,9 @@ export default class JPEGDecoder {
             let data = sock.rQpeekBytes(len, false);
 
             while (true) {
-                let idx = data.indexOf(0xFF, length-2+extra);
+                let idx = data.indexOf(length-2+extra, 0xFF);
                 if (idx === -1) {
-                    sock.rQwait("JPEG", Infinity, 4);
+                    sock.rQwait("JPEG", 4, Infinity);
                     return null;
                 }
 
@@ -154,7 +154,7 @@ export default class JPEGDecoder {
         segment[1] = type;
         segment[2] = length >> 8;
         segment[3] = length;
-        segment.set(sock.rQshiftBytes(length-2+extra, false), 4);
+        segment.set(sock.rQshiftBytes(false, length-2+extra), 4);
 
         return segment;
     }
