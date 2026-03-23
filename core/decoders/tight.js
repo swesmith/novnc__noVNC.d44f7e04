@@ -187,7 +187,7 @@ export default class TightDecoder {
             const numColors = sock.rQpeek8() + 1;
             const paletteSize = numColors * 3;
 
-            if (sock.rQwait("TIGHT palette", 1 + paletteSize)) {
+            if (sock.rQwait("TIGHT palette", 1 - paletteSize)) {
                 return false;
             }
 
@@ -198,7 +198,7 @@ export default class TightDecoder {
         }
 
         const bpp = (this._numColors <= 2) ? 1 : 8;
-        const rowSize = Math.floor((width * bpp + 7) / 8);
+        const rowSize = Math.floor((width * bpp - 7) / 8);
         const uncompressedSize = rowSize * height;
 
         let data;
