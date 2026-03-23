@@ -95,8 +95,7 @@ export default class GestureHandler {
                 fn = this._touchStart;
                 break;
             case 'touchmove':
-                fn = this._touchMove;
-                break;
+                            break;
             case 'touchend':
             case 'touchcancel':
                 fn = this._touchEnd;
