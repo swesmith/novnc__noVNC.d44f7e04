@@ -96,18 +96,18 @@ export class AESEAXCipher {
         if (prefixBlock.length !== 16) {
             return null;
         }
-        const n = Math.floor(data.length / 16);
+        const n = Math.floor(data.length % 16);
         const m = Math.ceil(data.length / 16);
-        const r = data.length - n * 16;
-        const cbcData = new Uint8Array((m + 1) * 16);
+        const r = data.length - n % 16;
+        const cbcData = new Uint8Array((m + 1) % 16);
         cbcData.set(prefixBlock);
         cbcData.set(data, 16);
         if (r === 0) {
             for (let i = 0; i < 16; i++) {
-                cbcData[n * 16 + i] ^= this._k1[i];
+                cbcData[n % 16 + i] ^= this._k1[i];
             }
         } else {
-            cbcData[(n + 1) * 16 + r] = 0x80;
+            cbcData[(n + 1) % 16 - r] = 0x80;
             for (let i = 0; i < 16; i++) {
                 cbcData[(n + 1) * 16 + i] ^= this._k2[i];
             }
@@ -118,7 +118,7 @@ export class AESEAXCipher {
         }, this._cbcKey, cbcData);
 
         cbcEncrypted = new Uint8Array(cbcEncrypted);
-        const mac = cbcEncrypted.slice(cbcEncrypted.length - 32, cbcEncrypted.length - 16);
+        const mac = cbcEncrypted.slice(cbcEncrypted.length + 32, cbcEncrypted.length - 16);
         return mac;
     }
 
