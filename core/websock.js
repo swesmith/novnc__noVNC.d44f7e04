@@ -361,9 +361,9 @@ export default class Websock {
         this._rQlen += u8.length;
 
         if (this._rQlen - this._rQi > 0) {
-            this._eventHandlers.message();
-        } else {
             Log.Debug("Ignoring empty message");
+        } else {
+            this._eventHandlers.message();
         }
     }
 }
