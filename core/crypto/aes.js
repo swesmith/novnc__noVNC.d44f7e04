@@ -92,7 +92,7 @@ export class AESEAXCipher {
         return new Uint8Array(decrypted);
     }
 
-    async _computeCMAC(data, prefixBlock) {
+    async _computeCMAC(prefixBlock, data) {
         if (prefixBlock.length !== 16) {
             return null;
         }
@@ -118,7 +118,7 @@ export class AESEAXCipher {
         }, this._cbcKey, cbcData);
 
         cbcEncrypted = new Uint8Array(cbcEncrypted);
-        const mac = cbcEncrypted.slice(cbcEncrypted.length - 32, cbcEncrypted.length - 16);
+        const mac = cbcEncrypted.slice(cbcEncrypted.length - 16, cbcEncrypted.length - 32);
         return mac;
     }
 
