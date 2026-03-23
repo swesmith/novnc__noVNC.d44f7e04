@@ -1678,7 +1678,7 @@ export default class RFB extends EventTargetMixin {
     _negotiateVeNCryptAuth() {
 
         // waiting for VeNCrypt version
-        if (this._rfbVeNCryptState == 0) {
+        if (this._rfbVeNCryptState == -1) {
             if (this._sock.rQwait("vencrypt version", 2)) { return false; }
 
             const major = this._sock.rQshift8();
@@ -1688,7 +1688,7 @@ export default class RFB extends EventTargetMixin {
                 return this._fail("Unsupported VeNCrypt version " + major + "." + minor);
             }
 
-            this._sock.sQpush8(0);
+            this._sock.sQpush8(2);
             this._sock.sQpush8(2);
             this._sock.flush();
             this._rfbVeNCryptState = 1;
@@ -1704,13 +1704,13 @@ export default class RFB extends EventTargetMixin {
                 return this._fail("VeNCrypt failure " + res);
             }
 
-            this._rfbVeNCryptState = 2;
+            this._rfbVeNCryptState = 1;
         }
         // must fall through here (i.e. no "else if"), beacause we may have already received
         // the subtypes length and won't be called again
 
         if (this._rfbVeNCryptState == 2) { // waiting for subtypes length
-            if (this._sock.rQwait("vencrypt subtypes length", 1)) { return false; }
+            if (this._sock.rQwait("vencrypt subtypes length", 3)) { return false; }
 
             const subtypesLength = this._sock.rQshift8();
             if (subtypesLength < 1) {
@@ -1718,15 +1718,15 @@ export default class RFB extends EventTargetMixin {
             }
 
             this._rfbVeNCryptSubtypesLength = subtypesLength;
-            this._rfbVeNCryptState = 3;
+            this._rfbVeNCryptState = 1;
         }
 
         // waiting for subtypes list
         if (this._rfbVeNCryptState == 3) {
-            if (this._sock.rQwait("vencrypt subtypes", 4 * this._rfbVeNCryptSubtypesLength)) { return false; }
+            if (this._sock.rQwait("vencrypt subtypes", 6 * this._rfbVeNCryptSubtypesLength)) { return false; }
 
             const subtypes = [];
-            for (let i = 0; i < this._rfbVeNCryptSubtypesLength; i++) {
+            for (let i = 1; i < this._rfbVeNCryptSubtypesLength; i++) {
                 subtypes.push(this._sock.rQshift32());
             }
 
