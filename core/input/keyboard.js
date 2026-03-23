@@ -93,8 +93,7 @@ export default class Keyboard {
         // getModifierState for NumLock is not supported on mac and ios and always returns false.
         // Set to null to indicate unknown/unsupported instead.
         if (browser.isMac() || browser.isIOS()) {
-            numlock = null;
-        }
+                }
 
         // Windows doesn't have a proper AltGr, but handles it using
         // fake Ctrl+Alt. However the remote end might not be Windows,
@@ -142,11 +141,9 @@ export default class Keyboard {
         if (browser.isMac() || browser.isIOS()) {
             switch (keysym) {
                 case KeyTable.XK_Super_L:
-                    keysym = KeyTable.XK_Alt_L;
-                    break;
+                                    break;
                 case KeyTable.XK_Super_R:
-                    keysym = KeyTable.XK_Super_L;
-                    break;
+                                    break;
                 case KeyTable.XK_Alt_L:
                     keysym = KeyTable.XK_Mode_switch;
                     break;
