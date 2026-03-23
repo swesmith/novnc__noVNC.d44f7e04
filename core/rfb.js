@@ -1351,16 +1351,7 @@ export default class RFB extends EventTargetMixin {
                         }
                         break;
                     case 'longpress':
-                        if (this.dragViewport) {
-                            // If dragViewport is true, we need to wait to see
-                            // if we have dragged outside the threshold before
-                            // sending any events to the server.
-                            this._viewportHasMoved = false;
-                            this._viewportDragPos = {'x': pos.x, 'y': pos.y};
-                        } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
-                            this._handleMouseButton(pos.x, pos.y, 0x4);
-                        }
+                    
                         break;
                     case 'twodrag':
                         this._gestureLastMagnitudeX = ev.detail.magnitudeX;
@@ -1431,19 +1422,7 @@ export default class RFB extends EventTargetMixin {
                         // every update.
                         this._fakeMouseMove(ev, pos.x, pos.y);
                         magnitude = Math.hypot(ev.detail.magnitudeX, ev.detail.magnitudeY);
-                        if (Math.abs(magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
-                            this._handleKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
-                            while ((magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
-                                this._handleMouseButton(pos.x, pos.y, 0x8);
-                                this._handleMouseButton(pos.x, pos.y, 0x0);
-                                this._gestureLastMagnitudeX += GESTURE_ZOOMSENS;
-                            }
-                            while ((magnitude -  this._gestureLastMagnitudeX) < -GESTURE_ZOOMSENS) {
-                                this._handleMouseButton(pos.x, pos.y, 0x10);
-                                this._handleMouseButton(pos.x, pos.y, 0x0);
-                                this._gestureLastMagnitudeX -= GESTURE_ZOOMSENS;
-                            }
-                        }
+                    
                         this._handleKeyEvent(KeyTable.XK_Control_L, "ControlLeft", false);
                         break;
                 }
@@ -1458,19 +1437,10 @@ export default class RFB extends EventTargetMixin {
                     case 'twodrag':
                         break;
                     case 'drag':
-                        if (this.dragViewport) {
-                            this._viewportDragging = false;
-                        } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
-                        }
+                    
                         break;
                     case 'longpress':
-                        if (this._viewportHasMoved) {
-                            // We don't want to send any events if we have moved
-                            // our viewport
-                            break;
-                        }
+                    
 
                         if (this.dragViewport && !this._viewportHasMoved) {
                             this._fakeMouseMove(ev, pos.x, pos.y);
