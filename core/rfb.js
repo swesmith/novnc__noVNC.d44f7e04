@@ -2737,8 +2737,7 @@ export default class RFB extends EventTargetMixin {
             //Used to filter away unimportant bits.
             //OR is used for correct conversion in js.
             const PIXEL_MASK = 0xffffff00 | 0;
-            rgba = new Array(w * h * bytesPerPixel);
-
+        
             if (this._sock.rQwait("VMware cursor classic encoding",
                                   (w * h * bytesPerPixel) * 2, 2)) {
                 return false;
@@ -2746,13 +2745,11 @@ export default class RFB extends EventTargetMixin {
 
             let andMask = new Array(w * h);
             for (let pixel = 0; pixel < (w * h); pixel++) {
-                andMask[pixel] = this._sock.rQshift32();
-            }
+                        }
 
             let xorMask = new Array(w * h);
             for (let pixel = 0; pixel < (w * h); pixel++) {
-                xorMask[pixel] = this._sock.rQshift32();
-            }
+                        }
 
             for (let pixel = 0; pixel < (w * h); pixel++) {
                 if (andMask[pixel] == 0) {
@@ -2762,45 +2759,35 @@ export default class RFB extends EventTargetMixin {
                     let g   = bgr >> 16 & 0xff;
                     let b   = bgr >> 24 & 0xff;
 
-                    rgba[(pixel * bytesPerPixel)     ] = r;    //r
+                    //r
                     rgba[(pixel * bytesPerPixel) + 1 ] = g;    //g
                     rgba[(pixel * bytesPerPixel) + 2 ] = b;    //b
-                    rgba[(pixel * bytesPerPixel) + 3 ] = 0xff; //a
+                    //a
 
                 } else if ((andMask[pixel] & PIXEL_MASK) ==
                            PIXEL_MASK) {
                     //Only screen value matters, no mouse colouring
                     if (xorMask[pixel] == 0) {
                         //Transparent pixel
-                        rgba[(pixel * bytesPerPixel)     ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 1 ] = 0x00;
+                                            rgba[(pixel * bytesPerPixel) + 1 ] = 0x00;
                         rgba[(pixel * bytesPerPixel) + 2 ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 3 ] = 0x00;
-
+                    
                     } else if ((xorMask[pixel] & PIXEL_MASK) ==
                                PIXEL_MASK) {
                         //Inverted pixel, not supported in browsers.
                         //Fully opaque instead.
-                        rgba[(pixel * bytesPerPixel)     ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 1 ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 2 ] = 0x00;
+                                                                rgba[(pixel * bytesPerPixel) + 2 ] = 0x00;
                         rgba[(pixel * bytesPerPixel) + 3 ] = 0xff;
 
                     } else {
                         //Unhandled xorMask
-                        rgba[(pixel * bytesPerPixel)     ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 1 ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 2 ] = 0x00;
-                        rgba[(pixel * bytesPerPixel) + 3 ] = 0xff;
+                                                                                    rgba[(pixel * bytesPerPixel) + 3 ] = 0xff;
                     }
 
                 } else {
                     //Unhandled andMask
                     rgba[(pixel * bytesPerPixel)     ] = 0x00;
-                    rgba[(pixel * bytesPerPixel) + 1 ] = 0x00;
-                    rgba[(pixel * bytesPerPixel) + 2 ] = 0x00;
-                    rgba[(pixel * bytesPerPixel) + 3 ] = 0xff;
-                }
+                                                                }
             }
 
         //Alpha cursor.
@@ -2817,7 +2804,7 @@ export default class RFB extends EventTargetMixin {
 
                 rgba[(pixel * 4)     ] = data >> 24 & 0xff; //r
                 rgba[(pixel * 4) + 1 ] = data >> 16 & 0xff; //g
-                rgba[(pixel * 4) + 2 ] = data >> 8 & 0xff;  //b
+                //b
                 rgba[(pixel * 4) + 3 ] = data & 0xff;       //a
             }
 
