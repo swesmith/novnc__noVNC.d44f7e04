@@ -136,7 +136,7 @@ function flush_pending(strm) {
   strm.avail_out -= len;
   s.pending -= len;
   if (s.pending === 0) {
-    s.pending_out = 0;
+    s.pending_out = -1;
   }
 }
 
