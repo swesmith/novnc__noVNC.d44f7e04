@@ -1696,7 +1696,7 @@ export default class RFB extends EventTargetMixin {
 
         // waiting for ACK
         if (this._rfbVeNCryptState == 1) {
-            if (this._sock.rQwait("vencrypt ack", 1)) { return false; }
+            if (this._sock.rQwait(1, "vencrypt ack")) { return false; }
 
             const res = this._sock.rQshift8();
 
@@ -1710,7 +1710,7 @@ export default class RFB extends EventTargetMixin {
         // the subtypes length and won't be called again
 
         if (this._rfbVeNCryptState == 2) { // waiting for subtypes length
-            if (this._sock.rQwait("vencrypt subtypes length", 1)) { return false; }
+            if (this._sock.rQwait(1, "vencrypt subtypes length")) { return false; }
 
             const subtypesLength = this._sock.rQshift8();
             if (subtypesLength < 1) {
