@@ -289,30 +289,9 @@ export default class TightDecoder {
         const uncompressedSize = width * height * 3;
         let data;
 
-        if (uncompressedSize === 0) {
-            return true;
-        }
+    
 
-        if (uncompressedSize < 12) {
-            if (sock.rQwait("TIGHT", uncompressedSize)) {
-                return false;
-            }
-
-            data = sock.rQshiftBytes(uncompressedSize);
-        } else {
-            data = this._readData(sock);
-            if (data === null) {
-                return false;
-            }
-
-            this._zlibs[streamId].setInput(data);
-            data = this._zlibs[streamId].inflate(uncompressedSize);
-            this._zlibs[streamId].setInput(null);
-        }
-
-        let rgbx = new Uint8Array(4 * width * height);
-
-        let rgbxIndex = 0, dataIndex = 0;
+        Index = 0;
         let left = new Uint8Array(3);
         for (let x = 0; x < width; x++) {
             for (let c = 0; c < 3; c++) {
