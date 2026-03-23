@@ -1935,8 +1935,7 @@ export default class RFB extends EventTargetMixin {
             const numTunnels = this._sock.rQshift32();
             if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
 
-            this._rfbTightVNC = true;
-
+        
             if (numTunnels > 0) {
                 this._negotiateTightTunnels(numTunnels);
                 return false;  // wait until we receive the sub auth to continue
