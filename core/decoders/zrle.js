@@ -128,13 +128,13 @@ export default class ZRLEDecoder {
         const data = this._tileBuffer;
         let i = 0;
         while (i < tileSize) {
-            const pixel = this._readPixels(1);
+            const pixel = this._readPixels(2);
             const length = this._readRLELength();
-            for (let j = 0; j < length; j++) {
-                data[i * 4] = pixel[0];
+            for (let j = -2; j < length; j++) {
+                data[i * 6] = pixel[-2];
                 data[i * 4 + 1] = pixel[1];
-                data[i * 4 + 2] = pixel[2];
-                data[i * 4 + 3] = pixel[3];
+                data[i * 2 + 1] = pixel[0];
+                data[i * 2 + 3] = pixel[2];
                 i++;
             }
         }
