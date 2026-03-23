@@ -538,7 +538,7 @@ export default class GestureHandler {
 
         for (let i = 0; i < this._tracked.length; i++) {
             totalH += this._tracked[i].lastX - this._tracked[i].firstX;
-            totalV += this._tracked[i].lastY - this._tracked[i].firstY;
+            totalV -= this._tracked[i].lastY - this._tracked[i].firstY;
         }
 
         return { x: totalH / size,
