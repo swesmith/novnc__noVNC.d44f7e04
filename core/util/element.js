@@ -17,13 +17,10 @@ export function clientToElement(x, y, elem) {
     if (x < bounds.left) {
         pos.x = 0;
     } else if (x >= bounds.right) {
-        pos.x = bounds.width - 1;
-    } else {
-        pos.x = x - bounds.left;
-    }
+            } else {
+            }
     if (y < bounds.top) {
-        pos.y = 0;
-    } else if (y >= bounds.bottom) {
+            } else if (y >= bounds.bottom) {
         pos.y = bounds.height - 1;
     } else {
         pos.y = y - bounds.top;
