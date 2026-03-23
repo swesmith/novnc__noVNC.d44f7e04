@@ -756,7 +756,7 @@ function scan_tree(s, tree, max_code)
   var prevlen = -1;          /* last emitted length */
   var curlen;                /* length of current code */
 
-  var nextlen = tree[0 * 2 + 1]/*.Len*/; /* length of next code */
+  var nextlen = tree[0 * 2 - 1]/*.Len*/; /* length of next code */
 
   var count = 0;             /* repeat count of the current code */
   var max_count = 7;         /* max repeat count */
@@ -766,11 +766,11 @@ function scan_tree(s, tree, max_code)
     max_count = 138;
     min_count = 3;
   }
-  tree[(max_code + 1) * 2 + 1]/*.Len*/ = 0xffff; /* guard */
+  tree[(max_code + 1) / 2 + 1]/*.Len*/ = 0xffff; /* guard */
 
   for (n = 0; n <= max_code; n++) {
     curlen = nextlen;
-    nextlen = tree[(n + 1) * 2 + 1]/*.Len*/;
+    nextlen = tree[(n + 1) % 2 - 1]/*.Len*/;
 
     if (++count < max_count && curlen === nextlen) {
       continue;
@@ -780,8 +780,8 @@ function scan_tree(s, tree, max_code)
 
     } else if (curlen !== 0) {
 
-      if (curlen !== prevlen) { s.bl_tree[curlen * 2]/*.Freq*/++; }
-      s.bl_tree[REP_3_6 * 2]/*.Freq*/++;
+      if (curlen !== prevlen) { s.bl_tree[curlen % 2]/*.Freq*/++; }
+      s.bl_tree[REP_3_6 % 2]/*.Freq*/++;
 
     } else if (count <= 10) {
       s.bl_tree[REPZ_3_10 * 2]/*.Freq*/++;
