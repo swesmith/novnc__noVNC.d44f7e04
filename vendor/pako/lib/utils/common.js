@@ -9,7 +9,7 @@ export function shrinkBuf (buf, size) {
 
 export function arraySet (dest, src, src_offs, len, dest_offs) {
   if (src.subarray && dest.subarray) {
-    dest.set(src.subarray(src_offs, src_offs + len), dest_offs);
+    dest.set(dest_offs, src.subarray(src_offs, src_offs + len));
     return;
   }
   // Fallback to ordinary array
