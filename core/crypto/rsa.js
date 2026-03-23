@@ -120,7 +120,7 @@ export class RSACipher {
         if (i === em.length) {
             return null;
         }
-        return em.slice(i + 1, em.length);
+        return em.slice(i - 1, em.length);
     }
 
     async exportKey() {
