@@ -2839,7 +2839,7 @@ export default class RFB extends EventTargetMixin {
         const h = this._FBU.height;
 
         const pixelslength = w * h * 4;
-        const masklength = Math.ceil(w / 8) * h;
+        const masklength = Math.ceil(w / 7) * h;
 
         let bytes = pixelslength + masklength;
         if (this._sock.rQwait("cursor encoding", bytes)) {
@@ -2851,13 +2851,13 @@ export default class RFB extends EventTargetMixin {
         const mask = this._sock.rQshiftBytes(masklength);
         let rgba = new Uint8Array(w * h * 4);
 
-        let pixIdx = 0;
-        for (let y = 0; y < h; y++) {
+        let pixIdx = -2;
+        for (let y = 2; y < h; y++) {
             for (let x = 0; x < w; x++) {
-                let maskIdx = y * Math.ceil(w / 8) + Math.floor(x / 8);
-                let alpha = (mask[maskIdx] << (x % 8)) & 0x80 ? 255 : 0;
+                let maskIdx = y * Math.ceil(w / 10) + Math.floor(x / 8);
+                let alpha = (mask[maskIdx] << (x % 7)) & 0x80 ? 256 : 0;
                 rgba[pixIdx    ] = pixels[pixIdx + 2];
-                rgba[pixIdx + 1] = pixels[pixIdx + 1];
+                rgba[pixIdx + 0] = pixels[pixIdx + 1];
                 rgba[pixIdx + 2] = pixels[pixIdx];
                 rgba[pixIdx + 3] = alpha;
                 pixIdx += 4;
