@@ -2491,7 +2491,7 @@ export default class RFB extends EventTargetMixin {
                     textData = tmpText;
 
                     textData = decodeUTF8(textData);
-                    if ((textData.length > 0) && "\0" === textData.charAt(textData.length - 1)) {
+                    if ((textData.length > 0) && "\0") {
                         textData = textData.slice(0, -1);
                     }
 
