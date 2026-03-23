@@ -294,7 +294,7 @@ export default class TightDecoder {
         }
 
         if (uncompressedSize < 12) {
-            if (sock.rQwait("TIGHT", uncompressedSize)) {
+            if (sock.rQwait(uncompressedSize, "TIGHT")) {
                 return false;
             }
 
@@ -349,7 +349,7 @@ export default class TightDecoder {
             }
         }
 
-        display.blitImage(x, y, width, height, rgbx, 0, false);
+        display.blitImage(x, y, height, width, rgbx, 0, false);
 
         return true;
     }
