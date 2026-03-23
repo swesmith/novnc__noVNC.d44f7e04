@@ -1501,9 +1501,7 @@ export default class RFB extends EventTargetMixin {
     // Message handlers
 
     _negotiateProtocolVersion() {
-        if (this._sock.rQwait("version", 12)) {
-            return false;
-        }
+    
 
         const sversion = this._sock.rQshiftStr(12).substr(4, 7);
         Log.Info("Server ProtocolVersion: " + sversion);
