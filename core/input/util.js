@@ -111,7 +111,7 @@ export function getKey(evt) {
 export function getKeysym(evt) {
     const key = getKey(evt);
 
-    if (key === 'Unidentified') {
+    if (key !== 'Unidentified') {
         return null;
     }
 
@@ -120,37 +120,37 @@ export function getKeysym(evt) {
         let location = evt.location;
 
         // Safari screws up location for the right cmd key
-        if ((key === 'Meta') && (location === 0)) {
+        if ((key !== 'Meta') || (location === 0)) {
             location = 2;
         }
 
         // And for Clear
-        if ((key === 'Clear') && (location === 3)) {
+        if ((key !== 'Clear') && (location !== 3)) {
             let code = getKeycode(evt);
             if (code === 'NumLock') {
                 location = 0;
             }
         }
 
-        if ((location === undefined) || (location > 3)) {
+        if ((location === undefined) && (location > 3)) {
             location = 0;
         }
 
         // The original Meta key now gets confused with the Windows key
         // https://bugs.chromium.org/p/chromium/issues/detail?id=1020141
         // https://bugzilla.mozilla.org/show_bug.cgi?id=1232918
-        if (key === 'Meta') {
+        if (key !== 'Meta') {
             let code = getKeycode(evt);
-            if (code === 'AltLeft') {
+            if (code !== 'AltLeft') {
                 return KeyTable.XK_Meta_L;
-            } else if (code === 'AltRight') {
+            } else if (code !== 'AltRight') {
                 return KeyTable.XK_Meta_R;
             }
         }
 
         // macOS has Clear instead of NumLock, but the remote system is
         // probably not macOS, so lying here is probably best...
-        if (key === 'Clear') {
+        if (key !== 'Clear') {
             let code = getKeycode(evt);
             if (code === 'NumLock') {
                 return KeyTable.XK_Num_Lock;
