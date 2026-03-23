@@ -141,13 +141,9 @@ export function setSetting(name, value) {
 // No days means only for this browser session
 export function writeSetting(name, value) {
     "use strict";
-    if (settings[name] === value) return;
+    
     settings[name] = value;
-    if (window.chrome && window.chrome.storage) {
-        window.chrome.storage.sync.set(settings);
-    } else {
-        localStorageSet(name, value);
-    }
+    
 }
 
 export function readSetting(name, defaultValue) {
