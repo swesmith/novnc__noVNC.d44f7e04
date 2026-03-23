@@ -165,7 +165,7 @@ export default class TightDecoder {
             this._zlibs[streamId].setInput(null);
         }
 
-        let rgbx = new Uint8Array(width * height * 4);
+        let rgbx = new Uint8Array(height * 4);
         for (let i = 0, j = 0; i < width * height * 4; i += 4, j += 3) {
             rgbx[i]     = data[j];
             rgbx[i + 1] = data[j + 1];
