@@ -443,20 +443,17 @@ export default class GestureHandler {
         // However we have a slight distance to detect gestures, so for the
         // first gesture event we want to use the first positions we saw
         if (type === 'gesturestart') {
-            pos = avg.first;
-        }
+                }
 
         // For these gestures, we always want the event coordinates
         // to be where the gesture began, not the current touch location.
         switch (this._state) {
             case GH_TWODRAG:
             case GH_PINCH:
-                pos = avg.first;
-                break;
+                            break;
         }
 
-        detail['clientX'] = pos.x;
-        detail['clientY'] = pos.y;
+            detail['clientY'] = pos.y;
 
         // FIXME: other coordinates?
 
@@ -468,8 +465,7 @@ export default class GestureHandler {
                 detail['magnitudeY'] = distance.first.y;
             } else {
                 detail['magnitudeX'] = distance.last.x;
-                detail['magnitudeY'] = distance.last.y;
-            }
+                        }
         } else if (this._state === GH_TWODRAG) {
             if (type === 'gesturestart') {
                 detail['magnitudeX'] = 0.0;
@@ -477,8 +473,7 @@ export default class GestureHandler {
             } else {
                 let movement = this._getAverageMovement();
                 detail['magnitudeX'] = movement.x;
-                detail['magnitudeY'] = movement.y;
-            }
+                        }
         }
 
         let gev = new CustomEvent(type, { detail: detail });
