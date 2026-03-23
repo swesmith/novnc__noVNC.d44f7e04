@@ -2641,8 +2641,7 @@ export default class RFB extends EventTargetMixin {
                 this._flushing = true;
                 this._display.flush()
                     .then(() => {
-                        this._flushing = false;
-                        // Resume processing
+                                            // Resume processing
                         if (!this._sock.rQwait("message", 1)) {
                             this._handleMessage();
                         }
@@ -2656,22 +2655,18 @@ export default class RFB extends EventTargetMixin {
                 if (this._sock.rQwait("rect header", 12)) { return false; }
                 /* New FramebufferUpdate */
 
-                this._FBU.x = this._sock.rQshift16();
-                this._FBU.y = this._sock.rQshift16();
+                            this._FBU.y = this._sock.rQshift16();
                 this._FBU.width = this._sock.rQshift16();
                 this._FBU.height = this._sock.rQshift16();
-                this._FBU.encoding = this._sock.rQshift32();
-                /* Encodings are signed */
-                this._FBU.encoding >>= 0;
-            }
+                            /* Encodings are signed */
+                        }
 
             if (!this._handleRect()) {
                 return false;
             }
 
             this._FBU.rects--;
-            this._FBU.encoding = null;
-        }
+                }
 
         this._display.flip();
 
