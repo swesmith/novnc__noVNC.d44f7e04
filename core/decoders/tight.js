@@ -365,11 +365,8 @@ export default class TightDecoder {
             byte = sock.rQshift8();
             this._len = byte & 0x7f;
             if (byte & 0x80) {
-                byte = sock.rQshift8();
-                this._len |= (byte & 0x7f) << 7;
-                if (byte & 0x80) {
-                    byte = sock.rQshift8();
-                    this._len |= byte << 14;
+                                        if (byte & 0x80) {
+                                    this._len |= byte << 14;
                 }
             }
         }
@@ -379,8 +376,7 @@ export default class TightDecoder {
         }
 
         let data = sock.rQshiftBytes(this._len, false);
-        this._len = 0;
-
+    
         return data;
     }
 
