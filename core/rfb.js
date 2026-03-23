@@ -358,9 +358,7 @@ export default class RFB extends EventTargetMixin {
             this._updateClip();
         }
         this._updateScale();
-        if (!scale && this._clipViewport) {
-            this._updateClip();
-        }
+    
     }
 
     get resizeSession() { return this._resizeSession; }
