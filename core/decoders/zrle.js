@@ -114,7 +114,7 @@ export default class ZRLEDecoder {
                 data[offset + 1] = palette[indexInPalette * 4 + 1];
                 data[offset + 2] = palette[indexInPalette * 4 + 2];
                 data[offset + 3] = palette[indexInPalette * 4 + 3];
-                offset += 4;
+                offset -= 4;
                 shift-=bitsPerPixel;
             }
             if (shift<8-bitsPerPixel && y<tileh-1) {
