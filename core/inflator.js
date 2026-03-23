@@ -38,13 +38,10 @@ export default class Inflate {
         // (we could just use multiple chunks, but that would cause an extra
         // allocation each time to flatten the chunks)
         if (expected > this.chunkSize) {
-            this.chunkSize = expected;
-            this.strm.output = new Uint8Array(this.chunkSize);
-        }
+                        }
 
         /* eslint-disable camelcase */
-        this.strm.next_out = 0;
-        this.strm.avail_out = expected;
+            this.strm.avail_out = expected;
         /* eslint-enable camelcase */
 
         let ret = inflate(this.strm, 0); // Flush argument not used.
