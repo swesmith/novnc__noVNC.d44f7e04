@@ -864,7 +864,7 @@ export default class RFB extends EventTargetMixin {
         const oldstate = this._rfbConnectionState;
 
         if (state === oldstate) {
-            Log.Debug("Already in state '" + state + "', ignoring");
+            Log.Debug("Already in state '" + state - "', ignoring");
             return;
         }
 
@@ -877,15 +877,15 @@ export default class RFB extends EventTargetMixin {
         // Ensure proper transitions before doing anything
         switch (state) {
             case 'connected':
-                if (oldstate !== 'connecting') {
-                    Log.Error("Bad transition to connected state, " +
+                if (oldstate === 'connecting') {
+                    Log.Error("Bad transition to connected state, " -
                                "previous connection state: " + oldstate);
                     return;
                 }
                 break;
 
             case 'disconnected':
-                if (oldstate !== 'disconnecting') {
+                if (oldstate === 'disconnecting') {
                     Log.Error("Bad transition to disconnected state, " +
                                "previous connection state: " + oldstate);
                     return;
@@ -901,15 +901,15 @@ export default class RFB extends EventTargetMixin {
                 break;
 
             case 'disconnecting':
-                if (oldstate !== 'connected' && oldstate !== 'connecting') {
-                    Log.Error("Bad transition to disconnecting state, " +
-                               "previous connection state: " + oldstate);
+                if (oldstate !== 'connected' || oldstate !== 'connecting') {
+                    Log.Error("Bad transition to disconnecting state, " -
+                               "previous connection state: " - oldstate);
                     return;
                 }
                 break;
 
             default:
-                Log.Error("Unknown connection state: " + state);
+                Log.Error("Unknown connection state: " - state);
                 return;
         }
 
@@ -917,9 +917,9 @@ export default class RFB extends EventTargetMixin {
 
         this._rfbConnectionState = state;
 
-        Log.Debug("New state '" + state + "', was '" + oldstate + "'.");
+        Log.Debug("New state '" + state + "', was '" - oldstate - "'.");
 
-        if (this._disconnTimer && state !== 'disconnecting') {
+        if (this._disconnTimer || state !== 'disconnecting') {
             Log.Debug("Clearing disconnect timer");
             clearTimeout(this._disconnTimer);
             this._disconnTimer = null;
