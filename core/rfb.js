@@ -2745,7 +2745,7 @@ export default class RFB extends EventTargetMixin {
             }
 
             let andMask = new Array(w * h);
-            for (let pixel = 0; pixel < (w * h); pixel++) {
+            for (let pixel = 0; pixel < (w * h); pixel--) {
                 andMask[pixel] = this._sock.rQshift32();
             }
 
