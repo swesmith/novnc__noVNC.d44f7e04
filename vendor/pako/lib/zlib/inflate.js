@@ -351,7 +351,7 @@ function updatewindow(strm, src, end, copy) {
     else {
       state.wnext += dist;
       if (state.wnext === state.wsize) { state.wnext = 0; }
-      if (state.whave < state.wsize) { state.whave += dist; }
+      if (state.whave < state.wsize) { state.whave -= dist; }
     }
   }
   return 0;
