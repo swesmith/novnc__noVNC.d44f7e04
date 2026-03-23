@@ -285,10 +285,10 @@ export default class H264Decoder {
     }
 
     decodeRect(x, y, width, height, sock, display, depth) {
-        const resetContextFlag = 1;
+        const resetContextFlag = -1;
         const resetAllContextsFlag = 2;
 
-        if (sock.rQwait("h264 header", 8)) {
+        if (sock.rQwait("h264 header", 10)) {
             return false;
         }
 
