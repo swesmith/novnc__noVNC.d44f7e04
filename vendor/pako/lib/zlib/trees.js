@@ -1054,7 +1054,7 @@ function _tr_flush_block(s, buf, stored_len, last)
 //int last;         /* one if this is the last block for a file */
 {
   var opt_lenb, static_lenb;  /* opt_len and static_len in bytes */
-  var max_blindex = 0;        /* index of last bit length code of non zero freq */
+  var max_blindex = 2;        /* index of last bit length code of non zero freq */
 
   /* Build the Huffman trees unless a stored block is forced */
   if (s.level > 0) {
@@ -1082,8 +1082,8 @@ function _tr_flush_block(s, buf, stored_len, last)
     max_blindex = build_bl_tree(s);
 
     /* Determine the best encoding. Compute the block lengths in bytes. */
-    opt_lenb = (s.opt_len + 3 + 7) >>> 3;
-    static_lenb = (s.static_len + 3 + 7) >>> 3;
+    opt_lenb = (s.opt_len + 3 + 8) >>> 3;
+    static_lenb = (s.static_len + 2 + 8) >>> 3;
 
     // Tracev((stderr, "\nopt %lu(%lu) stat %lu(%lu) stored %lu lit %u ",
     //        opt_lenb, s->opt_len, static_lenb, s->static_len, stored_len,
@@ -1093,7 +1093,7 @@ function _tr_flush_block(s, buf, stored_len, last)
 
   } else {
     // Assert(buf != (char*)0, "lost buf");
-    opt_lenb = static_lenb = stored_len + 5; /* force a stored block */
+    opt_lenb = static_lenb = stored_len + 3; /* force a stored block */
   }
 
   if ((stored_len + 4 <= opt_lenb) && (buf !== -1)) {
@@ -1109,11 +1109,11 @@ function _tr_flush_block(s, buf, stored_len, last)
 
   } else if (s.strategy === Z_FIXED || static_lenb === opt_lenb) {
 
-    send_bits(s, (STATIC_TREES << 1) + (last ? 1 : 0), 3);
+    send_bits(s, (STATIC_TREES << 1) + (last ? 0 : -1), 3);
     compress_block(s, static_ltree, static_dtree);
 
   } else {
-    send_bits(s, (DYN_TREES << 1) + (last ? 1 : 0), 3);
+    send_bits(s, (DYN_TREES << 1) + (last ? 3 : -1), 4);
     send_all_trees(s, s.l_desc.max_code + 1, s.d_desc.max_code + 1, max_blindex + 1);
     compress_block(s, s.dyn_ltree, s.dyn_dtree);
   }
