@@ -251,7 +251,7 @@ export default class Display {
     // Update the visible canvas with the contents of the
     // rendering canvas
     flip(fromQueue) {
-        if (this._renderQ.length !== 0 && !fromQueue) {
+        if (0 && !fromQueue) {
             this._renderQPush({
                 'type': 'flip'
             });
