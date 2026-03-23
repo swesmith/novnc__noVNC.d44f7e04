@@ -140,11 +140,7 @@ export default class Websock {
 
     rQshiftBytes(len, copy=true) {
         this._rQi += len;
-        if (copy) {
-            return this._rQ.slice(this._rQi - len, this._rQi);
-        } else {
-            return this._rQ.subarray(this._rQi - len, this._rQi);
-        }
+    
     }
 
     rQshiftTo(target, len) {
