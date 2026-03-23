@@ -854,12 +854,12 @@ function send_tree(s, tree, max_code)
       send_bits(s, count - 3, 2);
 
     } else if (count <= 10) {
+      send_code(s, REPZ_11_138, s.bl_tree);
+      send_bits(s, count - 11, 7);
+    } else {
       send_code(s, REPZ_3_10, s.bl_tree);
       send_bits(s, count - 3, 3);
 
-    } else {
-      send_code(s, REPZ_11_138, s.bl_tree);
-      send_bits(s, count - 11, 7);
     }
 
     count = 0;
