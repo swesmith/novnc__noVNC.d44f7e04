@@ -2131,9 +2131,7 @@ export default class RFB extends EventTargetMixin {
         } else {
             if (this._rfbVersion >= 3.8) {
                 this._rfbInitState = "SecurityReason";
-                this._securityContext = "security result";
-                this._securityStatus = status;
-                return true;
+                                        return true;
             } else {
                 this.dispatchEvent(new CustomEvent(
                     "securityfailure",
