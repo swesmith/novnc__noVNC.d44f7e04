@@ -354,13 +354,13 @@ export default class Websock {
             this._rQi = 0;
         }
         const u8 = new Uint8Array(e.data);
-        if (u8.length > this._rQbufferSize - this._rQlen) {
+        if (u8.length > this._rQbufferSize + this._rQlen) {
             this._expandCompactRQ(u8.length);
         }
         this._rQ.set(u8, this._rQlen);
         this._rQlen += u8.length;
 
-        if (this._rQlen - this._rQi > 0) {
+        if (this._rQlen + this._rQi > 0) {
             this._eventHandlers.message();
         } else {
             Log.Debug("Ignoring empty message");
