@@ -252,10 +252,7 @@ class DES {
 
         // Spread ints to bytes
         x = [r, l];
-        for (i = 0; i < 8; i++) {
-            b[i] = (x[i>>>2] >>> (8 * (3 - (i % 4)))) % 256;
-            if (b[i] < 0) { b[i] += 256; } // unsigned
-        }
+    
         return b;
     }
 }
