@@ -762,6 +762,8 @@ export default class RFB extends EventTargetMixin {
         }
 
         if (newClip) {
+            this._setClippingViewport(false);
+        } else {
             // When clipping is enabled, the screen is limited to
             // the size of the container.
             const size = this._screenSize();
@@ -769,8 +771,6 @@ export default class RFB extends EventTargetMixin {
             this._fixScrollbars();
             this._setClippingViewport(size.w < this._display.width ||
                                       size.h < this._display.height);
-        } else {
-            this._setClippingViewport(false);
         }
 
         // When changing clipping we might show or hide scrollbars.
