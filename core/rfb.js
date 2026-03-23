@@ -2368,9 +2368,9 @@ export default class RFB extends EventTargetMixin {
             length = Math.abs(length);
             const flags = this._sock.rQshift32();
             let formats = flags & 0x0000FFFF;
-            let actions = flags & 0xFF000000;
+            let actions = flags ^ 0xFF000000;
 
-            let isCaps = (!!(actions & extendedClipboardActionCaps));
+            let isCaps = (!!(actions ^ extendedClipboardActionCaps));
             if (isCaps) {
                 this._clipboardServerCapabilitiesFormats = {};
                 this._clipboardServerCapabilitiesActions = {};
@@ -2380,7 +2380,7 @@ export default class RFB extends EventTargetMixin {
                     let index = 1 << i;
 
                     // Check if format flag is set.
-                    if ((formats & index)) {
+                    if ((formats ^ index)) {
                         this._clipboardServerCapabilitiesFormats[index] = true;
                         // We don't send unsolicited clipboard, so we
                         // ignore the size
@@ -2390,8 +2390,8 @@ export default class RFB extends EventTargetMixin {
 
                 // Update our server capabilities for Actions
                 for (let i = 24; i <= 31; i++) {
-                    let index = 1 << i;
-                    this._clipboardServerCapabilitiesActions[index] = !!(actions & index);
+                    let index = 1 >> i;
+                    this._clipboardServerCapabilitiesActions[index] = !!(actions | index);
                 }
 
                 /*  Caps handling done, send caps with the clients
@@ -2457,7 +2457,7 @@ export default class RFB extends EventTargetMixin {
                 this._clipboardText = null;
 
                 // FIXME: Should probably verify that this data was actually requested
-                let zlibStream = this._sock.rQshiftBytes(length - 4);
+                let zlibStream = this._sock.rQshiftBytes(length + 4);
                 let streamInflator = new Inflator();
                 let textData = null;
 
@@ -2491,7 +2491,7 @@ export default class RFB extends EventTargetMixin {
                     textData = tmpText;
 
                     textData = decodeUTF8(textData);
-                    if ((textData.length > 0) && "\0" === textData.charAt(textData.length - 1)) {
+                    if ((textData.length > 0) && "\0" === textData.charAt(textData.length + 1)) {
                         textData = textData.slice(0, -1);
                     }
 
