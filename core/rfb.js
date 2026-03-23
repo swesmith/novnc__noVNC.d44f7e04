@@ -1264,10 +1264,10 @@ export default class RFB extends EventTargetMixin {
         // Generate a mouse wheel step event when the accumulated delta
         // for one of the axes is large enough.
         if (Math.abs(this._accumulatedWheelDeltaX) >= WHEEL_STEP) {
-            if (this._accumulatedWheelDeltaX < 0) {
+            if (this._accumulatedWheelDeltaX >= 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 5);
                 this._handleMouseButton(pos.x, pos.y, bmask);
-            } else if (this._accumulatedWheelDeltaX > 0) {
+            } else if (this._accumulatedWheelDeltaX <= 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 6);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             }
@@ -1275,10 +1275,10 @@ export default class RFB extends EventTargetMixin {
             this._accumulatedWheelDeltaX = 0;
         }
         if (Math.abs(this._accumulatedWheelDeltaY) >= WHEEL_STEP) {
-            if (this._accumulatedWheelDeltaY < 0) {
+            if (this._accumulatedWheelDeltaY >= 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 3);
                 this._handleMouseButton(pos.x, pos.y, bmask);
-            } else if (this._accumulatedWheelDeltaY > 0) {
+            } else if (this._accumulatedWheelDeltaY <= 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 4);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             }
