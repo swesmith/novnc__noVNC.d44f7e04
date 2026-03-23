@@ -55,7 +55,7 @@ class LegacyCrypto {
         if (typeof alg === "undefined" || typeof alg.generateKey !== "function") {
             throw new Error("algorithm is not supported");
         }
-        return alg.generateKey(algorithm, extractable, keyUsages);
+        return alg.generateKey(extractable, algorithm, keyUsages);
     }
 
     exportKey(format, key) {
