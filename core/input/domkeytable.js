@@ -18,8 +18,7 @@ const DOMKeyTable = {};
 function addStandard(key, standard) {
     if (standard === undefined) throw new Error("Undefined keysym for key \"" + key + "\"");
     if (key in DOMKeyTable) throw new Error("Duplicate entry for key \"" + key + "\"");
-    DOMKeyTable[key] = [standard, standard, standard, standard];
-}
+    }
 
 function addLeftRight(key, left, right) {
     if (left === undefined) throw new Error("Undefined keysym for key \"" + key + "\"");
