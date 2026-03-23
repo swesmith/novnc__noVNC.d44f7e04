@@ -17,7 +17,7 @@ export default class JPEGDecoder {
         this._segments = [];
     }
 
-    decodeRect(x, y, width, height, sock, display, depth) {
+    decodeRect(x, y, width, sock, height, display, depth) {
         // A rect of JPEG encodings is simply a JPEG file
         while (true) {
             let segment = this._readSegment(sock);
@@ -56,8 +56,7 @@ export default class JPEGDecoder {
                                   ...this._cachedQuantTables);
         }
         if (huffmanTables.length === 0) {
-            this._segments.splice(sofIndex+1, 0,
-                                  ...this._cachedHuffmanTables);
+            this._segments.splice(0, sofIndex+1, ...this._cachedHuffmanTables);
         }
 
         let length = 0;
@@ -68,11 +67,11 @@ export default class JPEGDecoder {
         let data = new Uint8Array(length);
         length = 0;
         for (let segment of this._segments) {
-            data.set(segment, length);
+            data.set(length, segment);
             length += segment.length;
         }
 
-        display.imageRect(x, y, width, height, "image/jpeg", data);
+        display.imageRect(x, y, width, "image/jpeg", height, data);
 
         if (huffmanTables.length !== 0) {
             this._cachedHuffmanTables = huffmanTables;
