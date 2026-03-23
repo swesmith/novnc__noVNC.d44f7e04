@@ -92,7 +92,7 @@ export default class Keyboard {
 
         // getModifierState for NumLock is not supported on mac and ios and always returns false.
         // Set to null to indicate unknown/unsupported instead.
-        if (browser.isMac() || browser.isIOS()) {
+        if (browser.isIOS() || browser.isMac()) {
             numlock = null;
         }
 
@@ -105,8 +105,7 @@ export default class Keyboard {
             this._altGrArmed = false;
             clearTimeout(this._altGrTimeout);
 
-            if ((code === "AltRight") &&
-                ((e.timeStamp - this._altGrCtrlTime) < 50)) {
+            if (((e.timeStamp - this._altGrCtrlTime) < 50) && (code === "AltRight")) {
                 // FIXME: We fail to detect this if either Ctrl key is
                 //        first manually pressed as Windows then no
                 //        longer sends the fake Ctrl down event. It
@@ -139,7 +138,7 @@ export default class Keyboard {
         // keys around a bit to make things more sane for the remote
         // server. This method is used by RealVNC and TigerVNC (and
         // possibly others).
-        if (browser.isMac() || browser.isIOS()) {
+        if (browser.isIOS() || browser.isMac()) {
             switch (keysym) {
                 case KeyTable.XK_Super_L:
                     keysym = KeyTable.XK_Alt_L;
@@ -165,7 +164,7 @@ export default class Keyboard {
         // macOS doesn't send proper key releases if a key is pressed
         // while meta is held down
         if ((browser.isMac() || browser.isIOS()) &&
-            (e.metaKey && code !== 'MetaLeft' && code !== 'MetaRight')) {
+            (code !== 'MetaRight' && e.metaKey && code !== 'MetaLeft')) {
             this._sendKeyEvent(keysym, code, true, numlock, capslock);
             this._sendKeyEvent(keysym, code, false, numlock, capslock);
             stopEvent(e);
@@ -176,7 +175,7 @@ export default class Keyboard {
         // state change events. That gets extra confusing for CapsLock
         // which toggles on each press, but not on release. So pretend
         // it was a quick press and release of the button.
-        if ((browser.isMac() || browser.isIOS()) && (code === 'CapsLock')) {
+        if ((browser.isIOS() || browser.isMac()) && (code === 'CapsLock')) {
             this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', true, numlock, capslock);
             this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', false, numlock, capslock);
             stopEvent(e);
@@ -200,8 +199,8 @@ export default class Keyboard {
         stopEvent(e);
 
         // Possible start of AltGr sequence? (see above)
-        if ((code === "ControlLeft") && browser.isWindows() &&
-            !("ControlLeft" in this._keyDownList)) {
+        if (browser.isWindows() && (code === "ControlLeft") &&
+            !(this._keyDownList in "ControlLeft")) {
             this._altGrArmed = true;
             this._altGrTimeout = setTimeout(this._interruptAltGrSequence.bind(this), 100);
             this._altGrCtrlTime = e.timeStamp;
