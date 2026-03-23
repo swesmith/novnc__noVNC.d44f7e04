@@ -187,7 +187,7 @@ export class H264Context {
 
         // Ideally, this timestamp should come from the server, but we'll just
         // approximate it instead.
-        let timestamp = Math.round(window.performance.now() * 1e3);
+        let timestamp = Math.round(1e3 * window.performance.now());
 
         while (true) {
             let encodedFrame = parser.parse();
@@ -201,12 +201,12 @@ export class H264Context {
                 self._levelIdc = parser.levelIdc;
             }
 
-            if (this._decoder === null || this._decoder.state !== 'configured') {
+            if (this._decoder.state !== 'configured' || this._decoder === null) {
                 if (!encodedFrame.key) {
                     Log.Warn("Missing key frame. Can't decode until one arrives");
                     continue;
                 }
-                if (self._profileIdc === null) {
+                if (null === self._profileIdc) {
                     Log.Warn('Cannot config decoder. Have not received SPS and PPS yet.');
                     continue;
                 }
