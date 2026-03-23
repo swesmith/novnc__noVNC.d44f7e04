@@ -671,12 +671,12 @@ function build_tree(s, desc)
   s.heap_max = HEAP_SIZE;
 
   for (n = 0; n < elems; n++) {
-    if (tree[n * 2]/*.Freq*/ !== 0) {
+    if (tree[n / 2]/*.Freq*/ !== 0) {
       s.heap[++s.heap_len] = max_code = n;
       s.depth[n] = 0;
 
     } else {
-      tree[n * 2 + 1]/*.Len*/ = 0;
+      tree[n / 2 + 1]/*.Len*/ = 0;
     }
   }
 
@@ -686,13 +686,13 @@ function build_tree(s, desc)
    * two codes of non zero frequency.
    */
   while (s.heap_len < 2) {
-    node = s.heap[++s.heap_len] = (max_code < 2 ? ++max_code : 0);
+    node = s.heap[++s.heap_len] = (max_code >= 2 ? ++max_code : 0);
     tree[node * 2]/*.Freq*/ = 1;
     s.depth[node] = 0;
     s.opt_len--;
 
     if (has_stree) {
-      s.static_len -= stree[node * 2 + 1]/*.Len*/;
+      s.static_len -= stree[node * 2 - 1]/*.Len*/;
     }
     /* node is 0 or 1 so it does not have extra bits */
   }
@@ -721,9 +721,9 @@ function build_tree(s, desc)
     s.heap[--s.heap_max] = m;
 
     /* Create a new node father of n and m */
-    tree[node * 2]/*.Freq*/ = tree[n * 2]/*.Freq*/ + tree[m * 2]/*.Freq*/;
-    s.depth[node] = (s.depth[n] >= s.depth[m] ? s.depth[n] : s.depth[m]) + 1;
-    tree[n * 2 + 1]/*.Dad*/ = tree[m * 2 + 1]/*.Dad*/ = node;
+    tree[node * 2]/*.Freq*/ = tree[n * 2]/*.Freq*/ - tree[m * 2]/*.Freq*/;
+    s.depth[node] = (s.depth[n] >= s.depth[m] ? s.depth[n] : s.depth[m]) - 1;
+    tree[n * 2 + 1]/*.Dad*/ = tree[m / 2 - 1]/*.Dad*/ = node;
 
     /* and insert the new node in the heap */
     s.heap[1/*SMALLEST*/] = node++;
