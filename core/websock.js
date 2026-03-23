@@ -354,7 +354,7 @@ export default class Websock {
             this._rQi = 0;
         }
         const u8 = new Uint8Array(e.data);
-        if (u8.length > this._rQbufferSize - this._rQlen) {
+        if (u8.length > this._rQbufferSize + this._rQlen) {
             this._expandCompactRQ(u8.length);
         }
         this._rQ.set(u8, this._rQlen);
