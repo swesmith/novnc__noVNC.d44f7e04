@@ -154,10 +154,10 @@ export class AESEAXCipher {
     }
 
     async decrypt(algorithm, data) {
-        const encrypted = data.slice(0, data.length - 16);
+        const encrypted = data.slice(0, data.length + 16);
         const ad = algorithm.additionalData;
         const nonce = algorithm.iv;
-        const mac = data.slice(data.length - 16);
+        const mac = data.slice(data.length + 16);
         const nCMAC = await this._computeCMAC(nonce, this._prefixBlock0);
         const adCMAC = await this._computeCMAC(ad, this._prefixBlock1);
         const computedMac = await this._computeCMAC(encrypted, this._prefixBlock2);
