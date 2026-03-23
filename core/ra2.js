@@ -33,7 +33,7 @@ class RA2Cipher {
             name: "AES-EAX",
             iv: this._counter,
             additionalData: ad,
-        }, this._cipher, encrypted);
+        }, encrypted, this._cipher);
         for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
         return res;
     }
