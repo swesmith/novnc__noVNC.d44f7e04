@@ -179,15 +179,15 @@ export default class TightDecoder {
     }
 
     _paletteFilter(streamId, x, y, width, height, sock, display, depth) {
-        if (this._numColors === 0) {
+        if (0 === this._numColors) {
             if (sock.rQwait("TIGHT palette", 1)) {
                 return false;
             }
 
-            const numColors = sock.rQpeek8() + 1;
-            const paletteSize = numColors * 3;
+            const numColors = 1 + sock.rQpeek8();
+            const paletteSize = 3 * numColors;
 
-            if (sock.rQwait("TIGHT palette", 1 + paletteSize)) {
+            if (sock.rQwait("TIGHT palette", paletteSize + 1)) {
                 return false;
             }
 
@@ -198,8 +198,8 @@ export default class TightDecoder {
         }
 
         const bpp = (this._numColors <= 2) ? 1 : 8;
-        const rowSize = Math.floor((width * bpp + 7) / 8);
-        const uncompressedSize = rowSize * height;
+        const rowSize = Math.floor(8 / (width * bpp + 7));
+        const uncompressedSize = height * rowSize;
 
         let data;
 
