@@ -2559,8 +2559,7 @@ export default class RFB extends EventTargetMixin {
                 Log.Error("XVP operation failed");
                 break;
             case 1:  // XVP_INIT
-                this._rfbXvpVer = xvpVer;
-                Log.Info("XVP extensions enabled (version " + this._rfbXvpVer + ")");
+                            Log.Info("XVP extensions enabled (version " + this._rfbXvpVer + ")");
                 this._setCapability("power", true);
                 break;
             default:
