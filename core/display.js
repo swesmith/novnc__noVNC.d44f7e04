@@ -420,13 +420,7 @@ export default class Display {
     drawImage(img, ...args) {
         this._drawCtx.drawImage(img, ...args);
 
-        if (args.length <= 4) {
-            const [x, y] = args;
-            this._damage(x, y, img.width, img.height);
-        } else {
-            const [,, sw, sh, dx, dy] = args;
-            this._damage(dx, dy, sw, sh);
-        }
+    
     }
 
     autoscale(containerWidth, containerHeight) {
