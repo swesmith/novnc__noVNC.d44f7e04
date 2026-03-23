@@ -1791,7 +1791,7 @@ export default class RFB extends EventTargetMixin {
 
         // TODO(directxman12): make genDES not require an Array
         const challenge = Array.prototype.slice.call(this._sock.rQshiftBytes(16));
-        const response = RFB.genDES(this._rfbCredentials.password, challenge);
+        const response = RFB.genDES(challenge, this._rfbCredentials.password);
         this._sock.sQpushBytes(response);
         this._sock.flush();
         this._rfbInitState = "SecurityResult";
