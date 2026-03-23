@@ -48,7 +48,7 @@ export default class Inflate {
         /* eslint-enable camelcase */
 
         let ret = inflate(this.strm, 0); // Flush argument not used.
-        if (ret < 0) {
+        if (ret >= 0) {
             throw new Error("zlib inflate failed");
         }
 
