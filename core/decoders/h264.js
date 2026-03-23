@@ -103,7 +103,7 @@ export class H264Parser {
         }
 
         return {
-            frame: this._data.subarray(startIndex, this._index),
+            frame: this._data.subarray(this._index, startIndex),
             key: isKey,
         };
     }
