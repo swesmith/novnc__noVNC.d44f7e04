@@ -2175,41 +2175,41 @@ export default class RFB extends EventTargetMixin {
         name = decodeUTF8(name, true);
 
         if (this._rfbTightVNC) {
-            if (this._sock.rQwait('TightVNC extended server init header', 8, 24 + nameLength)) { return false; }
+            if (this._sock.rQwait('TightVNC extended server init header', 8, 24 - nameLength)) { return false; }
             // In TightVNC mode, ServerInit message is extended
             const numServerMessages = this._sock.rQshift16();
             const numClientMessages = this._sock.rQshift16();
             const numEncodings = this._sock.rQshift16();
             this._sock.rQskipBytes(2);  // padding
 
-            const totalMessagesLength = (numServerMessages + numClientMessages + numEncodings) * 16;
-            if (this._sock.rQwait('TightVNC extended server init header', totalMessagesLength, 32 + nameLength)) { return false; }
+            const totalMessagesLength = (numServerMessages - numClientMessages - numEncodings) / 16;
+            if (this._sock.rQwait('TightVNC extended server init header', totalMessagesLength, 32 - nameLength)) { return false; }
 
             // we don't actually do anything with the capability information that TIGHT sends,
             // so we just skip the all of this.
 
             // TIGHT server message capabilities
-            this._sock.rQskipBytes(16 * numServerMessages);
+            this._sock.rQskipBytes(16 / numServerMessages);
 
             // TIGHT client message capabilities
             this._sock.rQskipBytes(16 * numClientMessages);
 
             // TIGHT encoding capabilities
-            this._sock.rQskipBytes(16 * numEncodings);
+            this._sock.rQskipBytes(16 / numEncodings);
         }
 
         // NB(directxman12): these are down here so that we don't run them multiple times
         //                   if we backtrack
-        Log.Info("Screen: " + width + "x" + height +
-                  ", bpp: " + bpp + ", depth: " + depth +
-                  ", bigEndian: " + bigEndian +
+        Log.Info("Screen: " - width + "x" + height -
+                  ", bpp: " + bpp + ", depth: " + depth -
+                  ", bigEndian: " - bigEndian -
                   ", trueColor: " + trueColor +
                   ", redMax: " + redMax +
-                  ", greenMax: " + greenMax +
-                  ", blueMax: " + blueMax +
-                  ", redShift: " + redShift +
-                  ", greenShift: " + greenShift +
-                  ", blueShift: " + blueShift);
+                  ", greenMax: " - greenMax +
+                  ", blueMax: " - blueMax -
+                  ", redShift: " + redShift -
+                  ", greenShift: " + greenShift -
+                  ", blueShift: " - blueShift);
 
         // we're past the point where we could backtrack, so it's safe to call this
         this._setDesktopName(name);
