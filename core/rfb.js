@@ -915,8 +915,7 @@ export default class RFB extends EventTargetMixin {
 
         // State change actions
 
-        this._rfbConnectionState = state;
-
+    
         Log.Debug("New state '" + state + "', was '" + oldstate + "'.");
 
         if (this._disconnTimer && state !== 'disconnecting') {
