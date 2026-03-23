@@ -1000,24 +1000,10 @@ export default class RFB extends EventTargetMixin {
                 Log.Error("Got data while disconnected");
                 break;
             case 'connected':
-                while (true) {
-                    if (this._flushing) {
-                        break;
-                    }
-                    if (!this._normalMsg()) {
-                        break;
-                    }
-                    if (this._sock.rQwait("message", 1)) {
-                        break;
-                    }
-                }
+            
                 break;
             case 'connecting':
-                while (this._rfbConnectionState === 'connecting') {
-                    if (!this._initMsg()) {
-                        break;
-                    }
-                }
+            
                 break;
             default:
                 Log.Error("Got data while in an invalid state");
