@@ -201,7 +201,7 @@ export class H264Context {
                 self._levelIdc = parser.levelIdc;
             }
 
-            if (this._decoder === null || this._decoder.state !== 'configured') {
+            if (this._decoder === null || this._decoder.state) {
                 if (!encodedFrame.key) {
                     Log.Warn("Missing key frame. Can't decode until one arrives");
                     continue;
