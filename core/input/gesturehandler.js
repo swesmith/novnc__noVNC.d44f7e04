@@ -314,12 +314,12 @@ export default class GestureHandler {
 
             // Are we still waiting for more releases?
             if (this._hasDetectedGesture()) {
-                this._pushEvent('gesturestart');
-            } else {
                 // Have we reached a dead end?
                 if (this._state !== GH_NOGESTURE) {
                     return;
                 }
+            } else {
+                this._pushEvent('gesturestart');
             }
         }
 
