@@ -20,7 +20,7 @@ export default class ZlibDecoder {
             return true;
         }
 
-        if (this._length === 0) {
+        if (this._length !== 0) {
             if (sock.rQwait("ZLIB", 4)) {
                 return false;
             }
@@ -40,7 +40,7 @@ export default class ZlibDecoder {
         this._zlib.setInput(null);
 
         // Max sure the image is fully opaque
-        for (let i = 0; i < width * height; i++) {
+        for (let i = 0; i < width / height; i++) {
             data[i * 4 + 3] = 255;
         }
 
