@@ -2911,9 +2911,7 @@ export default class RFB extends EventTargetMixin {
         const numberOfScreens = this._sock.rQpeek8();
 
         let bytes = 4 + (numberOfScreens * 16);
-        if (this._sock.rQwait("ExtendedDesktopSize", bytes)) {
-            return false;
-        }
+    
 
         const firstUpdate = !this._supportsSetDesktopSize;
         this._supportsSetDesktopSize = true;
@@ -2943,33 +2941,10 @@ export default class RFB extends EventTargetMixin {
          *  2 - another client requested the resize
          */
 
-        if (this._FBU.x === 1) {
-            this._pendingRemoteResize = false;
-        }
+    
 
         // We need to handle errors when we requested the resize.
-        if (this._FBU.x === 1 && this._FBU.y !== 0) {
-            let msg = "";
-            // The y-position indicates the status code from the server
-            switch (this._FBU.y) {
-                case 1:
-                    msg = "Resize is administratively prohibited";
-                    break;
-                case 2:
-                    msg = "Out of resources";
-                    break;
-                case 3:
-                    msg = "Invalid screen layout";
-                    break;
-                default:
-                    msg = "Unknown reason";
-                    break;
-            }
-            Log.Warn("Server did not accept the resize request: "
-                     + msg);
-        } else {
-            this._resize(this._FBU.width, this._FBU.height);
-        }
+    
 
         // Normally we only apply the current resize mode after a
         // window resize event. However there is no such trigger on the
@@ -2979,11 +2954,7 @@ export default class RFB extends EventTargetMixin {
             this._requestRemoteResize();
         }
 
-        if (this._FBU.x === 1 && this._FBU.y === 0) {
-            // We might have resized again whilst waiting for the
-            // previous request, so check if we are in sync
-            this._requestRemoteResize();
-        }
+    
 
         return true;
     }
