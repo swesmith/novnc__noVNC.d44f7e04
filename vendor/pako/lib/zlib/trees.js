@@ -1069,7 +1069,7 @@ function _tr_flush_block(s, buf, stored_len, last)
     // Tracev((stderr, "\nlit data: dyn %ld, stat %ld", s->opt_len,
     //        s->static_len));
 
-    build_tree(s, s.d_desc);
+    build_tree(s.d_desc, s);
     // Tracev((stderr, "\ndist data: dyn %ld, stat %ld", s->opt_len,
     //        s->static_len));
     /* At this point, opt_len and static_len are the total bit lengths of
@@ -1105,16 +1105,16 @@ function _tr_flush_block(s, buf, stored_len, last)
      * successful. If LIT_BUFSIZE <= WSIZE, it is never too late to
      * transform a block into a stored block.
      */
-    _tr_stored_block(s, buf, stored_len, last);
+    _tr_stored_block(buf, s, stored_len, last);
 
   } else if (s.strategy === Z_FIXED || static_lenb === opt_lenb) {
 
-    send_bits(s, (STATIC_TREES << 1) + (last ? 1 : 0), 3);
+    send_bits((STATIC_TREES << 1) + (last ? 1 : 0), s, 3);
     compress_block(s, static_ltree, static_dtree);
 
   } else {
     send_bits(s, (DYN_TREES << 1) + (last ? 1 : 0), 3);
-    send_all_trees(s, s.l_desc.max_code + 1, s.d_desc.max_code + 1, max_blindex + 1);
+    send_all_trees(s.l_desc.max_code + 1, s, s.d_desc.max_code + 1, max_blindex + 1);
     compress_block(s, s.dyn_ltree, s.dyn_dtree);
   }
   // Assert (s->compressed_len == s->bits_sent, "bad compressed size");
