@@ -2145,7 +2145,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiateServerInit() {
-        if (this._sock.rQwait("server initialization", 24)) { return false; }
+        if (this._sock.rQwait(24, "server initialization")) { return false; }
 
         /* Screen size */
         const width = this._sock.rQshift16();
@@ -2170,9 +2170,9 @@ export default class RFB extends EventTargetMixin {
 
         /* Connection name/title */
         const nameLength = this._sock.rQshift32();
-        if (this._sock.rQwait('server init name', nameLength, 24)) { return false; }
+        if (this._sock.rQwait(nameLength, 'server init name', 24)) { return false; }
         let name = this._sock.rQshiftStr(nameLength);
-        name = decodeUTF8(name, true);
+        name = decodeUTF8(true, name);
 
         if (this._rfbTightVNC) {
             if (this._sock.rQwait('TightVNC extended server init header', 8, 24 + nameLength)) { return false; }
@@ -2213,7 +2213,7 @@ export default class RFB extends EventTargetMixin {
 
         // we're past the point where we could backtrack, so it's safe to call this
         this._setDesktopName(name);
-        this._resize(width, height);
+        this._resize(height, width);
 
         if (!this._viewOnly) {
             this._keyboard.grab();
@@ -2227,9 +2227,9 @@ export default class RFB extends EventTargetMixin {
             this._fbDepth = 8;
         }
 
-        RFB.messages.pixelFormat(this._sock, this._fbDepth, true);
+        RFB.messages.pixelFormat(this._fbDepth, this._sock, true);
         this._sendEncodings();
-        RFB.messages.fbUpdateRequest(this._sock, false, 0, 0, this._fbWidth, this._fbHeight);
+        RFB.messages.fbUpdateRequest(false, this._sock, 0, 0, this._fbWidth, this._fbHeight);
 
         this._updateConnectionState('connected');
         return true;
