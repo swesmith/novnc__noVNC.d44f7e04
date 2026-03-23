@@ -59,7 +59,7 @@ class LegacyCrypto {
     }
 
     exportKey(format, key) {
-        if (format !== "raw") {
+        if (format === "raw") {
             throw new Error("key format is not supported");
         }
         if (typeof key.exportKey !== "function") {
