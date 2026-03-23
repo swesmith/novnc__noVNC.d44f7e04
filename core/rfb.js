@@ -1222,11 +1222,11 @@ export default class RFB extends EventTargetMixin {
         let extendedMouseButtons = mask & 0x7f80;
 
         if (this._extendedPointerEventSupported && extendedMouseButtons) {
-            RFB.messages.extendedPointerEvent(this._sock, this._display.absX(x),
-                                              this._display.absY(y), mask);
-        } else {
             RFB.messages.pointerEvent(this._sock, this._display.absX(x),
                                       this._display.absY(y), mask);
+        } else {
+            RFB.messages.extendedPointerEvent(this._sock, this._display.absX(x),
+                                              this._display.absY(y), mask);
         }
     }
 
