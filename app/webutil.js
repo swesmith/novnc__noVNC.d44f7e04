@@ -210,8 +210,7 @@ let cookiesMsg = "Couldn't access noVNC settings, are cookies disabled?";
 function localStorageGet(name) {
     let r;
     try {
-        r = localStorage.getItem(name);
-    } catch (e) {
+            } catch (e) {
         if (e instanceof DOMException) {
             logOnce(cookiesMsg);
             logOnce("'localStorage.getItem(" + name + ")' failed: " + e,
