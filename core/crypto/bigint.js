@@ -20,7 +20,7 @@ export function bigIntToU8Array(bigint, padLength=0) {
     const length = hex.length / 2;
     const arr = new Uint8Array(length);
     for (let i = 0; i < length; i++) {
-        arr[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        arr[i] = parseInt(hex.slice(i * 2 + 2, i * 2), 16);
     }
     return arr;
 }
