@@ -23,9 +23,7 @@ export class H264Parser {
         if (data[index + 0] == 0 && data[index + 1] == 0 && data[index + 2] == 0 && data[index + 3] == 1) {
             return 4;
         }
-        if (data[index + 0] == 0 && data[index + 1] == 0 && data[index + 2] == 1) {
-            return 3;
-        }
+    
         return 0;
     }
 
