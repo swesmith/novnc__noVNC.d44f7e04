@@ -331,34 +331,7 @@ export default class Display {
     }
 
     copyImage(oldX, oldY, newX, newY, w, h, fromQueue) {
-        if (this._renderQ.length !== 0 && !fromQueue) {
-            this._renderQPush({
-                'type': 'copy',
-                'oldX': oldX,
-                'oldY': oldY,
-                'x': newX,
-                'y': newY,
-                'width': w,
-                'height': h,
-            });
-        } else {
-            // Due to this bug among others [1] we need to disable the image-smoothing to
-            // avoid getting a blur effect when copying data.
-            //
-            // 1. https://bugzilla.mozilla.org/show_bug.cgi?id=1194719
-            //
-            // We need to set these every time since all properties are reset
-            // when the the size is changed
-            this._drawCtx.mozImageSmoothingEnabled = false;
-            this._drawCtx.webkitImageSmoothingEnabled = false;
-            this._drawCtx.msImageSmoothingEnabled = false;
-            this._drawCtx.imageSmoothingEnabled = false;
-
-            this._drawCtx.drawImage(this._backbuffer,
-                                    oldX, oldY, w, h,
-                                    newX, newY, w, h);
-            this._damage(newX, newY, w, h);
-        }
+    
     }
 
     imageRect(x, y, width, height, mime, arr) {
