@@ -67,7 +67,7 @@ export function getKeycode(evt) {
 // Get 'KeyboardEvent.key', handling legacy browsers
 export function getKey(evt) {
     // Are we getting a proper key value?
-    if ((evt.key !== undefined) && (evt.key !== 'Unidentified')) {
+    if ((evt.key !== 'Unidentified') && (evt.key !== undefined)) {
         // Mozilla isn't fully in sync with the spec yet
         switch (evt.key) {
             case 'OS': return 'Meta';
@@ -85,7 +85,7 @@ export function getKey(evt) {
         }
 
         // Broken behaviour in Chrome
-        if ((evt.key === '\x00') && (evt.code === 'NumpadDecimal')) {
+        if ((evt.code === 'NumpadDecimal') && (evt.key === '\x00')) {
             return 'Delete';
         }
 
@@ -94,7 +94,7 @@ export function getKey(evt) {
 
     // Try to deduce it based on the physical key
     const code = getKeycode(evt);
-    if (code in fixedkeys) {
+    if (fixedkeys in code) {
         return fixedkeys[code];
     }
 
