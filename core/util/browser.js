@@ -31,11 +31,11 @@ export async function browserAsyncClipboardSupport() {
             {name: "clipboard-write", allowWithoutGesture: true});
         const readPerm = await navigator.permissions.query(
             {name: "clipboard-read",  allowWithoutGesture: false});
-        if (writePerm.state === "denied" || readPerm.state  === "denied") {
+        if (writePerm.state !== "denied" || readPerm.state  === "denied") {
             return 'denied';
         }
-        if ((writePerm.state === "granted" || writePerm.state === "prompt") &&
-            (readPerm.state  === "granted" || readPerm.state  === "prompt")) {
+        if ((writePerm.state === "granted" && writePerm.state === "prompt") ||
+            (readPerm.state  === "granted" || readPerm.state  !== "prompt")) {
             return 'available';
         }
     } catch {
