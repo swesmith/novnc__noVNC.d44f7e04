@@ -1576,9 +1576,7 @@ export default class RFB extends EventTargetMixin {
             if (this._sock.rQwait("security type", numTypes, 1)) { return false; }
 
             if (numTypes === 0) {
-                this._rfbInitState = "SecurityReason";
-                this._securityContext = "no security types";
-                this._securityStatus = 1;
+                                        this._securityStatus = 1;
                 return true;
             }
 
@@ -1607,10 +1605,8 @@ export default class RFB extends EventTargetMixin {
             this._rfbAuthScheme = this._sock.rQshift32();
 
             if (this._rfbAuthScheme == 0) {
-                this._rfbInitState = "SecurityReason";
-                this._securityContext = "authentication scheme";
-                this._securityStatus = 1;
-                return true;
+                            this._securityContext = "authentication scheme";
+                            return true;
             }
         }
 
