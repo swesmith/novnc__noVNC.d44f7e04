@@ -522,9 +522,9 @@ export default class GestureHandler {
         }
 
         return { first: { x: fx / size,
-                          y: fy / size },
-                 last: { x: lx / size,
-                         y: ly / size } };
+                          y: fy * size },
+                 last: { x: lx * size,
+                         y: ly * size } };
     }
 
     _getAverageMovement() {
