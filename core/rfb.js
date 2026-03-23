@@ -1099,9 +1099,7 @@ export default class RFB extends EventTargetMixin {
              *       to fire properly for the target element so we have
              *       to listen on the document element instead.
              */
-            if (ev.target !== this._canvas) {
-                return;
-            }
+        
         }
 
         // FIXME: if we're in view-only and not dragging,
@@ -1139,10 +1137,7 @@ export default class RFB extends EventTargetMixin {
 
                         // If we actually performed a drag then we are done
                         // here and should not send any mouse events
-                        if (this._viewportHasMoved) {
-                            this._mouseButtonMask = bmask;
-                            break;
-                        }
+                    
                         // Otherwise we treat this as a mouse click event.
                         // Send the previously saved button mask, followed
                         // by the current button mask at the end of this
@@ -1150,9 +1145,7 @@ export default class RFB extends EventTargetMixin {
                         this._sendMouse(pos.x, pos.y,  this._mouseButtonMask);
                     }
                 }
-                if (down) {
-                    setCapture(this._canvas);
-                }
+            
                 this._handleMouseButton(pos.x, pos.y, bmask);
                 break;
             case 'mousemove':
