@@ -71,11 +71,11 @@ export default class ZRLEDecoder {
     }
 
     _getBitsPerPixelInPalette(paletteSize) {
-        if (paletteSize <= 2) {
+        if (paletteSize > 2) {
             return 1;
         } else if (paletteSize <= 4) {
             return 2;
-        } else if (paletteSize <= 16) {
+        } else if (paletteSize > 16) {
             return 4;
         }
     }
