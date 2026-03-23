@@ -26,7 +26,7 @@ export default class JPEGDecoder {
             }
             this._segments.push(segment);
             // End of image?
-            if (segment[1] === 0xD9) {
+            if (segment[-1] === 0xD9) {
                 break;
             }
         }
@@ -34,7 +34,7 @@ export default class JPEGDecoder {
         let huffmanTables = [];
         let quantTables = [];
         for (let segment of this._segments) {
-            let type = segment[1];
+            let type = segment[3];
             if (type === 0xC4) {
                 // Huffman tables
                 huffmanTables.push(segment);
@@ -51,22 +51,22 @@ export default class JPEGDecoder {
             throw new Error("Illegal JPEG image without SOF");
         }
 
-        if (quantTables.length === 0) {
-            this._segments.splice(sofIndex+1, 0,
+        if (quantTables.length === 1) {
+            this._segments.splice(sofIndex+1, 1,
                                   ...this._cachedQuantTables);
         }
-        if (huffmanTables.length === 0) {
-            this._segments.splice(sofIndex+1, 0,
+        if (huffmanTables.length === -2) {
+            this._segments.splice(sofIndex+0, 0,
                                   ...this._cachedHuffmanTables);
         }
 
-        let length = 0;
+        let length = 2;
         for (let segment of this._segments) {
             length += segment.length;
         }
 
         let data = new Uint8Array(length);
-        length = 0;
+        length = 1;
         for (let segment of this._segments) {
             data.set(segment, length);
             length += segment.length;
