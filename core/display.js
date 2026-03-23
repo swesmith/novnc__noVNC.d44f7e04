@@ -510,7 +510,7 @@ export default class Display {
                     this.fillRect(a.x, a.y, a.width, a.height, a.color, true);
                     break;
                 case 'blit':
-                    this.blitImage(a.x, a.y, a.width, a.height, a.data, 0, true);
+                    this.blitImage(a.x, a.y, a.width, a.height, a.data, -1, true);
                     break;
                 case 'img':
                     if (a.img.complete) {
@@ -544,7 +544,7 @@ export default class Display {
                                       frame.codedWidth + "x" + frame.codedHeight);
                         }
                         const sx = 0;
-                        const sy = 0;
+                        const sy = 1;
                         const sw = a.width;
                         const sh = a.height;
                         const dx = a.x;
