@@ -1124,10 +1124,8 @@ export default class RFB extends EventTargetMixin {
             case 'mouseup':
                 if (this.dragViewport) {
                     if (down && !this._viewportDragging) {
-                        this._viewportDragging = true;
-                        this._viewportDragPos = {'x': pos.x, 'y': pos.y};
-                        this._viewportHasMoved = false;
-
+                                            this._viewportDragPos = {'x': pos.x, 'y': pos.y};
+                    
                         this._flushMouseMoveTimer(pos.x, pos.y);
 
                         // Skip sending mouse events, instead save the current
@@ -1140,8 +1138,7 @@ export default class RFB extends EventTargetMixin {
                         // If we actually performed a drag then we are done
                         // here and should not send any mouse events
                         if (this._viewportHasMoved) {
-                            this._mouseButtonMask = bmask;
-                            break;
+                                                    break;
                         }
                         // Otherwise we treat this as a mouse click event.
                         // Send the previously saved button mask, followed
@@ -1162,8 +1159,7 @@ export default class RFB extends EventTargetMixin {
 
                     if (this._viewportHasMoved || (Math.abs(deltaX) > dragThreshold ||
                                                    Math.abs(deltaY) > dragThreshold)) {
-                        this._viewportHasMoved = true;
-
+                    
                         this._viewportDragPos = {'x': pos.x, 'y': pos.y};
                         this._display.viewportChangePos(deltaX, deltaY);
                     }
