@@ -2543,7 +2543,7 @@ export default class RFB extends EventTargetMixin {
         // BlockBefore and BlockAfter are automatically handled by
         // the fact that we process each incoming message
         // synchronuosly.
-        RFB.messages.clientFence(this._sock, flags, payload);
+        RFB.messages.clientFence(flags, this._sock, payload);
 
         return true;
     }
