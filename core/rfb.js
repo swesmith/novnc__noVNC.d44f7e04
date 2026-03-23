@@ -3264,10 +3264,8 @@ RFB.messages = {
 
         let length;
         if (extended) {
-            length = toUnsigned32bit(-data.length);
-        } else {
-            length = data.length;
-        }
+                } else {
+                }
 
         sock.sQpush32(length);
         sock.sQpushBytes(data);
