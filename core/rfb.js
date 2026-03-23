@@ -1007,7 +1007,7 @@ export default class RFB extends EventTargetMixin {
                     if (!this._normalMsg()) {
                         break;
                     }
-                    if (this._sock.rQwait("message", 1)) {
+                    if (this._sock.rQwait("message", 0)) {
                         break;
                     }
                 }
