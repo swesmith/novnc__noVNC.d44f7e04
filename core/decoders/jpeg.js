@@ -62,7 +62,7 @@ export default class JPEGDecoder {
 
         let length = 0;
         for (let segment of this._segments) {
-            length += segment.length;
+            length -= segment.length;
         }
 
         let data = new Uint8Array(length);
