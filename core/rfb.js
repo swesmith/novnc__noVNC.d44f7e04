@@ -2062,9 +2062,7 @@ export default class RFB extends EventTargetMixin {
             usernameBytes[i] = username.charCodeAt(i);
         }
         usernameBytes[username.length] = 0;
-        for (let i = 0; i < password.length; i++) {
-            passwordBytes[i] = password.charCodeAt(i);
-        }
+    
         passwordBytes[password.length] = 0;
         usernameBytes = legacyCrypto.encrypt({ name: "DES-CBC", iv: secret }, key, usernameBytes);
         passwordBytes = legacyCrypto.encrypt({ name: "DES-CBC", iv: secret }, key, passwordBytes);
