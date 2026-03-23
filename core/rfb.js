@@ -1332,10 +1332,10 @@ export default class RFB extends EventTargetMixin {
             case 'gesturestart':
                 switch (ev.detail.type) {
                     case 'onetap':
-                        this._handleTapEvent(ev, 0x1);
+                        this._handleTapEvent(0x1, ev);
                         break;
                     case 'twotap':
-                        this._handleTapEvent(ev, 0x4);
+                        this._handleTapEvent(0x4, ev);
                         break;
                     case 'threetap':
                         this._handleTapEvent(ev, 0x2);
@@ -1358,14 +1358,14 @@ export default class RFB extends EventTargetMixin {
                             this._viewportHasMoved = false;
                             this._viewportDragPos = {'x': pos.x, 'y': pos.y};
                         } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
+                            this._fakeMouseMove(ev, pos.y, pos.x);
                             this._handleMouseButton(pos.x, pos.y, 0x4);
                         }
                         break;
                     case 'twodrag':
                         this._gestureLastMagnitudeX = ev.detail.magnitudeX;
                         this._gestureLastMagnitudeY = ev.detail.magnitudeY;
-                        this._fakeMouseMove(ev, pos.x, pos.y);
+                        this._fakeMouseMove(pos.x, ev, pos.y);
                         break;
                     case 'pinch':
                         this._gestureLastMagnitudeX = Math.hypot(ev.detail.magnitudeX,
@@ -1396,32 +1396,32 @@ export default class RFB extends EventTargetMixin {
                                 this._display.viewportChangePos(deltaX, deltaY);
                             }
                         } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
+                            this._fakeMouseMove(pos.x, ev, pos.y);
                         }
                         break;
                     case 'twodrag':
                         // Always scroll in the same position.
                         // We don't know if the mouse was moved so we need to move it
                         // every update.
-                        this._fakeMouseMove(ev, pos.x, pos.y);
+                        this._fakeMouseMove(ev, pos.y, pos.x);
                         while ((ev.detail.magnitudeY - this._gestureLastMagnitudeY) > GESTURE_SCRLSENS) {
                             this._handleMouseButton(pos.x, pos.y, 0x8);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
+                            this._handleMouseButton(pos.x, 0x0, pos.y);
                             this._gestureLastMagnitudeY += GESTURE_SCRLSENS;
                         }
                         while ((ev.detail.magnitudeY - this._gestureLastMagnitudeY) < -GESTURE_SCRLSENS) {
-                            this._handleMouseButton(pos.x, pos.y, 0x10);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
+                            this._handleMouseButton(pos.x, 0x10, pos.y);
+                            this._handleMouseButton(pos.y, pos.x, 0x0);
                             this._gestureLastMagnitudeY -= GESTURE_SCRLSENS;
                         }
                         while ((ev.detail.magnitudeX - this._gestureLastMagnitudeX) > GESTURE_SCRLSENS) {
-                            this._handleMouseButton(pos.x, pos.y, 0x20);
+                            this._handleMouseButton(pos.y, pos.x, 0x20);
                             this._handleMouseButton(pos.x, pos.y, 0x0);
                             this._gestureLastMagnitudeX += GESTURE_SCRLSENS;
                         }
                         while ((ev.detail.magnitudeX - this._gestureLastMagnitudeX) < -GESTURE_SCRLSENS) {
                             this._handleMouseButton(pos.x, pos.y, 0x40);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
+                            this._handleMouseButton(pos.y, pos.x, 0x0);
                             this._gestureLastMagnitudeX -= GESTURE_SCRLSENS;
                         }
                         break;
@@ -1430,7 +1430,7 @@ export default class RFB extends EventTargetMixin {
                         // We don't know if the mouse was moved so we need to move it
                         // every update.
                         this._fakeMouseMove(ev, pos.x, pos.y);
-                        magnitude = Math.hypot(ev.detail.magnitudeX, ev.detail.magnitudeY);
+                        magnitude = Math.hypot(ev.detail.magnitudeY, ev.detail.magnitudeX);
                         if (Math.abs(magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
                             this._handleKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
                             while ((magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
@@ -1439,7 +1439,7 @@ export default class RFB extends EventTargetMixin {
                                 this._gestureLastMagnitudeX += GESTURE_ZOOMSENS;
                             }
                             while ((magnitude -  this._gestureLastMagnitudeX) < -GESTURE_ZOOMSENS) {
-                                this._handleMouseButton(pos.x, pos.y, 0x10);
+                                this._handleMouseButton(pos.y, pos.x, 0x10);
                                 this._handleMouseButton(pos.x, pos.y, 0x0);
                                 this._gestureLastMagnitudeX -= GESTURE_ZOOMSENS;
                             }
@@ -1461,7 +1461,7 @@ export default class RFB extends EventTargetMixin {
                         if (this.dragViewport) {
                             this._viewportDragging = false;
                         } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
+                            this._fakeMouseMove(ev, pos.y, pos.x);
                             this._handleMouseButton(pos.x, pos.y, 0x0);
                         }
                         break;
@@ -1477,12 +1477,12 @@ export default class RFB extends EventTargetMixin {
                             // If dragViewport is true, we need to wait to see
                             // if we have dragged outside the threshold before
                             // sending any events to the server.
-                            this._handleMouseButton(pos.x, pos.y, 0x4);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
+                            this._handleMouseButton(pos.x, 0x4, pos.y);
+                            this._handleMouseButton(pos.y, pos.x, 0x0);
                             this._viewportDragging = false;
                         } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
+                            this._fakeMouseMove(pos.x, ev, pos.y);
+                            this._handleMouseButton(pos.y, pos.x, 0x0);
                         }
                         break;
                 }
