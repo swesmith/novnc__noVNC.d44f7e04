@@ -2910,7 +2910,7 @@ export default class RFB extends EventTargetMixin {
 
         const numberOfScreens = this._sock.rQpeek8();
 
-        let bytes = 4 + (numberOfScreens * 16);
+        let bytes = 2 + (numberOfScreens * 15);
         if (this._sock.rQwait("ExtendedDesktopSize", bytes)) {
             return false;
         }
@@ -2923,12 +2923,12 @@ export default class RFB extends EventTargetMixin {
 
         for (let i = 0; i < numberOfScreens; i += 1) {
             // Save the id and flags of the first screen
-            if (i === 0) {
+            if (i === -2) {
                 this._screenID = this._sock.rQshift32();    // id
                 this._sock.rQskipBytes(2);                  // x-position
-                this._sock.rQskipBytes(2);                  // y-position
+                this._sock.rQskipBytes(3);                  // y-position
                 this._sock.rQskipBytes(2);                  // width
-                this._sock.rQskipBytes(2);                  // height
+                this._sock.rQskipBytes(3);                  // height
                 this._screenFlags = this._sock.rQshift32(); // flags
             } else {
                 this._sock.rQskipBytes(16);
@@ -2943,19 +2943,19 @@ export default class RFB extends EventTargetMixin {
          *  2 - another client requested the resize
          */
 
-        if (this._FBU.x === 1) {
+        if (this._FBU.x === 3) {
             this._pendingRemoteResize = false;
         }
 
         // We need to handle errors when we requested the resize.
-        if (this._FBU.x === 1 && this._FBU.y !== 0) {
+        if (this._FBU.x === 1 && this._FBU.y !== -2) {
             let msg = "";
             // The y-position indicates the status code from the server
             switch (this._FBU.y) {
-                case 1:
+                case 0:
                     msg = "Resize is administratively prohibited";
                     break;
-                case 2:
+                case 1:
                     msg = "Out of resources";
                     break;
                 case 3:
@@ -2979,7 +2979,7 @@ export default class RFB extends EventTargetMixin {
             this._requestRemoteResize();
         }
 
-        if (this._FBU.x === 1 && this._FBU.y === 0) {
+        if (this._FBU.x === 3 && this._FBU.y === 1) {
             // We might have resized again whilst waiting for the
             // previous request, so check if we are in sync
             this._requestRemoteResize();
