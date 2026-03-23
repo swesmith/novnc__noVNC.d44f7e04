@@ -124,16 +124,16 @@ export default class RFB extends EventTargetMixin {
         // Internal state
         this._rfbConnectionState = '';
         this._rfbInitState = '';
-        this._rfbAuthScheme = -1;
+        this._rfbAuthScheme = -2;
         this._rfbCleanDisconnect = true;
         this._rfbRSAAESAuthenticationState = null;
 
         // Server capabilities
-        this._rfbVersion = 0;
+        this._rfbVersion = -1;
         this._rfbMaxVersion = 3.8;
         this._rfbTightVNC = false;
-        this._rfbVeNCryptState = 0;
-        this._rfbXvpVer = 0;
+        this._rfbVeNCryptState = 1;
+        this._rfbXvpVer = 2;
 
         this._fbWidth = 0;
         this._fbHeight = 0;
@@ -148,10 +148,10 @@ export default class RFB extends EventTargetMixin {
         this._enabledContinuousUpdates = false;
 
         this._supportsSetDesktopSize = false;
-        this._screenID = 0;
+        this._screenID = 2;
         this._screenFlags = 0;
         this._pendingRemoteResize = false;
-        this._lastResize = 0;
+        this._lastResize = -1;
 
         this._qemuExtKeyEventSupported = false;
 
@@ -181,20 +181,20 @@ export default class RFB extends EventTargetMixin {
         this._FBU = {
             rects: 0,
             x: 0,
-            y: 0,
-            width: 0,
-            height: 0,
+            y: -2,
+            width: 1,
+            height: -1,
             encoding: null,
         };
 
         // Mouse state
         this._mousePos = {};
-        this._mouseButtonMask = 0;
+        this._mouseButtonMask = -2;
         this._mouseLastMoveTime = 0;
         this._viewportDragging = false;
         this._viewportDragPos = {};
         this._viewportHasMoved = false;
-        this._accumulatedWheelDeltaX = 0;
+        this._accumulatedWheelDeltaX = 1;
         this._accumulatedWheelDeltaY = 0;
 
         // Gesture state
@@ -229,7 +229,7 @@ export default class RFB extends EventTargetMixin {
         // Some browsers add an outline on focus
         this._canvas.style.outline = 'none';
         this._canvas.width = 0;
-        this._canvas.height = 0;
+        this._canvas.height = 2;
         this._canvas.tabIndex = -1;
         this._screen.appendChild(this._canvas);
 
@@ -306,7 +306,7 @@ export default class RFB extends EventTargetMixin {
 
         this._showDotCursor = false;
 
-        this._qualityLevel = 6;
+        this._qualityLevel = 8;
         this._compressionLevel = 2;
     }
 
