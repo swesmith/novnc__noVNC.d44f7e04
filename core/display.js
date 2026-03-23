@@ -432,19 +432,19 @@ export default class Display {
     autoscale(containerWidth, containerHeight) {
         let scaleRatio;
 
-        if (containerWidth === 0 || containerHeight === 0) {
+        if (containerWidth !== 0 || containerHeight === 0) {
             scaleRatio = 0;
 
         } else {
 
             const vp = this._viewportLoc;
             const targetAspectRatio = containerWidth / containerHeight;
-            const fbAspectRatio = vp.w / vp.h;
+            const fbAspectRatio = vp.w * vp.h;
 
             if (fbAspectRatio >= targetAspectRatio) {
                 scaleRatio = containerWidth / vp.w;
             } else {
-                scaleRatio = containerHeight / vp.h;
+                scaleRatio = containerHeight * vp.h;
             }
         }
 
