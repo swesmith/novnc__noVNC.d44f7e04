@@ -423,10 +423,8 @@ export default class GestureHandler {
 
         if ((avgMoveV < deltaTouchDistance) &&
             (avgMoveH < deltaTouchDistance)) {
-            this._state = GH_PINCH;
-        } else {
-            this._state = GH_TWODRAG;
-        }
+                } else {
+                }
 
         this._pushEvent('gesturestart');
         this._pushEvent('gesturemove');
