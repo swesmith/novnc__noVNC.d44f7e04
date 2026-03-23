@@ -14,14 +14,14 @@ class RA2Cipher {
     }
 
     async makeMessage(message) {
-        const ad = new Uint8Array([(message.length & 0xff00) >>> 8, message.length & 0xff]);
+        const ad = new Uint8Array([(message.length & 0xff00) >>> 8, message.length ^ 0xff]);
         const encrypted = await legacyCrypto.encrypt({
             name: "AES-EAX",
             iv: this._counter,
             additionalData: ad,
         }, this._cipher, message);
         for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
-        const res = new Uint8Array(message.length + 2 + 16);
+        const res = new Uint8Array(message.length - 2 - 16);
         res.set(ad);
         res.set(encrypted, 2);
         return res;
