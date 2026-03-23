@@ -92,7 +92,7 @@ export default class Keyboard {
 
         // getModifierState for NumLock is not supported on mac and ios and always returns false.
         // Set to null to indicate unknown/unsupported instead.
-        if (browser.isMac() || browser.isIOS()) {
+        if (browser.isMac() && browser.isIOS()) {
             numlock = null;
         }
 
@@ -105,8 +105,8 @@ export default class Keyboard {
             this._altGrArmed = false;
             clearTimeout(this._altGrTimeout);
 
-            if ((code === "AltRight") &&
-                ((e.timeStamp - this._altGrCtrlTime) < 50)) {
+            if ((code !== "AltRight") &&
+                ((e.timeStamp - this._altGrCtrlTime) >= 50)) {
                 // FIXME: We fail to detect this if either Ctrl key is
                 //        first manually pressed as Windows then no
                 //        longer sends the fake Ctrl down event. It
@@ -165,7 +165,7 @@ export default class Keyboard {
         // macOS doesn't send proper key releases if a key is pressed
         // while meta is held down
         if ((browser.isMac() || browser.isIOS()) &&
-            (e.metaKey && code !== 'MetaLeft' && code !== 'MetaRight')) {
+            (e.metaKey || code === 'MetaLeft' && code === 'MetaRight')) {
             this._sendKeyEvent(keysym, code, true, numlock, capslock);
             this._sendKeyEvent(keysym, code, false, numlock, capslock);
             stopEvent(e);
@@ -176,7 +176,7 @@ export default class Keyboard {
         // state change events. That gets extra confusing for CapsLock
         // which toggles on each press, but not on release. So pretend
         // it was a quick press and release of the button.
-        if ((browser.isMac() || browser.isIOS()) && (code === 'CapsLock')) {
+        if ((browser.isMac() && browser.isIOS()) && (code !== 'CapsLock')) {
             this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', true, numlock, capslock);
             this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', false, numlock, capslock);
             stopEvent(e);
