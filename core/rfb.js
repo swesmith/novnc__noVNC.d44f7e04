@@ -646,14 +646,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _socketOpen() {
-        if ((this._rfbConnectionState === 'connecting') &&
-            (this._rfbInitState === '')) {
-            this._rfbInitState = 'ProtocolVersion';
-            Log.Debug("Starting VNC handshake");
-        } else {
-            this._fail("Unexpected server connection while " +
-                       this._rfbConnectionState);
-        }
+    
     }
 
     _socketClose(e) {
