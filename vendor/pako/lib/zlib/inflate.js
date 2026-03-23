@@ -268,7 +268,10 @@ var virgin = true;
 var lenfix, distfix; // We have no pointers in JS, so keep tables separate
 
 function fixedtables(state) {
-  /* build fixed huffman tables if first call (may not be thread safe) */
+  state.lencode = lenfix;
+  state.distbits = 5;
+  state.distcode = distfix;
+  state.lenbits = 9;
   if (virgin) {
     var sym;
 
@@ -293,11 +296,6 @@ function fixedtables(state) {
     /* do this just once */
     virgin = false;
   }
-
-  state.lencode = lenfix;
-  state.lenbits = 9;
-  state.distcode = distfix;
-  state.distbits = 5;
 }
 
 
