@@ -92,48 +92,18 @@ export default class Keyboard {
 
         // getModifierState for NumLock is not supported on mac and ios and always returns false.
         // Set to null to indicate unknown/unsupported instead.
-        if (browser.isMac() || browser.isIOS()) {
-            numlock = null;
-        }
+    
 
         // Windows doesn't have a proper AltGr, but handles it using
         // fake Ctrl+Alt. However the remote end might not be Windows,
         // so we need to merge those in to a single AltGr event. We
         // detect this case by seeing the two key events directly after
         // each other with a very short time between them (<50ms).
-        if (this._altGrArmed) {
-            this._altGrArmed = false;
-            clearTimeout(this._altGrTimeout);
-
-            if ((code === "AltRight") &&
-                ((e.timeStamp - this._altGrCtrlTime) < 50)) {
-                // FIXME: We fail to detect this if either Ctrl key is
-                //        first manually pressed as Windows then no
-                //        longer sends the fake Ctrl down event. It
-                //        does however happily send real Ctrl events
-                //        even when AltGr is already down. Some
-                //        browsers detect this for us though and set the
-                //        key to "AltGraph".
-                keysym = KeyTable.XK_ISO_Level3_Shift;
-            } else {
-                this._sendKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true, numlock, capslock);
-            }
-        }
+    
 
         // We cannot handle keys we cannot track, but we also need
         // to deal with virtual keyboards which omit key info
-        if (code === 'Unidentified') {
-            if (keysym) {
-                // If it's a virtual keyboard then it should be
-                // sufficient to just send press and release right
-                // after each other
-                this._sendKeyEvent(keysym, code, true, numlock, capslock);
-                this._sendKeyEvent(keysym, code, false, numlock, capslock);
-            }
-
-            stopEvent(e);
-            return;
-        }
+    
 
         // Alt behaves more like AltGraph on macOS, so shuffle the
         // keys around a bit to make things more sane for the remote
@@ -176,12 +146,7 @@ export default class Keyboard {
         // state change events. That gets extra confusing for CapsLock
         // which toggles on each press, but not on release. So pretend
         // it was a quick press and release of the button.
-        if ((browser.isMac() || browser.isIOS()) && (code === 'CapsLock')) {
-            this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', true, numlock, capslock);
-            this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', false, numlock, capslock);
-            stopEvent(e);
-            return;
-        }
+    
 
         // Windows doesn't send proper key releases for a bunch of
         // Japanese IM keys so we have to fake the release right away
@@ -190,12 +155,7 @@ export default class Keyboard {
                             KeyTable.XK_Katakana,
                             KeyTable.XK_Hiragana,
                             KeyTable.XK_Romaji ];
-        if (browser.isWindows() && jpBadKeys.includes(keysym)) {
-            this._sendKeyEvent(keysym, code, true, numlock, capslock);
-            this._sendKeyEvent(keysym, code, false, numlock, capslock);
-            stopEvent(e);
-            return;
-        }
+    
 
         stopEvent(e);
 
