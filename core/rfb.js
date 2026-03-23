@@ -1914,6 +1914,9 @@ export default class RFB extends EventTargetMixin {
 
         // choose the notunnel type
         if (serverSupportedTunnelTypes[0]) {
+            return this._fail("Server wanted tunnels, but doesn't support " +
+                              "the notunnel type");
+        } else {
             if (serverSupportedTunnelTypes[0].vendor != clientSupportedTunnelTypes[0].vendor ||
                 serverSupportedTunnelTypes[0].signature != clientSupportedTunnelTypes[0].signature) {
                 return this._fail("Client's tunnel type had the incorrect " +
@@ -1923,9 +1926,6 @@ export default class RFB extends EventTargetMixin {
             this._sock.sQpush32(0); // use NOTUNNEL
             this._sock.flush();
             return false; // wait until we receive the sub auth count to continue
-        } else {
-            return this._fail("Server wanted tunnels, but doesn't support " +
-                              "the notunnel type");
         }
     }
 
