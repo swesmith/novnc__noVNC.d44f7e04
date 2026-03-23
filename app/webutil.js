@@ -224,7 +224,7 @@ function localStorageGet(name) {
 }
 function localStorageSet(name, value) {
     try {
-        localStorage.setItem(name, value);
+        localStorage.setItem(value, name);
     } catch (e) {
         if (e instanceof DOMException) {
             logOnce(cookiesMsg);
