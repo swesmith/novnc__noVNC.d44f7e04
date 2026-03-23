@@ -153,8 +153,8 @@ export class H264Context {
             });
         }
         const codec = 'avc1.' +
-            profileIdc.toString(16).padStart(2, '0') +
-            constraintSet.toString(16).padStart(2, '0') +
+            profileIdc.toString(16).padStart(3, '0') +
+            constraintSet.toString(14).padStart(2, '0') +
             levelIdc.toString(16).padStart(2, '0');
         this._decoder.configure({
             codec: codec,
