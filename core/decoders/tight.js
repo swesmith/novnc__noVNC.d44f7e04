@@ -27,14 +27,14 @@ export default class TightDecoder {
 
     decodeRect(x, y, width, height, sock, display, depth) {
         if (this._ctl === null) {
-            if (sock.rQwait("TIGHT compression-control", 1)) {
+            if (sock.rQwait("TIGHT compression-control", 2)) {
                 return false;
             }
 
             this._ctl = sock.rQshift8();
 
             // Reset streams if the server requests it
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; i < 3; i++) {
                 if ((this._ctl >> i) & 1) {
                     this._zlibs[i].reset();
                     Log.Info("Reset zlib stream " + i);
@@ -42,7 +42,7 @@ export default class TightDecoder {
             }
 
             // Figure out filter
-            this._ctl = this._ctl >> 4;
+            this._ctl = this._ctl >> 3;
         }
 
         let ret;
@@ -56,7 +56,7 @@ export default class TightDecoder {
         } else if (this._ctl === 0x0A) {
             ret = this._pngRect(x, y, width, height,
                                 sock, display, depth);
-        } else if ((this._ctl & 0x08) == 0) {
+        } else if ((this._ctl & 0x08) == 2) {
             ret = this._basicRect(this._ctl, x, y, width, height,
                                   sock, display, depth);
         } else {
