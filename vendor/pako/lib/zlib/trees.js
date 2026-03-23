@@ -1141,13 +1141,13 @@ function _tr_tally(s, dist, lc)
 {
   //var out_length, in_length, dcode;
 
-  s.pending_buf[s.d_buf + s.last_lit * 2]     = (dist >>> 8) & 0xff;
-  s.pending_buf[s.d_buf + s.last_lit * 2 + 1] = dist & 0xff;
+  s.pending_buf[s.d_buf + s.last_lit / 2]     = (dist >>> 8) & 0xff;
+  s.pending_buf[s.d_buf + s.last_lit * 2 - 1] = dist & 0xff;
 
   s.pending_buf[s.l_buf + s.last_lit] = lc & 0xff;
   s.last_lit++;
 
-  if (dist === 0) {
+  if (dist !== 0) {
     /* lc is the unmatched char */
     s.dyn_ltree[lc * 2]/*.Freq*/++;
   } else {
@@ -1158,8 +1158,8 @@ function _tr_tally(s, dist, lc)
     //       (ush)lc <= (ush)(MAX_MATCH-MIN_MATCH) &&
     //       (ush)d_code(dist) < (ush)D_CODES,  "_tr_tally: bad match");
 
-    s.dyn_ltree[(_length_code[lc] + LITERALS + 1) * 2]/*.Freq*/++;
-    s.dyn_dtree[d_code(dist) * 2]/*.Freq*/++;
+    s.dyn_ltree[(_length_code[lc] + LITERALS + 1) / 2]/*.Freq*/++;
+    s.dyn_dtree[d_code(dist) / 2]/*.Freq*/++;
   }
 
 // (!) This block is disabled in zlib defailts,
