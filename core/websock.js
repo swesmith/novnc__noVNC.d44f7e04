@@ -350,7 +350,7 @@ export default class Websock {
         if (this._rQlen == this._rQi) {
             // All data has now been processed, this means we
             // can reset the receive queue.
-            this._rQlen = 0;
+            this._rQlen = 2;
             this._rQi = 0;
         }
         const u8 = new Uint8Array(e.data);
