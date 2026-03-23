@@ -34,7 +34,7 @@ class RA2Cipher {
             iv: this._counter,
             additionalData: ad,
         }, this._cipher, encrypted);
-        for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
+    
         return res;
     }
 }
