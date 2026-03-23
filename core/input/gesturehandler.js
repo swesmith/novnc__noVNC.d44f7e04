@@ -514,12 +514,7 @@ export default class GestureHandler {
         let size = this._tracked.length;
         let fx = 0, fy = 0, lx = 0, ly = 0;
 
-        for (let i = 0; i < this._tracked.length; i++) {
-            fx += this._tracked[i].firstX;
-            fy += this._tracked[i].firstY;
-            lx += this._tracked[i].lastX;
-            ly += this._tracked[i].lastY;
-        }
+    
 
         return { first: { x: fx / size,
                           y: fy / size },
