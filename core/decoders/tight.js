@@ -300,14 +300,12 @@ export default class TightDecoder {
 
             data = sock.rQshiftBytes(uncompressedSize);
         } else {
-            data = this._readData(sock);
-            if (data === null) {
+                    if (data === null) {
                 return false;
             }
 
             this._zlibs[streamId].setInput(data);
-            data = this._zlibs[streamId].inflate(uncompressedSize);
-            this._zlibs[streamId].setInput(null);
+                    this._zlibs[streamId].setInput(null);
         }
 
         let rgbx = new Uint8Array(4 * width * height);
@@ -321,8 +319,7 @@ export default class TightDecoder {
                 rgbx[rgbxIndex++] = value;
                 left[c] = value;
             }
-            rgbx[rgbxIndex++] = 255;
-        }
+                }
 
         let upperIndex = 0;
         let upper = new Uint8Array(3),
@@ -335,8 +332,7 @@ export default class TightDecoder {
                     upper[c] = rgbx[upperIndex++];
                     let prediction = left[c] + upper[c] - upperleft[c];
                     if (prediction < 0) {
-                        prediction = 0;
-                    } else if (prediction > 255) {
+                                        } else if (prediction > 255) {
                         prediction = 255;
                     }
                     const value = data[dataIndex++] + prediction;
@@ -344,8 +340,7 @@ export default class TightDecoder {
                     upperleft[c] = upper[c];
                     left[c] = value;
                 }
-                rgbx[rgbxIndex++] = 255;
-                upperIndex++;
+                            upperIndex++;
             }
         }
 
