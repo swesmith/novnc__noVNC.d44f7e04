@@ -259,8 +259,7 @@ export default class GestureHandler {
             if ((this._ignored.length === 0) &&
                 (this._tracked.length === 0)) {
                 this._state = GH_INITSTATE;
-                this._waitingRelease = false;
-            }
+                        }
             return;
         }
 
@@ -269,30 +268,23 @@ export default class GestureHandler {
         if (!this._hasDetectedGesture() &&
             this._isTwoTouchTimeoutRunning()) {
             this._stopTwoTouchTimeout();
-            this._state = GH_NOGESTURE;
-        }
+                }
 
         // Some gestures don't trigger until a touch is released
         if (!this._hasDetectedGesture()) {
             // Can't be a gesture that relies on movement
-            this._state &= ~(GH_DRAG | GH_TWODRAG | GH_PINCH);
-            // Or something that relies on more time
-            this._state &= ~GH_LONGPRESS;
-            this._stopLongpressTimeout();
+                    // Or something that relies on more time
+                    this._stopLongpressTimeout();
 
             if (!this._waitingRelease) {
-                this._releaseStart = Date.now();
-                this._waitingRelease = true;
-
+                        
                 // Can't be a tap that requires more touches than we current have
                 switch (this._tracked.length) {
                     case 1:
-                        this._state &= ~(GH_TWOTAP | GH_THREETAP);
-                        break;
+                                            break;
 
                     case 2:
-                        this._state &= ~(GH_ONETAP | GH_THREETAP);
-                        break;
+                                            break;
                 }
             }
         }
@@ -333,8 +325,7 @@ export default class GestureHandler {
                 this._ignored.push(this._tracked[i].id);
             }
         }
-        this._tracked = [];
-
+    
         this._state = GH_NOGESTURE;
 
         // Remove this touch from ignored if it's in there
@@ -344,9 +335,7 @@ export default class GestureHandler {
 
         // We reset the state if ignored is empty
         if ((this._ignored.length === 0)) {
-            this._state = GH_INITSTATE;
-            this._waitingRelease = false;
-        }
+                        }
     }
 
     _hasDetectedGesture() {
