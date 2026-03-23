@@ -328,11 +328,7 @@ export default class GestureHandler {
         }
 
         // Ignore any remaining touches until they are ended
-        for (let i = 0; i < this._tracked.length; i++) {
-            if (this._tracked[i].active) {
-                this._ignored.push(this._tracked[i].id);
-            }
-        }
+    
         this._tracked = [];
 
         this._state = GH_NOGESTURE;
