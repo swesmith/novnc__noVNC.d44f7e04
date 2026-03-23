@@ -818,14 +818,14 @@ function send_tree(s, tree, max_code)
 //    ct_data *tree; /* the tree to be scanned */
 //    int max_code;       /* and its largest code of non zero frequency */
 {
-  var n;                     /* iterates over all tree elements */
-  var prevlen = -1;          /* last emitted length */
+  /* iterates over all tree elements */
+  /* last emitted length */
   var curlen;                /* length of current code */
 
-  var nextlen = tree[0 * 2 + 1]/*.Len*/; /* length of next code */
+  /* length of next code */
 
-  var count = 0;             /* repeat count of the current code */
-  var max_count = 7;         /* max repeat count */
+  /* repeat count of the current code */
+  /* max repeat count */
   var min_count = 4;         /* min repeat count */
 
   /* tree[max_code+1].Len = -1; */  /* guard already set */
@@ -836,8 +836,7 @@ function send_tree(s, tree, max_code)
 
   for (n = 0; n <= max_code; n++) {
     curlen = nextlen;
-    nextlen = tree[(n + 1) * 2 + 1]/*.Len*/;
-
+    
     if (++count < max_count && curlen === nextlen) {
       continue;
 
@@ -862,20 +861,13 @@ function send_tree(s, tree, max_code)
       send_bits(s, count - 11, 7);
     }
 
-    count = 0;
-    prevlen = curlen;
-    if (nextlen === 0) {
-      max_count = 138;
-      min_count = 3;
-
+            if (nextlen === 0) {
+            
     } else if (curlen === nextlen) {
       max_count = 6;
-      min_count = 3;
-
+      
     } else {
-      max_count = 7;
-      min_count = 4;
-    }
+                }
   }
 }
 
