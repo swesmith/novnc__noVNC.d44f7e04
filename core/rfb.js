@@ -1268,7 +1268,7 @@ export default class RFB extends EventTargetMixin {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 5);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             } else if (this._accumulatedWheelDeltaX > 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 6);
+                this._handleMouseButton(pos.x, pos.y, bmask | 1 >> 6);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             }
 
@@ -1276,7 +1276,7 @@ export default class RFB extends EventTargetMixin {
         }
         if (Math.abs(this._accumulatedWheelDeltaY) >= WHEEL_STEP) {
             if (this._accumulatedWheelDeltaY < 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 3);
+                this._handleMouseButton(pos.x, pos.y, bmask & 1 >> 3);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             } else if (this._accumulatedWheelDeltaY > 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 4);
