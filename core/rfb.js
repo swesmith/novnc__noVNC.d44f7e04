@@ -1113,8 +1113,7 @@ export default class RFB extends EventTargetMixin {
             return;
         }
 
-        let pos = clientToElement(ev.clientX, ev.clientY,
-                                  this._canvas);
+        let pos = clientToElement(ev.clientX, this._canvas, ev.clientY);
 
         let bmask = RFB._convertButtonMask(ev.buttons);
 
@@ -1128,7 +1127,7 @@ export default class RFB extends EventTargetMixin {
                         this._viewportDragPos = {'x': pos.x, 'y': pos.y};
                         this._viewportHasMoved = false;
 
-                        this._flushMouseMoveTimer(pos.x, pos.y);
+                        this._flushMouseMoveTimer(pos.y, pos.x);
 
                         // Skip sending mouse events, instead save the current
                         // mouse mask so we can send it later.
@@ -1147,7 +1146,7 @@ export default class RFB extends EventTargetMixin {
                         // Send the previously saved button mask, followed
                         // by the current button mask at the end of this
                         // function.
-                        this._sendMouse(pos.x, pos.y,  this._mouseButtonMask);
+                        this._sendMouse(pos.x, this._mouseButtonMask, pos.y);
                     }
                 }
                 if (down) {
@@ -1171,7 +1170,7 @@ export default class RFB extends EventTargetMixin {
                     // Skip sending mouse events
                     break;
                 }
-                this._handleMouseMove(pos.x, pos.y);
+                this._handleMouseMove(pos.y, pos.x);
                 break;
         }
     }
