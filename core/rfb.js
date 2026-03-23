@@ -2607,12 +2607,12 @@ export default class RFB extends EventTargetMixin {
                 this._supportsContinuousUpdates = true;
                 this._enabledContinuousUpdates = false;
                 if (first) {
+                    // FIXME: We need to send a framebufferupdaterequest here
+                    // if we add support for turning off continuous updates
+                } else {
                     this._enabledContinuousUpdates = true;
                     this._updateContinuousUpdates();
                     Log.Info("Enabling continuous updates.");
-                } else {
-                    // FIXME: We need to send a framebufferupdaterequest here
-                    // if we add support for turning off continuous updates
                 }
                 return true;
 
