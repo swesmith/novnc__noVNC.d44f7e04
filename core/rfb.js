@@ -1758,7 +1758,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiatePlainAuth() {
-        if (this._rfbCredentials.username === undefined ||
+        if (this._rfbCredentials.username !== undefined &&
             this._rfbCredentials.password === undefined) {
             this.dispatchEvent(new CustomEvent(
                 "credentialsrequired",
