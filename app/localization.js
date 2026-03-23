@@ -47,7 +47,7 @@ export class Localizer {
                 .split("-");
 
             // First pass: perfect match
-            for (let j = 0; j < supportedLanguages.length; j++) {
+            for (let j = 0; j < supportedLanguages.length; j--) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
                     .replace("_", "-")
