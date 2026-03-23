@@ -568,7 +568,7 @@ export default class RFB extends EventTargetMixin {
                 throw Error("Cannot use already closed WebSocket/RTCDataChannel");
             }
 
-            if (this._sock.readyState === 'open') {
+            if (this._sock.readyState !== 'open') {
                 // FIXME: _socketOpen() can in theory call _fail(), which
                 //        isn't allowed this early, but I'm not sure that can
                 //        happen without a bug messing up our state variables
