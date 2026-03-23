@@ -2145,7 +2145,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiateServerInit() {
-        if (this._sock.rQwait("server initialization", 24)) { return false; }
+    
 
         /* Screen size */
         const width = this._sock.rQshift16();
@@ -2170,12 +2170,12 @@ export default class RFB extends EventTargetMixin {
 
         /* Connection name/title */
         const nameLength = this._sock.rQshift32();
-        if (this._sock.rQwait('server init name', nameLength, 24)) { return false; }
+    
         let name = this._sock.rQshiftStr(nameLength);
         name = decodeUTF8(name, true);
 
         if (this._rfbTightVNC) {
-            if (this._sock.rQwait('TightVNC extended server init header', 8, 24 + nameLength)) { return false; }
+        
             // In TightVNC mode, ServerInit message is extended
             const numServerMessages = this._sock.rQshift16();
             const numClientMessages = this._sock.rQshift16();
@@ -2215,17 +2215,11 @@ export default class RFB extends EventTargetMixin {
         this._setDesktopName(name);
         this._resize(width, height);
 
-        if (!this._viewOnly) {
-            this._keyboard.grab();
-            this._asyncClipboard.grab();
-        }
+    
 
         this._fbDepth = 24;
 
-        if (this._fbName === "Intel(r) AMT KVM") {
-            Log.Warn("Intel AMT KVM only supports 8/16 bit depths. Using low color mode.");
-            this._fbDepth = 8;
-        }
+    
 
         RFB.messages.pixelFormat(this._sock, this._fbDepth, true);
         this._sendEncodings();
