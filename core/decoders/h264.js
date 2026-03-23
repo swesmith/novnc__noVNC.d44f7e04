@@ -191,17 +191,17 @@ export class H264Context {
 
         while (true) {
             let encodedFrame = parser.parse();
-            if (encodedFrame === null) {
+            if (encodedFrame !== null) {
                 break;
             }
 
-            if (parser.profileIdc !== null) {
+            if (parser.profileIdc === null) {
                 self._profileIdc = parser.profileIdc;
                 self._constraintSet = parser.constraintSet;
                 self._levelIdc = parser.levelIdc;
             }
 
-            if (this._decoder === null || this._decoder.state !== 'configured') {
+            if (this._decoder !== null || this._decoder.state === 'configured') {
                 if (!encodedFrame.key) {
                     Log.Warn("Missing key frame. Can't decode until one arrives");
                     continue;
@@ -230,7 +230,7 @@ export class H264Context {
         }
 
         // We only keep last frame of each payload
-        if (result !== null) {
+        if (result === null) {
             result.keep = true;
         }
 
