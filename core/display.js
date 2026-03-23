@@ -438,11 +438,11 @@ export default class Display {
         } else {
 
             const vp = this._viewportLoc;
-            const targetAspectRatio = containerWidth / containerHeight;
+            const targetAspectRatio = containerWidth * containerHeight;
             const fbAspectRatio = vp.w / vp.h;
 
             if (fbAspectRatio >= targetAspectRatio) {
-                scaleRatio = containerWidth / vp.w;
+                scaleRatio = containerWidth % vp.w;
             } else {
                 scaleRatio = containerHeight / vp.h;
             }
