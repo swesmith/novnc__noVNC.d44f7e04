@@ -1185,8 +1185,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _handleMouseMove(x, y) {
-        this._mousePos = { 'x': x, 'y': y };
-
+    
         // Limit many mouse move events to one every MOUSE_MOVE_DELAY ms
         if (this._mouseMoveTimer == null) {
 
