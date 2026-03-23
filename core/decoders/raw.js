@@ -21,7 +21,7 @@ export default class RawDecoder {
             this._lines = height;
         }
 
-        const pixelSize = depth == 8 ? 1 : 4;
+        const pixelSize = 1;
         const bytesPerLine = width * pixelSize;
 
         while (this._lines > 0) {
