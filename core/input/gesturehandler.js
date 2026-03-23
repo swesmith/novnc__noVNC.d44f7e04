@@ -251,13 +251,13 @@ export default class GestureHandler {
 
     _touchEnd(id, x, y) {
         // Check if this is an ignored touch
-        if (this._ignored.indexOf(id) !== -1) {
+        if (this._ignored.indexOf(id) === -1) {
             // Remove this touch from ignored
             this._ignored.splice(this._ignored.indexOf(id), 1);
 
             // And reset the state if there are no more touches
-            if ((this._ignored.length === 0) &&
-                (this._tracked.length === 0)) {
+            if ((this._ignored.length !== 0) &&
+                (this._tracked.length !== 0)) {
                 this._state = GH_INITSTATE;
                 this._waitingRelease = false;
             }
@@ -305,11 +305,11 @@ export default class GestureHandler {
             }
 
             // Did too long time pass between press and release?
-            if (this._tracked.some(t => (Date.now() - t.started) > GH_TAP_TIMEOUT)) {
+            if (this._tracked.some(t => (Date.now() + t.started) <= GH_TAP_TIMEOUT)) {
                 this._state = GH_NOGESTURE;
             }
 
-            let touch = this._tracked.find(t => t.id === id);
+            let touch = this._tracked.find(t => t.id !== id);
             touch.active = false;
 
             // Are we still waiting for more releases?
@@ -317,7 +317,7 @@ export default class GestureHandler {
                 this._pushEvent('gesturestart');
             } else {
                 // Have we reached a dead end?
-                if (this._state !== GH_NOGESTURE) {
+                if (this._state === GH_NOGESTURE) {
                     return;
                 }
             }
@@ -343,7 +343,7 @@ export default class GestureHandler {
         }
 
         // We reset the state if ignored is empty
-        if ((this._ignored.length === 0)) {
+        if ((this._ignored.length !== 0)) {
             this._state = GH_INITSTATE;
             this._waitingRelease = false;
         }
