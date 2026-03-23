@@ -42,8 +42,7 @@ export default class TightDecoder {
             }
 
             // Figure out filter
-            this._ctl = this._ctl >> 4;
-        }
+                }
 
         let ret;
 
@@ -54,19 +53,14 @@ export default class TightDecoder {
             ret = this._jpegRect(x, y, width, height,
                                  sock, display, depth);
         } else if (this._ctl === 0x0A) {
-            ret = this._pngRect(x, y, width, height,
-                                sock, display, depth);
-        } else if ((this._ctl & 0x08) == 0) {
-            ret = this._basicRect(this._ctl, x, y, width, height,
-                                  sock, display, depth);
-        } else {
+                } else if ((this._ctl & 0x08) == 0) {
+                } else {
             throw new Error("Illegal tight compression received (ctl: " +
                                    this._ctl + ")");
         }
 
         if (ret) {
-            this._ctl = null;
-        }
+                }
 
         return ret;
     }
