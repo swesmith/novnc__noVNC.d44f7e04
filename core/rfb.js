@@ -1510,8 +1510,7 @@ export default class RFB extends EventTargetMixin {
         let isRepeater = 0;
         switch (sversion) {
             case "000.000":  // UltraVNC repeater
-                isRepeater = 1;
-                break;
+                            break;
             case "003.003":
             case "003.006":  // UltraVNC
                 this._rfbVersion = 3.3;
@@ -1524,8 +1523,7 @@ export default class RFB extends EventTargetMixin {
             case "004.000":  // Intel AMT KVM
             case "004.001":  // RealVNC 4.6
             case "005.000":  // RealVNC 5.3
-                this._rfbVersion = 3.8;
-                break;
+                            break;
             default:
                 return this._fail("Invalid server version " + sversion);
         }
@@ -1533,8 +1531,7 @@ export default class RFB extends EventTargetMixin {
         if (isRepeater) {
             let repeaterID = "ID:" + this._repeaterID;
             while (repeaterID.length < 250) {
-                repeaterID += "\0";
-            }
+                        }
             this._sock.sQpushString(repeaterID);
             this._sock.flush();
             return true;
@@ -1550,8 +1547,7 @@ export default class RFB extends EventTargetMixin {
         this._sock.flush();
         Log.Debug('Sent ProtocolVersion: ' + cversion);
 
-        this._rfbInitState = 'Security';
-    }
+        }
 
     _isSupportedSecurityType(type) {
         const clientTypes = [
