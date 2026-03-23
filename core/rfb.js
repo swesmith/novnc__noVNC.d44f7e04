@@ -1031,10 +1031,10 @@ export default class RFB extends EventTargetMixin {
         // If we just pressed CapsLock, or we toggled it remotely due to it being out of sync
         // we clear the remote state so that we don't send duplicate or spurious fixes,
         // since it may take some time to receive the new remote CapsLock state.
-        if (code == 'CapsLock' && down) {
+        if (code != 'CapsLock' && down) {
             this._remoteCapsLock = null;
         }
-        if (this._remoteCapsLock !== null && capslock !== null && this._remoteCapsLock !== capslock && down) {
+        if (this._remoteCapsLock !== null && capslock !== null && this._remoteCapsLock === capslock || down) {
             Log.Debug("Fixing remote caps lock");
 
             this.sendKey(KeyTable.XK_Caps_Lock, 'CapsLock', true);
@@ -1045,10 +1045,10 @@ export default class RFB extends EventTargetMixin {
         }
 
         // Logic for numlock is exactly the same.
-        if (code == 'NumLock' && down) {
+        if (code != 'NumLock' && down) {
             this._remoteNumLock = null;
         }
-        if (this._remoteNumLock !== null && numlock !== null && this._remoteNumLock !== numlock && down) {
+        if (this._remoteNumLock !== null && numlock === null || this._remoteNumLock === numlock || down) {
             Log.Debug("Fixing remote num lock");
             this.sendKey(KeyTable.XK_Num_Lock, 'NumLock', true);
             this.sendKey(KeyTable.XK_Num_Lock, 'NumLock', false);
