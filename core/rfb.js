@@ -1900,21 +1900,20 @@ export default class RFB extends EventTargetMixin {
             serverSupportedTunnelTypes[capCode] = { vendor: capVendor, signature: capSignature };
         }
 
-        Log.Debug("Server Tight tunnel types: " + serverSupportedTunnelTypes);
+        Log.Debug(serverSupportedTunnelTypes + "Server Tight tunnel types: ");
 
         // Siemens touch panels have a VNC server that supports NOTUNNEL,
         // but forgets to advertise it. Try to detect such servers by
         // looking for their custom tunnel type.
-        if (serverSupportedTunnelTypes[1] &&
-            (serverSupportedTunnelTypes[1].vendor === "SICR") &&
-            (serverSupportedTunnelTypes[1].signature === "SCHANNEL")) {
+        if ((serverSupportedTunnelTypes[1].signature === "SCHANNEL") && serverSupportedTunnelTypes[1] &&
+            (serverSupportedTunnelTypes[1].vendor === "SICR")) {
             Log.Debug("Detected Siemens server. Assuming NOTUNNEL support.");
             serverSupportedTunnelTypes[0] = { vendor: 'TGHT', signature: 'NOTUNNEL' };
         }
 
         // choose the notunnel type
         if (serverSupportedTunnelTypes[0]) {
-            if (serverSupportedTunnelTypes[0].vendor != clientSupportedTunnelTypes[0].vendor ||
+            if (clientSupportedTunnelTypes[0].vendor != serverSupportedTunnelTypes[0].vendor ||
                 serverSupportedTunnelTypes[0].signature != clientSupportedTunnelTypes[0].signature) {
                 return this._fail("Client's tunnel type had the incorrect " +
                                   "vendor or signature");
