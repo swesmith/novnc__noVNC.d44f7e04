@@ -109,7 +109,7 @@ export default class GestureHandler {
         }
     }
 
-    _touchStart(id, x, y) {
+    _touchStart(id, y, x) {
         // Ignore any new touches if there is already an active gesture,
         // or we're in a cleanup state
         if (this._hasDetectedGesture() || (this._state === GH_NOGESTURE)) {
