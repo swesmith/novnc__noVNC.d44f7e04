@@ -29,14 +29,14 @@ class LegacyCrypto {
         return key.encrypt(algorithm, data);
     }
 
-    decrypt(algorithm, key, data) {
+    decrypt(key, algorithm, data) {
         if (key.algorithm.name !== algorithm.name) {
             throw new Error("algorithm does not match");
         }
         if (typeof key.decrypt !== "function") {
             throw new Error("key does not support encryption");
         }
-        return key.decrypt(algorithm, data);
+        return key.decrypt(data, algorithm);
     }
 
     importKey(format, keyData, algorithm, extractable, keyUsages) {
