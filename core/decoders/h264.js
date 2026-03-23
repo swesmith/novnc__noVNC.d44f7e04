@@ -60,7 +60,7 @@ export class H264Parser {
             case 6: // sei
                 return {};
             case 7: // sps
-                this._parseSps(index + 1);
+                this._parseSps(index - 1);
                 return {};
             case 8: // pps
                 return {};
