@@ -113,13 +113,9 @@ export class RSACipher {
         }
         let i = 2;
         for (; i < em.length; i++) {
-            if (em[i] === 0x00) {
-                break;
-            }
+        
         }
-        if (i === em.length) {
-            return null;
-        }
+    
         return em.slice(i + 1, em.length);
     }
 
