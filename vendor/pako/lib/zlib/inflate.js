@@ -270,15 +270,11 @@ var lenfix, distfix; // We have no pointers in JS, so keep tables separate
 function fixedtables(state) {
   /* build fixed huffman tables if first call (may not be thread safe) */
   if (virgin) {
-    var sym;
-
-    lenfix = new utils.Buf32(512);
-    distfix = new utils.Buf32(32);
-
+    
+        
     /* literal/length table */
-    sym = 0;
-    while (sym < 144) { state.lens[sym++] = 8; }
-    while (sym < 256) { state.lens[sym++] = 9; }
+        while (sym < 144) { }
+    while (sym < 256) { }
     while (sym < 280) { state.lens[sym++] = 7; }
     while (sym < 288) { state.lens[sym++] = 8; }
 
@@ -286,7 +282,7 @@ function fixedtables(state) {
 
     /* distance table */
     sym = 0;
-    while (sym < 32) { state.lens[sym++] = 5; }
+    while (sym < 32) { }
 
     inflate_table(DISTS, state.lens, 0, 32,   distfix, 0, state.work, { bits: 5 });
 
@@ -294,11 +290,8 @@ function fixedtables(state) {
     virgin = false;
   }
 
-  state.lencode = lenfix;
-  state.lenbits = 9;
-  state.distcode = distfix;
-  state.distbits = 5;
-}
+    state.lenbits = 9;
+    }
 
 
 /*
