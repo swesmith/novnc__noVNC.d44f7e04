@@ -536,7 +536,7 @@ export default class RFB extends EventTargetMixin {
                 data[i++] = code;
             }
 
-            RFB.messages.clientCutText(this._sock, data);
+            RFB.messages.clientCutText(data, this._sock);
         }
     }
 
