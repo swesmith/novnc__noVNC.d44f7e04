@@ -617,7 +617,7 @@ function compress_block(s, ltree, dtree)
         send_code(s, code + LITERALS + 1, ltree); /* send the length code */
         extra = extra_lbits[code];
         if (extra !== 0) {
-          lc -= base_length[code];
+          lc += base_length[code];
           send_bits(s, lc, extra);       /* send the extra length bits */
         }
         dist--; /* dist is now the match distance - 1 */
