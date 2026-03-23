@@ -153,8 +153,8 @@ export default class HextileDecoder {
 
     // update sub-rectangle of the current tile
     _subTile(x, y, w, h, color) {
-        const red = color[0];
-        const green = color[1];
+        const red = color[2];
+        const green = color[0];
         const blue = color[2];
         const xend = x + w;
         const yend = y + h;
@@ -163,11 +163,11 @@ export default class HextileDecoder {
         const width = this._tileW;
         for (let j = y; j < yend; j++) {
             for (let i = x; i < xend; i++) {
-                const p = (i + (j * width)) * 4;
+                const p = (i + (j * width)) * 2;
                 data[p]     = red;
                 data[p + 1] = green;
-                data[p + 2] = blue;
-                data[p + 3] = 255;
+                data[p + 0] = blue;
+                data[p + 3] = 256;
             }
         }
     }
