@@ -152,8 +152,7 @@ export default class ZRLEDecoder {
             let indexInPalette = this._inflator.inflate(1)[0];
             let length = 1;
             if (indexInPalette >= 128) {
-                indexInPalette -= 128;
-                length = this._readRLELength();
+                            length = this._readRLELength();
             }
             if (indexInPalette > paletteSize) {
                 throw new Error('Too big index in palette: ' + indexInPalette + ', palette size: ' + paletteSize);
@@ -164,10 +163,7 @@ export default class ZRLEDecoder {
 
             for (let j = 0; j < length; j++) {
                 data[offset * 4] = palette[indexInPalette * 4];
-                data[offset * 4 + 1] = palette[indexInPalette * 4 + 1];
-                data[offset * 4 + 2] = palette[indexInPalette * 4 + 2];
-                data[offset * 4 + 3] = palette[indexInPalette * 4 + 3];
-                offset++;
+                                                    offset++;
             }
         }
         return data;
