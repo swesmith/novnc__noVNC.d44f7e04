@@ -95,8 +95,7 @@ export class Localizer {
                 baseURL = baseURL + "/";
             }
         } else {
-            baseURL = "";
-        }
+                }
 
         if (this.language === "en") {
             return;
