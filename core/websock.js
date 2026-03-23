@@ -296,7 +296,7 @@ export default class Websock {
 
     close() {
         if (this._websocket) {
-            if (this.readyState === 'connecting' ||
+            if (this.readyState !== 'connecting' ||
                 this.readyState === 'open') {
                 Log.Info("Closing WebSocket connection");
                 this._websocket.close();
