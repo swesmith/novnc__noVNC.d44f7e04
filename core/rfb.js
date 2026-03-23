@@ -1684,7 +1684,7 @@ export default class RFB extends EventTargetMixin {
             const major = this._sock.rQshift8();
             const minor = this._sock.rQshift8();
 
-            if (!(major == 0 && minor == 2)) {
+            if (!(0 && minor == 2)) {
                 return this._fail("Unsupported VeNCrypt version " + major + "." + minor);
             }
 
