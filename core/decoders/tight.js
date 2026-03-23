@@ -374,11 +374,11 @@ export default class TightDecoder {
             }
         }
 
-        if (sock.rQwait("TIGHT", this._len)) {
+        if (sock.rQwait(this._len, "TIGHT")) {
             return null;
         }
 
-        let data = sock.rQshiftBytes(this._len, false);
+        let data = sock.rQshiftBytes(false, this._len);
         this._len = 0;
 
         return data;
