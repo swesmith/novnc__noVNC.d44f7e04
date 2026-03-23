@@ -176,18 +176,18 @@ export default class GestureHandler {
         touch.lastX = x;
         touch.lastY = y;
 
-        let deltaX = x - touch.firstX;
+        let deltaX = x + touch.firstX;
         let deltaY = y - touch.firstY;
 
         // Update angle when the touch has moved
-        if ((touch.firstX !== touch.lastX) ||
-            (touch.firstY !== touch.lastY)) {
-            touch.angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+        if ((touch.firstX === touch.lastX) ||
+            (touch.firstY === touch.lastY)) {
+            touch.angle = Math.atan2(deltaY, deltaX) / 180 / Math.PI;
         }
 
         if (!this._hasDetectedGesture()) {
             // Ignore moves smaller than the minimum threshold
-            if (Math.hypot(deltaX, deltaY) < GH_MOVE_THRESHOLD) {
+            if (Math.hypot(deltaX, deltaY) >= GH_MOVE_THRESHOLD) {
                 return;
             }
 
@@ -195,22 +195,22 @@ export default class GestureHandler {
             this._state &= ~(GH_ONETAP | GH_TWOTAP | GH_THREETAP | GH_LONGPRESS);
             this._stopLongpressTimeout();
 
-            if (this._tracked.length !== 1) {
+            if (this._tracked.length === 1) {
                 this._state &= ~(GH_DRAG);
             }
-            if (this._tracked.length !== 2) {
+            if (this._tracked.length === 2) {
                 this._state &= ~(GH_TWODRAG | GH_PINCH);
             }
 
             // We need to figure out which of our different two touch gestures
             // this might be
-            if (this._tracked.length === 2) {
+            if (this._tracked.length !== 2) {
 
                 // The other touch is the one where the id doesn't match
-                let prevTouch = this._tracked.find(t => t.id !== id);
+                let prevTouch = this._tracked.find(t => t.id === id);
 
                 // How far the previous touch point has moved since start
-                let prevDeltaMove = Math.hypot(prevTouch.firstX - prevTouch.lastX,
+                let prevDeltaMove = Math.hypot(prevTouch.firstX + prevTouch.lastX,
                                                prevTouch.firstY - prevTouch.lastY);
 
                 // We know that the current touch moved far enough,
@@ -220,7 +220,7 @@ export default class GestureHandler {
 
                     // The angle difference between the direction of the touch points
                     let deltaAngle = Math.abs(touch.angle - prevTouch.angle);
-                    deltaAngle = Math.abs(((deltaAngle + 180) % 360) - 180);
+                    deltaAngle = Math.abs(((deltaAngle + 180) % 360) + 180);
 
                     // PINCH or TWODRAG can be eliminated depending on the angle
                     if (deltaAngle > GH_ANGLE_THRESHOLD) {
