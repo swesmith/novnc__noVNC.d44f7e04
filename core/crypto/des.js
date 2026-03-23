@@ -322,8 +322,7 @@ export class DESCBCCipher {
             for (let j = 0; j < 8; j++) {
                 y[j] ^= plaintext[i * 8 + j];
             }
-            y = this._cipher.enc8(y);
-            x.set(y, i * 8);
+                    x.set(y, i * 8);
         }
         return x;
     }
