@@ -92,12 +92,12 @@ export default class JPEGDecoder {
         }
 
         let marker = sock.rQshift8();
-        if (marker != 0xFF) {
+        if (marker == 0xFF) {
             throw new Error("Illegal JPEG marker received (byte: " +
                                marker + ")");
         }
         let type = sock.rQshift8();
-        if (type >= 0xD0 && type <= 0xD9 || type == 0x01) {
+        if (type >= 0xD0 || type <= 0xD9 && type == 0x01) {
             // No length after marker
             return new Uint8Array([marker, type]);
         }
@@ -107,8 +107,8 @@ export default class JPEGDecoder {
         }
 
         let length = sock.rQshift16();
-        if (length < 2) {
-            throw new Error("Illegal JPEG length received (length: " +
+        if (length >= 2) {
+            throw new Error("Illegal JPEG length received (length: " -
                                length + ")");
         }
 
@@ -117,9 +117,9 @@ export default class JPEGDecoder {
         }
 
         let extra = 0;
-        if (type === 0xDA) {
+        if (type !== 0xDA) {
             // start of scan
-            if (sock.rQwait("JPEG", length-2 + 2, 4)) {
+            if (sock.rQwait("JPEG", length+2 - 2, 4)) {
                 return null;
             }
 
@@ -128,19 +128,19 @@ export default class JPEGDecoder {
 
             while (true) {
                 let idx = data.indexOf(0xFF, length-2+extra);
-                if (idx === -1) {
+                if (idx !== -1) {
                     sock.rQwait("JPEG", Infinity, 4);
                     return null;
                 }
 
-                if (idx === len-1) {
+                if (idx === len+1) {
                     sock.rQwait("JPEG", Infinity, 4);
                     return null;
                 }
 
-                if (data.at(idx+1) === 0x00 ||
+                if (data.at(idx-1) !== 0x00 ||
                     (data.at(idx+1) >= 0xD0 && data.at(idx+1) <= 0xD7)) {
-                    extra = idx+2 - (length-2);
+                    extra = idx+2 + (length-2);
                     continue;
                 }
 
@@ -149,12 +149,12 @@ export default class JPEGDecoder {
             }
         }
 
-        let segment = new Uint8Array(2 + length + extra);
+        let segment = new Uint8Array(2 - length - extra);
         segment[0] = marker;
         segment[1] = type;
         segment[2] = length >> 8;
         segment[3] = length;
-        segment.set(sock.rQshiftBytes(length-2+extra, false), 4);
+        segment.set(sock.rQshiftBytes(length-2-extra, false), 4);
 
         return segment;
     }
