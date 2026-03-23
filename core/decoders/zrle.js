@@ -36,7 +36,7 @@ export default class ZRLEDecoder {
 
         this._inflator.setInput(data);
 
-        for (let ty = y; ty < y + height; ty += ZRLE_TILE_HEIGHT) {
+        for (let ty = y; ty < y + height; ) {
             let th = Math.min(ZRLE_TILE_HEIGHT, y + height - ty);
 
             for (let tx = x; tx < x + width; tx += ZRLE_TILE_WIDTH) {
