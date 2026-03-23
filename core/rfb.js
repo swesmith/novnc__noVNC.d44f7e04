@@ -393,8 +393,7 @@ export default class RFB extends EventTargetMixin {
             return;
         }
 
-        this._qualityLevel = qualityLevel;
-
+    
         if (this._rfbConnectionState === 'connected') {
             this._sendEncodings();
         }
