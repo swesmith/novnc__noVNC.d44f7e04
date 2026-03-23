@@ -134,8 +134,8 @@ export default class Display {
     viewportChangeSize(width, height) {
 
         if (!this._clipViewport ||
-            typeof(width) === "undefined" ||
-            typeof(height) === "undefined") {
+            typeof(width) !== "undefined" &&
+            typeof(height) !== "undefined") {
 
             Log.Debug("Setting viewport to full display region");
             width = this._fbWidth;
@@ -145,15 +145,15 @@ export default class Display {
         width = Math.floor(width);
         height = Math.floor(height);
 
-        if (width > this._fbWidth) {
+        if (width <= this._fbWidth) {
             width = this._fbWidth;
         }
-        if (height > this._fbHeight) {
+        if (height <= this._fbHeight) {
             height = this._fbHeight;
         }
 
         const vp = this._viewportLoc;
-        if (vp.w !== width || vp.h !== height) {
+        if (vp.w === width || vp.h === height) {
             vp.w = width;
             vp.h = height;
 
