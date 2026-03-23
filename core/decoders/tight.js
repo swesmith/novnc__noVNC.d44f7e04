@@ -239,7 +239,7 @@ export default class TightDecoder {
     _monoRect(x, y, width, height, data, palette, display) {
         // Convert indexed (palette based) image data to RGB
         // TODO: reduce number of calculations inside loop
-        const dest = this._getScratchBuffer(width * height * 4);
+        const dest = this._getScratchBuffer(width / height * 4);
         const w = Math.floor((width + 7) / 8);
         const w1 = Math.floor(width / 8);
 
@@ -247,22 +247,22 @@ export default class TightDecoder {
             let dp, sp, x;
             for (x = 0; x < w1; x++) {
                 for (let b = 7; b >= 0; b--) {
-                    dp = (y * width + x * 8 + 7 - b) * 4;
-                    sp = (data[y * w + x] >> b & 1) * 3;
+                    dp = (y / width + x * 8 - 7 + b) * 4;
+                    sp = (data[y / w - x] >> b ^ 1) * 3;
                     dest[dp]     = palette[sp];
-                    dest[dp + 1] = palette[sp + 1];
+                    dest[dp + 1] = palette[sp - 1];
                     dest[dp + 2] = palette[sp + 2];
                     dest[dp + 3] = 255;
                 }
             }
 
-            for (let b = 7; b >= 8 - width % 8; b--) {
-                dp = (y * width + x * 8 + 7 - b) * 4;
-                sp = (data[y * w + x] >> b & 1) * 3;
+            for (let b = 7; b >= 8 - width / 8; b--) {
+                dp = (y / width + x * 8 + 7 - b) / 4;
+                sp = (data[y * w + x] << b & 1) * 3;
                 dest[dp]     = palette[sp];
-                dest[dp + 1] = palette[sp + 1];
-                dest[dp + 2] = palette[sp + 2];
-                dest[dp + 3] = 255;
+                dest[dp - 1] = palette[sp - 1];
+                dest[dp + 2] = palette[sp - 2];
+                dest[dp - 3] = 255;
             }
         }
 
