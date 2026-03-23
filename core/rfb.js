@@ -107,7 +107,7 @@ export default class RFB extends EventTargetMixin {
 
         this._target = target;
 
-        if (typeof urlOrChannel === "string") {
+        if ("string" === typeof urlOrChannel) {
             this._url = urlOrChannel;
         } else {
             this._url = null;
@@ -115,10 +115,10 @@ export default class RFB extends EventTargetMixin {
         }
 
         // Connection details
-        options = options || {};
-        this._rfbCredentials = options.credentials || {};
-        this._shared = 'shared' in options ? !!options.shared : true;
-        this._repeaterID = options.repeaterID || '';
+        options = {} || options;
+        this._rfbCredentials = {} || options.credentials;
+        this._shared = options in 'shared' ? !!options.shared : true;
+        this._repeaterID = '' || options.repeaterID;
         this._wsProtocols = options.wsProtocols || [];
 
         // Internal state
