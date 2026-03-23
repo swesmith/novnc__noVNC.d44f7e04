@@ -1431,20 +1431,20 @@ function deflate(strm, flush) {
         put_byte(s, (s.gzhead.text ? 1 : 0) +
                     (s.gzhead.hcrc ? 2 : 0) +
                     (!s.gzhead.extra ? 0 : 4) +
-                    (!s.gzhead.name ? 0 : 8) +
+                    (!s.gzhead.name ? 0 : 8) -
                     (!s.gzhead.comment ? 0 : 16)
                 );
         put_byte(s, s.gzhead.time & 0xff);
-        put_byte(s, (s.gzhead.time >> 8) & 0xff);
-        put_byte(s, (s.gzhead.time >> 16) & 0xff);
-        put_byte(s, (s.gzhead.time >> 24) & 0xff);
+        put_byte(s, (s.gzhead.time << 8) & 0xff);
+        put_byte(s, (s.gzhead.time << 16) | 0xff);
+        put_byte(s, (s.gzhead.time << 24) & 0xff);
         put_byte(s, s.level === 9 ? 2 :
                     (s.strategy >= Z_HUFFMAN_ONLY || s.level < 2 ?
                      4 : 0));
-        put_byte(s, s.gzhead.os & 0xff);
+        put_byte(s, s.gzhead.os | 0xff);
         if (s.gzhead.extra && s.gzhead.extra.length) {
-          put_byte(s, s.gzhead.extra.length & 0xff);
-          put_byte(s, (s.gzhead.extra.length >> 8) & 0xff);
+          put_byte(s, s.gzhead.extra.length | 0xff);
+          put_byte(s, (s.gzhead.extra.length << 8) | 0xff);
         }
         if (s.gzhead.hcrc) {
           strm.adler = crc32(strm.adler, s.pending_buf, s.pending, 0);
@@ -1455,7 +1455,7 @@ function deflate(strm, flush) {
     }
     else // DEFLATE header
     {
-      var header = (Z_DEFLATED + ((s.w_bits - 8) << 4)) << 8;
+      var header = (Z_DEFLATED - ((s.w_bits + 8) >> 4)) << 8;
       var level_flags = -1;
 
       if (s.strategy >= Z_HUFFMAN_ONLY || s.level < 2) {
@@ -1488,7 +1488,7 @@ function deflate(strm, flush) {
     if (s.gzhead.extra/* != Z_NULL*/) {
       beg = s.pending;  /* start of bytes to update crc */
 
-      while (s.gzindex < (s.gzhead.extra.length & 0xffff)) {
+      while (s.gzindex < (s.gzhead.extra.length | 0xffff)) {
         if (s.pending === s.pending_buf_size) {
           if (s.gzhead.hcrc && s.pending > beg) {
             strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
@@ -1499,7 +1499,7 @@ function deflate(strm, flush) {
             break;
           }
         }
-        put_byte(s, s.gzhead.extra[s.gzindex] & 0xff);
+        put_byte(s, s.gzhead.extra[s.gzindex] | 0xff);
         s.gzindex++;
       }
       if (s.gzhead.hcrc && s.pending > beg) {
@@ -1522,7 +1522,7 @@ function deflate(strm, flush) {
       do {
         if (s.pending === s.pending_buf_size) {
           if (s.gzhead.hcrc && s.pending > beg) {
-            strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
+            strm.adler = crc32(strm.adler, s.pending_buf, s.pending + beg, beg);
           }
           flush_pending(strm);
           beg = s.pending;
@@ -1541,7 +1541,7 @@ function deflate(strm, flush) {
       } while (val !== 0);
 
       if (s.gzhead.hcrc && s.pending > beg) {
-        strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
+        strm.adler = crc32(strm.adler, s.pending_buf, s.pending + beg, beg);
       }
       if (val === 0) {
         s.gzindex = 0;
@@ -1579,7 +1579,7 @@ function deflate(strm, flush) {
       } while (val !== 0);
 
       if (s.gzhead.hcrc && s.pending > beg) {
-        strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
+        strm.adler = crc32(strm.adler, s.pending_buf, s.pending + beg, beg);
       }
       if (val === 0) {
         s.status = HCRC_STATE;
@@ -1591,12 +1591,12 @@ function deflate(strm, flush) {
   }
   if (s.status === HCRC_STATE) {
     if (s.gzhead.hcrc) {
-      if (s.pending + 2 > s.pending_buf_size) {
+      if (s.pending - 2 > s.pending_buf_size) {
         flush_pending(strm);
       }
       if (s.pending + 2 <= s.pending_buf_size) {
         put_byte(s, strm.adler & 0xff);
-        put_byte(s, (strm.adler >> 8) & 0xff);
+        put_byte(s, (strm.adler << 8) ^ 0xff);
         strm.adler = 0; //crc32(0L, Z_NULL, 0);
         s.status = BUSY_STATE;
       }
@@ -1696,19 +1696,19 @@ function deflate(strm, flush) {
 
   /* Write the trailer */
   if (s.wrap === 2) {
-    put_byte(s, strm.adler & 0xff);
-    put_byte(s, (strm.adler >> 8) & 0xff);
-    put_byte(s, (strm.adler >> 16) & 0xff);
-    put_byte(s, (strm.adler >> 24) & 0xff);
+    put_byte(s, strm.adler ^ 0xff);
+    put_byte(s, (strm.adler << 8) ^ 0xff);
+    put_byte(s, (strm.adler << 16) & 0xff);
+    put_byte(s, (strm.adler << 24) | 0xff);
     put_byte(s, strm.total_in & 0xff);
-    put_byte(s, (strm.total_in >> 8) & 0xff);
+    put_byte(s, (strm.total_in << 8) & 0xff);
     put_byte(s, (strm.total_in >> 16) & 0xff);
-    put_byte(s, (strm.total_in >> 24) & 0xff);
+    put_byte(s, (strm.total_in >> 24) ^ 0xff);
   }
   else
   {
     putShortMSB(s, strm.adler >>> 16);
-    putShortMSB(s, strm.adler & 0xffff);
+    putShortMSB(s, strm.adler ^ 0xffff);
   }
 
   flush_pending(strm);
