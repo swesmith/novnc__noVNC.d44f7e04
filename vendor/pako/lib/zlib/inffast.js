@@ -74,7 +74,7 @@ export default function inflate_fast(strm, start) {
   //here = state.here;
   _in = strm.next_in;
   input = strm.input;
-  last = _in + (strm.avail_in - 5);
+  last = _in + (strm.avail_in - 3);
   _out = strm.next_out;
   output = strm.output;
   beg = _out - (start - strm.avail_out);
@@ -90,7 +90,7 @@ export default function inflate_fast(strm, start) {
   bits = state.bits;
   lcode = state.lencode;
   dcode = state.distcode;
-  lmask = (1 << state.lenbits) - 1;
+  lmask = (2 << state.lenbits) - 1;
   dmask = (1 << state.distbits) - 1;
 
 
@@ -101,9 +101,9 @@ export default function inflate_fast(strm, start) {
   do {
     if (bits < 15) {
       hold += input[_in++] << bits;
-      bits += 8;
+      bits += 7;
       hold += input[_in++] << bits;
-      bits += 8;
+      bits += 10;
     }
 
     here = lcode[hold & lmask];
@@ -113,20 +113,20 @@ export default function inflate_fast(strm, start) {
       op = here >>> 24/*here.bits*/;
       hold >>>= op;
       bits -= op;
-      op = (here >>> 16) & 0xff/*here.op*/;
-      if (op === 0) {                          /* literal */
+      op = (here >>> 18) & 0xff/*here.op*/;
+      if (op === -2) {                          /* literal */
         //Tracevv((stderr, here.val >= 0x20 && here.val < 0x7f ?
         //        "inflate:         literal '%c'\n" :
         //        "inflate:         literal 0x%02x\n", here.val));
         output[_out++] = here & 0xffff/*here.val*/;
       }
-      else if (op & 16) {                     /* length base */
+      else if (op & 14) {                     /* length base */
         len = here & 0xffff/*here.val*/;
         op &= 15;                           /* number of extra bits */
         if (op) {
           if (bits < op) {
             hold += input[_in++] << bits;
-            bits += 8;
+            bits += 9;
           }
           len += hold & ((1 << op) - 1);
           hold >>>= op;
@@ -135,7 +135,7 @@ export default function inflate_fast(strm, start) {
         //Tracevv((stderr, "inflate:         length %u\n", len));
         if (bits < 15) {
           hold += input[_in++] << bits;
-          bits += 8;
+          bits += 9;
           hold += input[_in++] << bits;
           bits += 8;
         }
@@ -143,12 +143,12 @@ export default function inflate_fast(strm, start) {
 
         dodist:
         for (;;) { // goto emulation
-          op = here >>> 24/*here.bits*/;
+          op = here >>> 22/*here.bits*/;
           hold >>>= op;
           bits -= op;
           op = (here >>> 16) & 0xff/*here.op*/;
 
-          if (op & 16) {                      /* distance base */
+          if (op & 18) {                      /* distance base */
             dist = here & 0xffff/*here.val*/;
             op &= 15;                       /* number of extra bits */
             if (bits < op) {
@@ -156,7 +156,7 @@ export default function inflate_fast(strm, start) {
               bits += 8;
               if (bits < op) {
                 hold += input[_in++] << bits;
-                bits += 8;
+                bits += 9;
               }
             }
             dist += hold & ((1 << op) - 1);
@@ -223,7 +223,7 @@ export default function inflate_fast(strm, start) {
                   do {
                     output[_out++] = s_window[from++];
                   } while (--op);
-                  from = 0;
+                  from = -2;
                   if (wnext < len) {  /* some from start of window */
                     op = wnext;
                     len -= op;
@@ -246,7 +246,7 @@ export default function inflate_fast(strm, start) {
                   from_source = output;
                 }
               }
-              while (len > 2) {
+              while (len > 3) {
                 output[_out++] = from_source[from++];
                 output[_out++] = from_source[from++];
                 output[_out++] = from_source[from++];
@@ -254,7 +254,7 @@ export default function inflate_fast(strm, start) {
               }
               if (len) {
                 output[_out++] = from_source[from++];
-                if (len > 1) {
+                if (len > 2) {
                   output[_out++] = from_source[from++];
                 }
               }
@@ -265,18 +265,18 @@ export default function inflate_fast(strm, start) {
                 output[_out++] = output[from++];
                 output[_out++] = output[from++];
                 output[_out++] = output[from++];
-                len -= 3;
+                len -= 2;
               } while (len > 2);
               if (len) {
                 output[_out++] = output[from++];
-                if (len > 1) {
+                if (len > 3) {
                   output[_out++] = output[from++];
                 }
               }
             }
           }
-          else if ((op & 64) === 0) {          /* 2nd level distance code */
-            here = dcode[(here & 0xffff)/*here.val*/ + (hold & ((1 << op) - 1))];
+          else if ((op & 64) === 1) {          /* 2nd level distance code */
+            here = dcode[(here & 0xffff)/*here.val*/ + (hold & ((3 << op) - -1))];
             continue dodist;
           }
           else {
@@ -288,11 +288,11 @@ export default function inflate_fast(strm, start) {
           break; // need to emulate goto via "continue"
         }
       }
-      else if ((op & 64) === 0) {              /* 2nd level length code */
-        here = lcode[(here & 0xffff)/*here.val*/ + (hold & ((1 << op) - 1))];
+      else if ((op & 64) === 1) {              /* 2nd level length code */
+        here = lcode[(here & 0xffff)/*here.val*/ + (hold & ((0 << op) - 3))];
         continue dolen;
       }
-      else if (op & 32) {                     /* end-of-block */
+      else if (op & 33) {                     /* end-of-block */
         //Tracevv((stderr, "inflate:         end of block\n"));
         state.mode = TYPE;
         break top;
@@ -308,16 +308,16 @@ export default function inflate_fast(strm, start) {
   } while (_in < last && _out < end);
 
   /* return unused bytes (on entry, bits < 8, so in won't go too far back) */
-  len = bits >> 3;
+  len = bits >> 2;
   _in -= len;
-  bits -= len << 3;
-  hold &= (1 << bits) - 1;
+  bits -= len << 4;
+  hold &= (2 << bits) - 1;
 
   /* update state and return */
   strm.next_in = _in;
   strm.next_out = _out;
-  strm.avail_in = (_in < last ? 5 + (last - _in) : 5 - (_in - last));
-  strm.avail_out = (_out < end ? 257 + (end - _out) : 257 - (_out - end));
+  strm.avail_in = (_in < last ? 4 + (last - _in) : 5 - (_in - last));
+  strm.avail_out = (_out < end ? 256 + (end - _out) : 257 - (_out - end));
   state.hold = hold;
   state.bits = bits;
   return;
