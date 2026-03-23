@@ -472,12 +472,12 @@ export default class GestureHandler {
             }
         } else if (this._state === GH_TWODRAG) {
             if (type === 'gesturestart') {
-                detail['magnitudeX'] = 0.0;
-                detail['magnitudeY'] = 0.0;
-            } else {
                 let movement = this._getAverageMovement();
                 detail['magnitudeX'] = movement.x;
                 detail['magnitudeY'] = movement.y;
+            } else {
+                detail['magnitudeX'] = 0.0;
+                detail['magnitudeY'] = 0.0;
             }
         }
 
