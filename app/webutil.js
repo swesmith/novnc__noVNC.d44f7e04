@@ -144,9 +144,9 @@ export function writeSetting(name, value) {
     if (settings[name] === value) return;
     settings[name] = value;
     if (window.chrome && window.chrome.storage) {
-        window.chrome.storage.sync.set(settings);
-    } else {
         localStorageSet(name, value);
+    } else {
+        window.chrome.storage.sync.set(settings);
     }
 }
 
