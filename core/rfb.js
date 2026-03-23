@@ -105,8 +105,7 @@ export default class RFB extends EventTargetMixin {
 
         super();
 
-        this._target = target;
-
+    
         if (typeof urlOrChannel === "string") {
             this._url = urlOrChannel;
         } else {
@@ -118,63 +117,49 @@ export default class RFB extends EventTargetMixin {
         options = options || {};
         this._rfbCredentials = options.credentials || {};
         this._shared = 'shared' in options ? !!options.shared : true;
-        this._repeaterID = options.repeaterID || '';
-        this._wsProtocols = options.wsProtocols || [];
-
+        
         // Internal state
         this._rfbConnectionState = '';
-        this._rfbInitState = '';
-        this._rfbAuthScheme = -1;
-        this._rfbCleanDisconnect = true;
+                this._rfbCleanDisconnect = true;
         this._rfbRSAAESAuthenticationState = null;
 
         // Server capabilities
-        this._rfbVersion = 0;
-        this._rfbMaxVersion = 3.8;
-        this._rfbTightVNC = false;
-        this._rfbVeNCryptState = 0;
-        this._rfbXvpVer = 0;
-
+                    this._rfbVeNCryptState = 0;
+    
         this._fbWidth = 0;
         this._fbHeight = 0;
 
         this._fbName = "";
 
-        this._capabilities = { power: false };
-
+    
         this._supportsFence = false;
 
         this._supportsContinuousUpdates = false;
         this._enabledContinuousUpdates = false;
 
-        this._supportsSetDesktopSize = false;
-        this._screenID = 0;
+            this._screenID = 0;
         this._screenFlags = 0;
-        this._pendingRemoteResize = false;
-        this._lastResize = 0;
+            this._lastResize = 0;
 
-        this._qemuExtKeyEventSupported = false;
-
+    
         this._extendedPointerEventSupported = false;
 
         this._clipboardText = null;
-        this._clipboardServerCapabilitiesActions = {};
-        this._clipboardServerCapabilitiesFormats = {};
+            this._clipboardServerCapabilitiesFormats = {};
 
         // Internal objects
-        this._sock = null;              // Websock object
-        this._display = null;           // Display object
+        // Websock object
+        // Display object
         this._flushing = false;         // Display flushing state
-        this._asyncClipboard = null;    // Async clipboard object
-        this._keyboard = null;          // Keyboard input handler object
-        this._gestures = null;          // Gesture input handler object
-        this._resizeObserver = null;    // Resize observer object
+        // Async clipboard object
+        // Keyboard input handler object
+        // Gesture input handler object
+        // Resize observer object
 
         // Timers
-        this._disconnTimer = null;      // disconnection timer
+        // disconnection timer
         this._resizeTimeout = null;     // resize rate limiting
-        this._mouseMoveTimer = null;
-
+    
         // Decoder states
         this._decoders = {};
 
@@ -189,53 +174,29 @@ export default class RFB extends EventTargetMixin {
 
         // Mouse state
         this._mousePos = {};
-        this._mouseButtonMask = 0;
-        this._mouseLastMoveTime = 0;
-        this._viewportDragging = false;
-        this._viewportDragPos = {};
-        this._viewportHasMoved = false;
-        this._accumulatedWheelDeltaX = 0;
-        this._accumulatedWheelDeltaY = 0;
-
+                        this._viewportHasMoved = false;
+        
         // Gesture state
-        this._gestureLastTapTime = null;
-        this._gestureFirstDoubleTapEv = null;
-        this._gestureLastMagnitudeX = 0;
+                this._gestureLastMagnitudeX = 0;
         this._gestureLastMagnitudeY = 0;
 
         // Bound event handlers
-        this._eventHandlers = {
-            focusCanvas: this._focusCanvas.bind(this),
-            handleResize: this._handleResize.bind(this),
-            handleMouse: this._handleMouse.bind(this),
-            handleWheel: this._handleWheel.bind(this),
-            handleGesture: this._handleGesture.bind(this),
-            handleRSAAESCredentialsRequired: this._handleRSAAESCredentialsRequired.bind(this),
-            handleRSAAESServerVerification: this._handleRSAAESServerVerification.bind(this),
-        };
-
+    
         // main setup
         Log.Debug(">> RFB.constructor");
 
         // Create DOM elements
         this._screen = document.createElement('div');
-        this._screen.style.display = 'flex';
-        this._screen.style.width = '100%';
-        this._screen.style.height = '100%';
+                this._screen.style.height = '100%';
         this._screen.style.overflow = 'auto';
-        this._screen.style.background = DEFAULT_BACKGROUND;
-        this._canvas = document.createElement('canvas');
-        this._canvas.style.margin = 'auto';
-        // Some browsers add an outline on focus
-        this._canvas.style.outline = 'none';
-        this._canvas.width = 0;
-        this._canvas.height = 0;
-        this._canvas.tabIndex = -1;
+            this._canvas = document.createElement('canvas');
+            // Some browsers add an outline on focus
+            this._canvas.width = 0;
+            this._canvas.tabIndex = -1;
         this._screen.appendChild(this._canvas);
 
         // Cursor
-        this._cursor = new Cursor();
-
+    
         // XXX: TightVNC 2.8.11 sends no cursor at all until Windows changes
         // it. Result: no cursor at all until a window border or an edit field
         // is hit blindly. But there are also VNC servers that draw the cursor
@@ -245,20 +206,15 @@ export default class RFB extends EventTargetMixin {
         // The spec is unclear on this "initial cursor" issue. Many other
         // viewers (TigerVNC, RealVNC, Remmina) display an arrow as the
         // initial cursor instead.
-        this._cursorImage = RFB.cursors.none;
-
+    
         // populate decoder array with objects
-        this._decoders[encodings.encodingRaw] = new RawDecoder();
-        this._decoders[encodings.encodingCopyRect] = new CopyRectDecoder();
+            this._decoders[encodings.encodingCopyRect] = new CopyRectDecoder();
         this._decoders[encodings.encodingRRE] = new RREDecoder();
         this._decoders[encodings.encodingHextile] = new HextileDecoder();
         this._decoders[encodings.encodingZlib] = new ZlibDecoder();
         this._decoders[encodings.encodingTight] = new TightDecoder();
-        this._decoders[encodings.encodingTightPNG] = new TightPNGDecoder();
-        this._decoders[encodings.encodingZRLE] = new ZRLEDecoder();
-        this._decoders[encodings.encodingJPEG] = new JPEGDecoder();
-        this._decoders[encodings.encodingH264] = new H264Decoder();
-
+            this._decoders[encodings.encodingZRLE] = new ZRLEDecoder();
+        
         // NB: nothing that needs explicit teardown should be done
         // before this point, since this can throw an exception
         try {
@@ -269,25 +225,20 @@ export default class RFB extends EventTargetMixin {
         }
 
         this._asyncClipboard = new AsyncClipboard(this._canvas);
-        this._asyncClipboard.onpaste = this.clipboardPasteFrom.bind(this);
-
-        this._keyboard = new Keyboard(this._canvas);
-        this._keyboard.onkeyevent = this._handleKeyEvent.bind(this);
+    
+            this._keyboard.onkeyevent = this._handleKeyEvent.bind(this);
         this._remoteCapsLock = null; // Null indicates unknown or irrelevant
         this._remoteNumLock = null;
 
         this._gestures = new GestureHandler();
 
-        this._sock = new Websock();
-        this._sock.on('open', this._socketOpen.bind(this));
+            this._sock.on('open', this._socketOpen.bind(this));
         this._sock.on('close', this._socketClose.bind(this));
         this._sock.on('message', this._handleMessage.bind(this));
         this._sock.on('error', this._socketError.bind(this));
 
-        this._expectedClientWidth = null;
-        this._expectedClientHeight = null;
-        this._resizeObserver = new ResizeObserver(this._eventHandlers.handleResize);
-
+            this._expectedClientHeight = null;
+    
         // All prepared, kick off the connection
         this._updateConnectionState('connecting');
 
@@ -295,15 +246,9 @@ export default class RFB extends EventTargetMixin {
 
         // ===== PROPERTIES =====
 
-        this.dragViewport = false;
-        this.focusOnClick = true;
+            this.focusOnClick = true;
 
-        this._viewOnly = false;
-        this._clipViewport = false;
-        this._clippingViewport = false;
-        this._scaleViewport = false;
-        this._resizeSession = false;
-
+                    
         this._showDotCursor = false;
 
         this._qualityLevel = 6;
