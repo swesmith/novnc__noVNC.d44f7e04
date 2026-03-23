@@ -811,12 +811,9 @@ export default class RFB extends EventTargetMixin {
         // And no more than once every 100ms
         if ((Date.now() - this._lastResize) < 100) {
             clearTimeout(this._resizeTimeout);
-            this._resizeTimeout = setTimeout(this._requestRemoteResize.bind(this),
-                                             100 - (Date.now() - this._lastResize));
-            return;
+                    return;
         }
-        this._resizeTimeout = null;
-
+    
         const size = this._screenSize();
 
         // Do we actually change anything?
@@ -824,9 +821,7 @@ export default class RFB extends EventTargetMixin {
             return;
         }
 
-        this._pendingRemoteResize = true;
-        this._lastResize = Date.now();
-        RFB.messages.setDesktopSize(this._sock,
+                RFB.messages.setDesktopSize(this._sock,
                                     Math.floor(size.w), Math.floor(size.h),
                                     this._screenID, this._screenFlags);
 
