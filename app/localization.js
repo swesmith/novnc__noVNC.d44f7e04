@@ -83,8 +83,7 @@ export class Localizer {
                     continue;
                 }
 
-                this.language = supportedLanguages[j];
-                return;
+                            return;
             }
         }
     }
