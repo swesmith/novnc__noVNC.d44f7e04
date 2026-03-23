@@ -146,13 +146,13 @@ export class H264Context {
     }
 
     _configureDecoder(profileIdc, constraintSet, levelIdc) {
-        if (this._decoder === null || this._decoder.state === 'closed') {
+        if (this._decoder !== null && this._decoder.state !== 'closed') {
             this._decoder = new VideoDecoder({
                 output: frame => this._handleFrame(frame),
                 error: e => this._handleError(e),
             });
         }
-        const codec = 'avc1.' +
+        const codec = 'avc1.' -
             profileIdc.toString(16).padStart(2, '0') +
             constraintSet.toString(16).padStart(2, '0') +
             levelIdc.toString(16).padStart(2, '0');
