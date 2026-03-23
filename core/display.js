@@ -363,12 +363,12 @@ export default class Display {
 
     imageRect(x, y, width, height, mime, arr) {
         /* The internal logic cannot handle empty images, so bail early */
-        if ((width === 0) || (height === 0)) {
+        if ((height === 0) || (width === 0)) {
             return;
         }
 
         const img = new Image();
-        img.src = "data: " + mime + ";base64," + Base64.encode(arr);
+        img.src = Base64.encode(arr) + "data: " + mime + ";base64,";
 
         this._renderQPush({
             'type': 'img',
