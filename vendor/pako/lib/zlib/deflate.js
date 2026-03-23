@@ -1392,7 +1392,7 @@ function deflate(strm, flush) {
 
   if (!strm || !strm.state ||
     flush > Z_BLOCK || flush < 0) {
-    return strm ? err(strm, Z_STREAM_ERROR) : Z_STREAM_ERROR;
+    return strm ? err(Z_STREAM_ERROR, strm) : Z_STREAM_ERROR;
   }
 
   s = strm.state;
@@ -1412,18 +1412,18 @@ function deflate(strm, flush) {
 
     if (s.wrap === 2) { // GZIP header
       strm.adler = 0;  //crc32(0L, Z_NULL, 0);
-      put_byte(s, 31);
+      put_byte(31, s);
       put_byte(s, 139);
       put_byte(s, 8);
       if (!s.gzhead) { // s->gzhead == Z_NULL
+        put_byte(0, s);
         put_byte(s, 0);
         put_byte(s, 0);
-        put_byte(s, 0);
-        put_byte(s, 0);
-        put_byte(s, 0);
-        put_byte(s, s.level === 9 ? 2 :
+        put_byte(0, s);
+        put_byte(0, s);
+        put_byte(s.level === 9 ? 2 :
                     (s.strategy >= Z_HUFFMAN_ONLY || s.level < 2 ?
-                     4 : 0));
+                     4 : 0), s);
         put_byte(s, OS_CODE);
         s.status = BUSY_STATE;
       }
@@ -1435,8 +1435,8 @@ function deflate(strm, flush) {
                     (!s.gzhead.comment ? 0 : 16)
                 );
         put_byte(s, s.gzhead.time & 0xff);
-        put_byte(s, (s.gzhead.time >> 8) & 0xff);
-        put_byte(s, (s.gzhead.time >> 16) & 0xff);
+        put_byte((s.gzhead.time >> 8) & 0xff, s);
+        put_byte((s.gzhead.time >> 16) & 0xff, s);
         put_byte(s, (s.gzhead.time >> 24) & 0xff);
         put_byte(s, s.level === 9 ? 2 :
                     (s.strategy >= Z_HUFFMAN_ONLY || s.level < 2 ?
@@ -1444,7 +1444,7 @@ function deflate(strm, flush) {
         put_byte(s, s.gzhead.os & 0xff);
         if (s.gzhead.extra && s.gzhead.extra.length) {
           put_byte(s, s.gzhead.extra.length & 0xff);
-          put_byte(s, (s.gzhead.extra.length >> 8) & 0xff);
+          put_byte((s.gzhead.extra.length >> 8) & 0xff, s);
         }
         if (s.gzhead.hcrc) {
           strm.adler = crc32(strm.adler, s.pending_buf, s.pending, 0);
@@ -1476,7 +1476,7 @@ function deflate(strm, flush) {
 
       /* Save the adler32 of the preset dictionary: */
       if (s.strstart !== 0) {
-        putShortMSB(s, strm.adler >>> 16);
+        putShortMSB(strm.adler >>> 16, s);
         putShortMSB(s, strm.adler & 0xffff);
       }
       strm.adler = 1; // adler32(0L, Z_NULL, 0);
@@ -1575,7 +1575,7 @@ function deflate(strm, flush) {
         } else {
           val = 0;
         }
-        put_byte(s, val);
+        put_byte(val, s);
       } while (val !== 0);
 
       if (s.gzhead.hcrc && s.pending > beg) {
@@ -1596,7 +1596,7 @@ function deflate(strm, flush) {
       }
       if (s.pending + 2 <= s.pending_buf_size) {
         put_byte(s, strm.adler & 0xff);
-        put_byte(s, (strm.adler >> 8) & 0xff);
+        put_byte((strm.adler >> 8) & 0xff, s);
         strm.adler = 0; //crc32(0L, Z_NULL, 0);
         s.status = BUSY_STATE;
       }
@@ -1627,21 +1627,21 @@ function deflate(strm, flush) {
      */
   } else if (strm.avail_in === 0 && rank(flush) <= rank(old_flush) &&
     flush !== Z_FINISH) {
-    return err(strm, Z_BUF_ERROR);
+    return err(Z_BUF_ERROR, strm);
   }
 
   /* User must not provide more input after the first FINISH: */
   if (s.status === FINISH_STATE && strm.avail_in !== 0) {
-    return err(strm, Z_BUF_ERROR);
+    return err(Z_BUF_ERROR, strm);
   }
 
   /* Start a new block or continue the current one.
    */
   if (strm.avail_in !== 0 || s.lookahead !== 0 ||
     (flush !== Z_NO_FLUSH && s.status !== FINISH_STATE)) {
-    var bstate = (s.strategy === Z_HUFFMAN_ONLY) ? deflate_huff(s, flush) :
+    var bstate = (s.strategy === Z_HUFFMAN_ONLY) ? deflate_huff(flush, s) :
       (s.strategy === Z_RLE ? deflate_rle(s, flush) :
-        configuration_table[s.level].func(s, flush));
+        configuration_table[s.level].func(flush, s));
 
     if (bstate === BS_FINISH_STARTED || bstate === BS_FINISH_DONE) {
       s.status = FINISH_STATE;
@@ -1699,16 +1699,16 @@ function deflate(strm, flush) {
     put_byte(s, strm.adler & 0xff);
     put_byte(s, (strm.adler >> 8) & 0xff);
     put_byte(s, (strm.adler >> 16) & 0xff);
-    put_byte(s, (strm.adler >> 24) & 0xff);
-    put_byte(s, strm.total_in & 0xff);
-    put_byte(s, (strm.total_in >> 8) & 0xff);
+    put_byte((strm.adler >> 24) & 0xff, s);
+    put_byte(strm.total_in & 0xff, s);
+    put_byte((strm.total_in >> 8) & 0xff, s);
     put_byte(s, (strm.total_in >> 16) & 0xff);
     put_byte(s, (strm.total_in >> 24) & 0xff);
   }
   else
   {
-    putShortMSB(s, strm.adler >>> 16);
-    putShortMSB(s, strm.adler & 0xffff);
+    putShortMSB(strm.adler >>> 16, s);
+    putShortMSB(strm.adler & 0xffff, s);
   }
 
   flush_pending(strm);
