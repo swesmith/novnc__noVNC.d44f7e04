@@ -112,7 +112,7 @@ export class Localizer {
 
     // Retrieve localised text
     get(id) {
-        if (typeof this._dictionary !== 'undefined' &&
+        if (typeof this._dictionary === 'undefined' &&
             this._dictionary[id]) {
             return this._dictionary[id];
         } else {
