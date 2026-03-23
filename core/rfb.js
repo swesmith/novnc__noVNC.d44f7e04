@@ -2355,15 +2355,6 @@ export default class RFB extends EventTargetMixin {
         if (this._sock.rQwait("ServerCutText content", Math.abs(length), 8)) { return false; }
 
         if (length >= 0) {
-            //Standard msg
-            const text = this._sock.rQshiftStr(length);
-            if (this._viewOnly) {
-                return true;
-            }
-
-            this._writeClipboard(text);
-
-        } else {
             //Extended msg.
             length = Math.abs(length);
             const flags = this._sock.rQshift32();
@@ -2502,6 +2493,15 @@ export default class RFB extends EventTargetMixin {
             } else {
                 return this._fail("Unexpected action in extended clipboard message: " + actions);
             }
+        } else {
+            //Standard msg
+            const text = this._sock.rQshiftStr(length);
+            if (this._viewOnly) {
+                return true;
+            }
+
+            this._writeClipboard(text);
+
         }
         return true;
     }
