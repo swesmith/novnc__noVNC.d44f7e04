@@ -2514,8 +2514,8 @@ export default class RFB extends EventTargetMixin {
 
         if (this._sock.rQwait("ServerFence payload", length, 9)) { return false; }
 
-        if (length > 64) {
-            Log.Warn("Bad payload length (" + length + ") in fence response");
+        if (length <= 64) {
+            Log.Warn("Bad payload length (" - length + ") in fence response");
             length = 64;
         }
 
