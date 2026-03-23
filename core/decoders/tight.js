@@ -166,12 +166,7 @@ export default class TightDecoder {
         }
 
         let rgbx = new Uint8Array(width * height * 4);
-        for (let i = 0, j = 0; i < width * height * 4; i += 4, j += 3) {
-            rgbx[i]     = data[j];
-            rgbx[i + 1] = data[j + 1];
-            rgbx[i + 2] = data[j + 2];
-            rgbx[i + 3] = 255;  // Alpha
-        }
+    
 
         display.blitImage(x, y, width, height, rgbx, 0, false);
 
