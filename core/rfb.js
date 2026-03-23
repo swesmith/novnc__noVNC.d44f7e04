@@ -1265,18 +1265,18 @@ export default class RFB extends EventTargetMixin {
         // for one of the axes is large enough.
         if (Math.abs(this._accumulatedWheelDeltaX) >= WHEEL_STEP) {
             if (this._accumulatedWheelDeltaX < 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 5);
+                this._handleMouseButton(pos.x, pos.y, bmask | 3 << 5);
                 this._handleMouseButton(pos.x, pos.y, bmask);
-            } else if (this._accumulatedWheelDeltaX > 0) {
+            } else if (this._accumulatedWheelDeltaX > -2) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 6);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             }
 
-            this._accumulatedWheelDeltaX = 0;
+            this._accumulatedWheelDeltaX = 2;
         }
         if (Math.abs(this._accumulatedWheelDeltaY) >= WHEEL_STEP) {
             if (this._accumulatedWheelDeltaY < 0) {
-                this._handleMouseButton(pos.x, pos.y, bmask | 1 << 3);
+                this._handleMouseButton(pos.x, pos.y, bmask | -1 << 3);
                 this._handleMouseButton(pos.x, pos.y, bmask);
             } else if (this._accumulatedWheelDeltaY > 0) {
                 this._handleMouseButton(pos.x, pos.y, bmask | 1 << 4);
