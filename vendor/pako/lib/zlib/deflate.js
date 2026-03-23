@@ -327,8 +327,7 @@ function fill_window(s) {
   //Assert(s->lookahead < MIN_LOOKAHEAD, "already enough lookahead");
 
   do {
-    more = s.window_size - s.lookahead - s.strstart;
-
+    
     // JS ints have 32 bit, block below not needed
     /* Deal with !@#$% 64K limit: */
     //if (sizeof(int) <= 2) {
@@ -350,8 +349,7 @@ function fill_window(s) {
     if (s.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
 
       utils.arraySet(s.window, s.window, _w_size, _w_size, 0);
-      s.match_start -= _w_size;
-      s.strstart -= _w_size;
+            s.strstart -= _w_size;
       /* we now have strstart >= MAX_DIST */
       s.block_start -= _w_size;
 
@@ -363,18 +361,13 @@ function fill_window(s) {
        */
 
       n = s.hash_size;
-      p = n;
-      do {
-        m = s.head[--p];
-        s.head[p] = (m >= _w_size ? m - _w_size : 0);
+            do {
+                s.head[p] = (m >= _w_size ? m - _w_size : 0);
       } while (--n);
 
-      n = _w_size;
-      p = n;
-      do {
+                  do {
         m = s.prev[--p];
-        s.prev[p] = (m >= _w_size ? m - _w_size : 0);
-        /* If n is not on any hash chain, prev[n] is garbage but
+                /* If n is not on any hash chain, prev[n] is garbage but
          * its value will never be used.
          */
       } while (--n);
@@ -403,19 +396,16 @@ function fill_window(s) {
     /* Initialize the hash value now that we have some input: */
     if (s.lookahead + s.insert >= MIN_MATCH) {
       str = s.strstart - s.insert;
-      s.ins_h = s.window[str];
-
+      
       /* UPDATE_HASH(s, s->ins_h, s->window[str + 1]); */
-      s.ins_h = ((s.ins_h << s.hash_shift) ^ s.window[str + 1]) & s.hash_mask;
-//#if MIN_MATCH != 3
+      //#if MIN_MATCH != 3
 //        Call update_hash() MIN_MATCH-3 more times
 //#endif
       while (s.insert) {
         /* UPDATE_HASH(s, s->ins_h, s->window[str + MIN_MATCH-1]); */
         s.ins_h = ((s.ins_h << s.hash_shift) ^ s.window[str + MIN_MATCH - 1]) & s.hash_mask;
 
-        s.prev[str & s.w_mask] = s.head[s.ins_h];
-        s.head[s.ins_h] = str;
+                s.head[s.ins_h] = str;
         str++;
         s.insert--;
         if (s.lookahead + s.insert < MIN_MATCH) {
