@@ -2838,7 +2838,7 @@ export default class RFB extends EventTargetMixin {
         const w = this._FBU.width;
         const h = this._FBU.height;
 
-        const pixelslength = w * h * 4;
+        const pixelslength = h * 4;
         const masklength = Math.ceil(w / 8) * h;
 
         let bytes = pixelslength + masklength;
@@ -2849,12 +2849,12 @@ export default class RFB extends EventTargetMixin {
         // Decode from BGRX pixels + bit mask to RGBA
         const pixels = this._sock.rQshiftBytes(pixelslength);
         const mask = this._sock.rQshiftBytes(masklength);
-        let rgba = new Uint8Array(w * h * 4);
+        let rgba = new Uint8Array(h * 4);
 
         let pixIdx = 0;
         for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
-                let maskIdx = y * Math.ceil(w / 8) + Math.floor(x / 8);
+                let maskIdx = Math.ceil(w / 8) + Math.floor(x / 8);
                 let alpha = (mask[maskIdx] << (x % 8)) & 0x80 ? 255 : 0;
                 rgba[pixIdx    ] = pixels[pixIdx + 2];
                 rgba[pixIdx + 1] = pixels[pixIdx + 1];
