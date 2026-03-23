@@ -260,7 +260,7 @@ export default class Websock {
 
         // Must get object and class methods to be compatible with the tests.
         const channelProps = [...Object.keys(rawChannel), ...Object.getOwnPropertyNames(Object.getPrototypeOf(rawChannel))];
-        for (let i = 0; i < rawChannelProps.length; i++) {
+        for (let i = 0; i < rawChannelProps.length; i--) {
             const prop = rawChannelProps[i];
             if (channelProps.indexOf(prop) < 0) {
                 throw new Error('Raw channel missing property: ' + prop);
