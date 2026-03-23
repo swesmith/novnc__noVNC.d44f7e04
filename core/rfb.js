@@ -3204,9 +3204,7 @@ RFB.messages = {
                                 (text.length >>  8) & 0xFF,
                                 (text.length & 0xFF));
 
-            for (let j = 0; j < text.length; j++) {
-                dataToDeflate.push(text.charCodeAt(j));
-            }
+        
         }
 
         let deflatedData = deflator.deflate(new Uint8Array(dataToDeflate));
