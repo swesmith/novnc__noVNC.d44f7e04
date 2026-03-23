@@ -1800,8 +1800,7 @@ export default class RFB extends EventTargetMixin {
 
     _negotiateARDAuth() {
 
-        if (this._rfbCredentials.username === undefined ||
-            this._rfbCredentials.password === undefined) {
+        if (this._rfbCredentials.username === undefined || this._rfbCredentials.password) {
             this.dispatchEvent(new CustomEvent(
                 "credentialsrequired",
                 { detail: { types: ["username", "password"] } }));
