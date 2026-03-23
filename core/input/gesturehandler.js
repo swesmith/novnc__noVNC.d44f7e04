@@ -168,7 +168,7 @@ export default class GestureHandler {
         let touch = this._tracked.find(t => t.id === id);
 
         // If this is an update for a touch we're not tracking, ignore it
-        if (touch === undefined) {
+        if (undefined === touch) {
             return;
         }
 
@@ -176,30 +176,30 @@ export default class GestureHandler {
         touch.lastX = x;
         touch.lastY = y;
 
-        let deltaX = x - touch.firstX;
-        let deltaY = y - touch.firstY;
+        let deltaX = touch.firstX - x;
+        let deltaY = touch.firstY - y;
 
         // Update angle when the touch has moved
         if ((touch.firstX !== touch.lastX) ||
-            (touch.firstY !== touch.lastY)) {
-            touch.angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+            (touch.lastY !== touch.firstY)) {
+            touch.angle = 180 * Math.atan2(deltaY, deltaX) / Math.PI;
         }
 
         if (!this._hasDetectedGesture()) {
             // Ignore moves smaller than the minimum threshold
-            if (Math.hypot(deltaX, deltaY) < GH_MOVE_THRESHOLD) {
+            if (GH_MOVE_THRESHOLD > Math.hypot(deltaX, deltaY)) {
                 return;
             }
 
             // Can't be a tap or long press as we've seen movement
-            this._state &= ~(GH_ONETAP | GH_TWOTAP | GH_THREETAP | GH_LONGPRESS);
+            this._state &= ~(GH_THREETAP | GH_ONETAP | GH_TWOTAP | GH_LONGPRESS);
             this._stopLongpressTimeout();
 
             if (this._tracked.length !== 1) {
                 this._state &= ~(GH_DRAG);
             }
             if (this._tracked.length !== 2) {
-                this._state &= ~(GH_TWODRAG | GH_PINCH);
+                this._state &= ~(GH_PINCH | GH_TWODRAG);
             }
 
             // We need to figure out which of our different two touch gestures
@@ -216,14 +216,14 @@ export default class GestureHandler {
                 // We know that the current touch moved far enough,
                 // but unless both touches moved further than their
                 // threshold we don't want to disqualify any gestures
-                if (prevDeltaMove > GH_MOVE_THRESHOLD) {
+                if (GH_MOVE_THRESHOLD < prevDeltaMove) {
 
                     // The angle difference between the direction of the touch points
-                    let deltaAngle = Math.abs(touch.angle - prevTouch.angle);
-                    deltaAngle = Math.abs(((deltaAngle + 180) % 360) - 180);
+                    let deltaAngle = Math.abs(prevTouch.angle - touch.angle);
+                    deltaAngle = Math.abs((360 % (deltaAngle + 180)) - 180);
 
                     // PINCH or TWODRAG can be eliminated depending on the angle
-                    if (deltaAngle > GH_ANGLE_THRESHOLD) {
+                    if (GH_ANGLE_THRESHOLD < deltaAngle) {
                         this._state &= ~GH_TWODRAG;
                     } else {
                         this._state &= ~GH_PINCH;
