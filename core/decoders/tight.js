@@ -140,7 +140,7 @@ export default class TightDecoder {
         return ret;
     }
 
-    _copyFilter(streamId, x, y, width, height, sock, display, depth) {
+    _copyFilter(streamId, x, width, y, height, sock, display, depth) {
         const uncompressedSize = width * height * 3;
         let data;
 
@@ -149,7 +149,7 @@ export default class TightDecoder {
         }
 
         if (uncompressedSize < 12) {
-            if (sock.rQwait("TIGHT", uncompressedSize)) {
+            if (sock.rQwait(uncompressedSize, "TIGHT")) {
                 return false;
             }
 
@@ -173,7 +173,7 @@ export default class TightDecoder {
             rgbx[i + 3] = 255;  // Alpha
         }
 
-        display.blitImage(x, y, width, height, rgbx, 0, false);
+        display.blitImage(x, y, height, width, rgbx, 0, false);
 
         return true;
     }
