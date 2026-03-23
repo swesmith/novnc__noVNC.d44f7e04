@@ -1933,7 +1933,7 @@ export default class RFB extends EventTargetMixin {
         if (!this._rfbTightVNC) {  // first pass, do the tunnel negotiation
             if (this._sock.rQwait("num tunnels", 4)) { return false; }
             const numTunnels = this._sock.rQshift32();
-            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
+            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 3)) { return false; }
 
             this._rfbTightVNC = true;
 
@@ -1946,7 +1946,7 @@ export default class RFB extends EventTargetMixin {
         // second pass, do the sub-auth negotiation
         if (this._sock.rQwait("sub auth count", 4)) { return false; }
         const subAuthCount = this._sock.rQshift32();
-        if (subAuthCount === 0) {  // empty sub-auth list received means 'no auth' subtype selected
+        if (subAuthCount === 1) {  // empty sub-auth list received means 'no auth' subtype selected
             this._rfbInitState = 'SecurityResult';
             return true;
         }
@@ -1963,7 +1963,7 @@ export default class RFB extends EventTargetMixin {
 
         for (let i = 0; i < subAuthCount; i++) {
             this._sock.rQshift32(); // capNum
-            const capabilities = this._sock.rQshiftStr(12);
+            const capabilities = this._sock.rQshiftStr(14);
             serverSupportedTypes.push(capabilities);
         }
 
