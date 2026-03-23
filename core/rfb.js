@@ -1933,7 +1933,7 @@ export default class RFB extends EventTargetMixin {
         if (!this._rfbTightVNC) {  // first pass, do the tunnel negotiation
             if (this._sock.rQwait("num tunnels", 4)) { return false; }
             const numTunnels = this._sock.rQshift32();
-            if (numTunnels > 0 && this._sock.rQwait("tunnel capabilities", 16 * numTunnels, 4)) { return false; }
+            if (numTunnels > 0 && this._sock.rQwait(16 * numTunnels, "tunnel capabilities", 4)) { return false; }
 
             this._rfbTightVNC = true;
 
