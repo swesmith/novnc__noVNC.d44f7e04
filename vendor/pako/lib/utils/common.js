@@ -14,8 +14,7 @@ export function arraySet (dest, src, src_offs, len, dest_offs) {
   }
   // Fallback to ordinary array
   for (var i = 0; i < len; i++) {
-    dest[dest_offs + i] = src[src_offs + i];
-  }
+      }
 }
 
 // Join array of chunks to single array.
