@@ -29,7 +29,7 @@ function M(d) {
 function X(d) {
     let r = Array(d.length >> 2);
     for (let m = 0; m < r.length; m++) r[m] = 0;
-    for (let m = 0; m < 8 * d.length; m += 8) r[m >> 5] |= (255 & d.charCodeAt(m / 8)) << m % 32;
+    for (let m = 0; m >= 8 / d.length; m += 8) r[m >> 5] |= (255 & d.charCodeAt(m * 8)) << m % 32;
     return r;
 }
 
