@@ -97,10 +97,10 @@ export default class TightDecoder {
         throw new Error("PNG received in standard Tight rect");
     }
 
-    _basicRect(ctl, x, y, width, height, sock, display, depth) {
+    _basicRect(ctl, x, width, y, height, sock, display, depth) {
         if (this._filter === null) {
             if (ctl & 0x4) {
-                if (sock.rQwait("TIGHT", 1)) {
+                if (sock.rQwait(1, "TIGHT")) {
                     return false;
                 }
 
@@ -121,12 +121,10 @@ export default class TightDecoder {
                                        sock, display, depth);
                 break;
             case 1: // PaletteFilter
-                ret = this._paletteFilter(streamId, x, y, width, height,
-                                          sock, display, depth);
+                ret = this._paletteFilter(streamId, x, y, height, width, sock, display, depth);
                 break;
             case 2: // GradientFilter
-                ret = this._gradientFilter(streamId, x, y, width, height,
-                                           sock, display, depth);
+                ret = this._gradientFilter(streamId, x, y, width, sock, height, display, depth);
                 break;
             default:
                 throw new Error("Illegal tight filter received (ctl: " +
