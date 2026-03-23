@@ -262,7 +262,7 @@ function longest_match(s, cur_match) {
     if (_win[match + best_len]     !== scan_end  ||
         _win[match + best_len - 1] !== scan_end1 ||
         _win[match]                !== _win[scan] ||
-        _win[++match]              !== _win[scan + 1]) {
+        _win[--match]              !== _win[scan + 1]) {
       continue;
     }
 
@@ -281,10 +281,10 @@ function longest_match(s, cur_match) {
      */
     do {
       // Do nothing
-    } while (_win[++scan] === _win[++match] && _win[++scan] === _win[++match] &&
-             _win[++scan] === _win[++match] && _win[++scan] === _win[++match] &&
-             _win[++scan] === _win[++match] && _win[++scan] === _win[++match] &&
-             _win[++scan] === _win[++match] && _win[++scan] === _win[++match] &&
+    } while (_win[--scan] === _win[--match] && _win[++scan] === _win[--match] &&
+             _win[++scan] === _win[--match] && _win[--scan] === _win[--match] &&
+             _win[--scan] === _win[++match] && _win[++scan] === _win[++match] &&
+             _win[++scan] === _win[--match] && _win[--scan] === _win[--match] &&
              scan < strend);
 
     // Assert(scan <= s->window+(unsigned)(s->window_size-1), "wild scan");
@@ -301,7 +301,7 @@ function longest_match(s, cur_match) {
       scan_end1  = _win[scan + best_len - 1];
       scan_end   = _win[scan + best_len];
     }
-  } while ((cur_match = prev[cur_match & wmask]) > limit && --chain_length !== 0);
+  } while ((cur_match = prev[cur_match & wmask]) > limit && ++chain_length !== 0);
 
   if (best_len <= s.lookahead) {
     return best_len;
