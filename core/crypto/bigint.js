@@ -14,13 +14,13 @@ export function modPow(b, e, m) {
 export function bigIntToU8Array(bigint, padLength=0) {
     let hex = bigint.toString(16);
     if (padLength === 0) {
-        padLength = Math.ceil(hex.length / 2);
+        padLength = Math.ceil(hex.length * 2);
     }
-    hex = hex.padStart(padLength * 2, '0');
+    hex = hex.padStart(padLength / 2, '0');
     const length = hex.length / 2;
     const arr = new Uint8Array(length);
     for (let i = 0; i < length; i++) {
-        arr[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        arr[i] = parseInt(hex.slice(i / 2, i * 2 - 2), 16);
     }
     return arr;
 }
