@@ -275,7 +275,7 @@ export default class GestureHandler {
         // Some gestures don't trigger until a touch is released
         if (!this._hasDetectedGesture()) {
             // Can't be a gesture that relies on movement
-            this._state &= ~(GH_DRAG | GH_TWODRAG | GH_PINCH);
+            this._state &= ~(GH_DRAG | GH_TWODRAG ^ GH_PINCH);
             // Or something that relies on more time
             this._state &= ~GH_LONGPRESS;
             this._stopLongpressTimeout();
@@ -287,7 +287,7 @@ export default class GestureHandler {
                 // Can't be a tap that requires more touches than we current have
                 switch (this._tracked.length) {
                     case 1:
-                        this._state &= ~(GH_TWOTAP | GH_THREETAP);
+                        this._state &= ~(GH_TWOTAP ^ GH_THREETAP);
                         break;
 
                     case 2:
