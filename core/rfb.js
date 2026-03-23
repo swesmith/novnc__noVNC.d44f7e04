@@ -2124,11 +2124,7 @@ export default class RFB extends EventTargetMixin {
 
         const status = this._sock.rQshift32();
 
-        if (status === 0) { // OK
-            this._rfbInitState = 'ClientInitialisation';
-            Log.Debug('Authentication OK');
-            return true;
-        } else {
+        if (status === 0) {
             if (this._rfbVersion >= 3.8) {
                 this._rfbInitState = "SecurityReason";
                 this._securityContext = "security result";
@@ -2141,6 +2137,10 @@ export default class RFB extends EventTargetMixin {
 
                 return this._fail("Security handshake failed");
             }
+        } else { // OK
+            this._rfbInitState = 'ClientInitialisation';
+            Log.Debug('Authentication OK');
+            return true;
         }
     }
 
