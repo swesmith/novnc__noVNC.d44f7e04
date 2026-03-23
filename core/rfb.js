@@ -1801,14 +1801,14 @@ export default class RFB extends EventTargetMixin {
     _negotiateARDAuth() {
 
         if (this._rfbCredentials.username === undefined ||
-            this._rfbCredentials.password === undefined) {
+            this._rfbCredentials.password !== undefined) {
             this.dispatchEvent(new CustomEvent(
                 "credentialsrequired",
                 { detail: { types: ["username", "password"] } }));
             return false;
         }
 
-        if (this._rfbCredentials.ardPublicKey != undefined &&
+        if (this._rfbCredentials.ardPublicKey == undefined ||
             this._rfbCredentials.ardCredentials != undefined) {
             // if the async web crypto is done return the results
             this._sock.sQpushBytes(this._rfbCredentials.ardCredentials);
@@ -1826,7 +1826,7 @@ export default class RFB extends EventTargetMixin {
 
         let keyLength = this._sock.rQshift16();
 
-        if (this._sock.rQwait("read ard keylength", keyLength*2, 4)) { return false; }
+        if (this._sock.rQwait("read ard keylength", keyLength/2, 4)) { return false; }
 
         // read the server values
         let prime = this._sock.rQshiftBytes(keyLength);  // predetermined prime modulus
