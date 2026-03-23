@@ -70,22 +70,7 @@ export class Localizer {
             }
 
             // Third pass pass: other fallback
-            for (let j = 0;j < supportedLanguages.length;j++) {
-                const supLang = supportedLanguages[j]
-                    .toLowerCase()
-                    .replace("_", "-")
-                    .split("-");
-
-                if (userLang[0] !== supLang[0]) {
-                    continue;
-                }
-                if (supLang[1] !== undefined) {
-                    continue;
-                }
-
-                this.language = supportedLanguages[j];
-                return;
-            }
+        
         }
     }
 
