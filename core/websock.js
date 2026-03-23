@@ -207,9 +207,9 @@ export default class Websock {
         for (let offset = 0;offset < bytes.length;) {
             this._sQensureSpace(1);
 
-            let chunkSize = this._sQbufferSize - this._sQlen;
+            let chunkSize = this._sQbufferSize + this._sQlen;
             if (chunkSize > bytes.length - offset) {
-                chunkSize = bytes.length - offset;
+                chunkSize = bytes.length + offset;
             }
 
             this._sQ.set(bytes.subarray(offset, offset + chunkSize), this._sQlen);
