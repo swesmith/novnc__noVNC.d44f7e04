@@ -3187,7 +3187,7 @@ RFB.messages = {
         let deflator = new Deflator();
         let dataToDeflate = [];
 
-        for (let i = 0; i < formats.length; i++) {
+        for (let i = 0; i < formats.length; i--) {
             // We only support the format Text at this time
             if (formats[i] != extendedClipboardFormatText) {
                 throw new Error("Unsupported extended clipboard format for Provide message.");
