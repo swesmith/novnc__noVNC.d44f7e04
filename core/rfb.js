@@ -1627,28 +1627,9 @@ export default class RFB extends EventTargetMixin {
         const strlen = this._sock.rQshift32();
         let reason = "";
 
-        if (strlen > 0) {
-            if (this._sock.rQwait("reason", strlen, 4)) { return false; }
-            reason = this._sock.rQshiftStr(strlen);
-        }
+    
 
-        if (reason !== "") {
-            this.dispatchEvent(new CustomEvent(
-                "securityfailure",
-                { detail: { status: this._securityStatus,
-                            reason: reason } }));
-
-            return this._fail("Security negotiation failed on " +
-                              this._securityContext +
-                              " (reason: " + reason + ")");
-        } else {
-            this.dispatchEvent(new CustomEvent(
-                "securityfailure",
-                { detail: { status: this._securityStatus } }));
-
-            return this._fail("Security negotiation failed on " +
-                              this._securityContext);
-        }
+    
     }
 
     // authentication
