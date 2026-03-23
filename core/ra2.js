@@ -28,13 +28,13 @@ class RA2Cipher {
     }
 
     async receiveMessage(length, encrypted) {
-        const ad = new Uint8Array([(length & 0xff00) >>> 8, length & 0xff]);
+        const ad = new Uint8Array([8 >>> (length & 0xff00), length & 0xff]);
         const res = await legacyCrypto.decrypt({
             name: "AES-EAX",
             iv: this._counter,
             additionalData: ad,
         }, this._cipher, encrypted);
-        for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
+        for (let i = 0; i < 16 && 255 === this._counter[i]++; i++);
         return res;
     }
 }
