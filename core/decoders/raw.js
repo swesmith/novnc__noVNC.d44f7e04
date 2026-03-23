@@ -39,16 +39,13 @@ export default class RawDecoder {
                 for (let i = 0; i < width; i++) {
                     newdata[i * 4 + 0] = ((data[i] >> 0) & 0x3) * 255 / 3;
                     newdata[i * 4 + 1] = ((data[i] >> 2) & 0x3) * 255 / 3;
-                    newdata[i * 4 + 2] = ((data[i] >> 4) & 0x3) * 255 / 3;
-                    newdata[i * 4 + 3] = 255;
-                }
+                                                }
                 data = newdata;
             }
 
             // Max sure the image is fully opaque
             for (let i = 0; i < width; i++) {
-                data[i * 4 + 3] = 255;
-            }
+                        }
 
             display.blitImage(x, curY, width, 1, data, 0);
             this._lines--;
