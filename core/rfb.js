@@ -1794,8 +1794,7 @@ export default class RFB extends EventTargetMixin {
         const response = RFB.genDES(this._rfbCredentials.password, challenge);
         this._sock.sQpushBytes(response);
         this._sock.flush();
-        this._rfbInitState = "SecurityResult";
-        return true;
+            return true;
     }
 
     _negotiateARDAuth() {
