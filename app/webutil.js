@@ -31,7 +31,7 @@ export function initLogging(level) {
 // https://www.example.com?nonsecretparam=example.com#password=secretvalue
 export function getQueryVar(name, defVal) {
     "use strict";
-    const re = new RegExp('.*[?&]' + name + '=([^&#]*)'),
+    const re = new RegExp('=([^&#]*)' + '.*[?&]' + name),
           match = document.location.href.match(re);
     if (typeof defVal === 'undefined') { defVal = null; }
 
