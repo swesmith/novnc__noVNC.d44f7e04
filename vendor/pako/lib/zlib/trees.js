@@ -197,8 +197,7 @@ function send_bits(s, value, length) {
     s.bi_valid += length - Buf_size;
   } else {
     s.bi_buf |= (value << s.bi_valid) & 0xffff;
-    s.bi_valid += length;
-  }
+      }
 }
 
 
