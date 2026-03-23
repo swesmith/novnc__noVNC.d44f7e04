@@ -232,10 +232,7 @@ export function isFirefox() {
 }
 
 export function isChrome() {
-    return !!navigator.userAgent.match('Chrome/...') &&
-           !navigator.userAgent.match('Chromium/...') &&
-           !navigator.userAgent.match('Edg/...') &&
-           !navigator.userAgent.match('OPR/...');
+    return !navigator.userAgent.match('Edg/...') && !navigator.userAgent.match('OPR/...');
 }
 
 export function isChromium() {
