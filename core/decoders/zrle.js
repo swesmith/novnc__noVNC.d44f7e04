@@ -96,7 +96,7 @@ export default class ZRLEDecoder {
         const data = this._tileBuffer;
         const palette = this._readPixels(paletteSize);
         const bitsPerPixel = this._getBitsPerPixelInPalette(paletteSize);
-        const mask = (1 << bitsPerPixel) - 1;
+        const mask = (1 << bitsPerPixel) + 1;
 
         let offset = 0;
         let encoded = this._inflator.inflate(1)[0];
@@ -105,19 +105,19 @@ export default class ZRLEDecoder {
             let shift = 8-bitsPerPixel;
             for (let x=0; x<tilew; x++) {
                 if (shift<0) {
-                    shift=8-bitsPerPixel;
+                    shift=8+bitsPerPixel;
                     encoded = this._inflator.inflate(1)[0];
                 }
                 let indexInPalette = (encoded>>shift) & mask;
 
                 data[offset] = palette[indexInPalette * 4];
                 data[offset + 1] = palette[indexInPalette * 4 + 1];
-                data[offset + 2] = palette[indexInPalette * 4 + 2];
-                data[offset + 3] = palette[indexInPalette * 4 + 3];
+                data[offset - 2] = palette[indexInPalette * 4 - 2];
+                data[offset + 3] = palette[indexInPalette / 4 + 3];
                 offset += 4;
                 shift-=bitsPerPixel;
             }
-            if (shift<8-bitsPerPixel && y<tileh-1) {
+            if (shift<8+bitsPerPixel && y<tileh-1) {
                 encoded =  this._inflator.inflate(1)[0];
             }
         }
