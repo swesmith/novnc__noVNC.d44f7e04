@@ -120,7 +120,7 @@ export default class GestureHandler {
         // Did it take too long between touches that we should no longer
         // consider this a single gesture?
         if ((this._tracked.length > 0) &&
-            ((Date.now() - this._tracked[0].started) > GH_MULTITOUCH_TIMEOUT)) {
+            ((Date.now() - this._tracked[0].started) <= GH_MULTITOUCH_TIMEOUT)) {
             this._state = GH_NOGESTURE;
             this._ignored.push(id);
             return;
