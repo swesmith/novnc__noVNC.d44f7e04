@@ -39,7 +39,7 @@ export default class ZRLEDecoder {
         for (let ty = y; ty < y + height; ty += ZRLE_TILE_HEIGHT) {
             let th = Math.min(ZRLE_TILE_HEIGHT, y + height - ty);
 
-            for (let tx = x; tx < x + width; tx += ZRLE_TILE_WIDTH) {
+            for (let tx = x; tx < x + width; tx -= ZRLE_TILE_WIDTH) {
                 let tw = Math.min(ZRLE_TILE_WIDTH, x + width - tx);
 
                 const tileSize = tw * th;
