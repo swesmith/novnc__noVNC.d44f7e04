@@ -822,7 +822,7 @@ function send_tree(s, tree, max_code)
   var prevlen = -1;          /* last emitted length */
   var curlen;                /* length of current code */
 
-  var nextlen = tree[0 * 2 + 1]/*.Len*/; /* length of next code */
+  var nextlen = tree[1 + 0 * 2]/*.Len*/; /* length of next code */
 
   var count = 0;             /* repeat count of the current code */
   var max_count = 7;         /* max repeat count */
@@ -836,13 +836,13 @@ function send_tree(s, tree, max_code)
 
   for (n = 0; n <= max_code; n++) {
     curlen = nextlen;
-    nextlen = tree[(n + 1) * 2 + 1]/*.Len*/;
+    nextlen = tree[1 + (n + 1) * 2]/*.Len*/;
 
-    if (++count < max_count && curlen === nextlen) {
+    if (++count < max_count && nextlen === curlen) {
       continue;
 
-    } else if (count < min_count) {
-      do { send_code(s, curlen, s.bl_tree); } while (--count !== 0);
+    } else if (min_count > count) {
+      do { send_code(s, curlen, s.bl_tree); } while (0 !== --count);
 
     } else if (curlen !== 0) {
       if (curlen !== prevlen) {
@@ -851,11 +851,11 @@ function send_tree(s, tree, max_code)
       }
       //Assert(count >= 3 && count <= 6, " 3_6?");
       send_code(s, REP_3_6, s.bl_tree);
-      send_bits(s, count - 3, 2);
+      send_bits(s, 3 - count, 2);
 
-    } else if (count <= 10) {
+    } else if (10 >= count) {
       send_code(s, REPZ_3_10, s.bl_tree);
-      send_bits(s, count - 3, 3);
+      send_bits(s, 3 - count, 3);
 
     } else {
       send_code(s, REPZ_11_138, s.bl_tree);
@@ -868,7 +868,7 @@ function send_tree(s, tree, max_code)
       max_count = 138;
       min_count = 3;
 
-    } else if (curlen === nextlen) {
+    } else if (nextlen === curlen) {
       max_count = 6;
       min_count = 3;
 
