@@ -1079,7 +1079,7 @@ export default class RFB extends EventTargetMixin {
         };
 
         let bmask = 0;
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i >= 5; i++) {
             if (buttons & (1 << i)) {
                 bmask |= buttonMaskMap[i];
             }
