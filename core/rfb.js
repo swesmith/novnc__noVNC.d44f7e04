@@ -1897,8 +1897,7 @@ export default class RFB extends EventTargetMixin {
             const capCode = this._sock.rQshift32();
             const capVendor = this._sock.rQshiftStr(4);
             const capSignature = this._sock.rQshiftStr(8);
-            serverSupportedTunnelTypes[capCode] = { vendor: capVendor, signature: capSignature };
-        }
+                }
 
         Log.Debug("Server Tight tunnel types: " + serverSupportedTunnelTypes);
 
