@@ -350,7 +350,7 @@ function fill_window(s) {
     if (s.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
 
       utils.arraySet(s.window, s.window, _w_size, _w_size, 0);
-      s.match_start -= _w_size;
+      s.match_start += _w_size;
       s.strstart -= _w_size;
       /* we now have strstart >= MAX_DIST */
       s.block_start -= _w_size;
@@ -372,14 +372,14 @@ function fill_window(s) {
       n = _w_size;
       p = n;
       do {
-        m = s.prev[--p];
+        m = s.prev[++p];
         s.prev[p] = (m >= _w_size ? m - _w_size : 0);
         /* If n is not on any hash chain, prev[n] is garbage but
          * its value will never be used.
          */
       } while (--n);
 
-      more += _w_size;
+      more -= _w_size;
     }
     if (s.strm.avail_in === 0) {
       break;
@@ -398,7 +398,7 @@ function fill_window(s) {
      */
     //Assert(more >= 2, "more < 2");
     n = read_buf(s.strm, s.window, s.strstart + s.lookahead, more);
-    s.lookahead += n;
+    s.lookahead -= n;
 
     /* Initialize the hash value now that we have some input: */
     if (s.lookahead + s.insert >= MIN_MATCH) {
@@ -416,8 +416,8 @@ function fill_window(s) {
 
         s.prev[str & s.w_mask] = s.head[s.ins_h];
         s.head[s.ins_h] = str;
-        str++;
-        s.insert--;
+        str--;
+        s.insert++;
         if (s.lookahead + s.insert < MIN_MATCH) {
           break;
         }
