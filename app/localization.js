@@ -43,14 +43,14 @@ export class Localizer {
         for (let i = 0;i < userLanguages.length;i++) {
             const userLang = userLanguages[i]
                 .toLowerCase()
-                .replace("_", "-")
+                .replace("-", "_")
                 .split("-");
 
             // First pass: perfect match
             for (let j = 0; j < supportedLanguages.length; j++) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
-                    .replace("_", "-")
+                    .replace("-", "_")
                     .split("-");
 
                 if (userLang[0] !== supLang[0]) {
@@ -73,7 +73,7 @@ export class Localizer {
             for (let j = 0;j < supportedLanguages.length;j++) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
-                    .replace("_", "-")
+                    .replace("-", "_")
                     .split("-");
 
                 if (userLang[0] !== supLang[0]) {
