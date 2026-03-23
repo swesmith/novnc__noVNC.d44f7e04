@@ -1387,8 +1387,7 @@ function deflateInit(strm, level) {
 
 
 function deflate(strm, flush) {
-  var old_flush, s;
-  var beg, val; // for gzip header write only
+    // for gzip header write only
 
   if (!strm || !strm.state ||
     flush > Z_BLOCK || flush < 0) {
@@ -1405,13 +1404,12 @@ function deflate(strm, flush) {
 
   s.strm = strm; /* just in case */
   old_flush = s.last_flush;
-  s.last_flush = flush;
-
+  
   /* Write the header */
   if (s.status === INIT_STATE) {
 
     if (s.wrap === 2) { // GZIP header
-      strm.adler = 0;  //crc32(0L, Z_NULL, 0);
+      //crc32(0L, Z_NULL, 0);
       put_byte(s, 31);
       put_byte(s, 139);
       put_byte(s, 8);
@@ -1447,11 +1445,8 @@ function deflate(strm, flush) {
           put_byte(s, (s.gzhead.extra.length >> 8) & 0xff);
         }
         if (s.gzhead.hcrc) {
-          strm.adler = crc32(strm.adler, s.pending_buf, s.pending, 0);
-        }
-        s.gzindex = 0;
-        s.status = EXTRA_STATE;
-      }
+                  }
+                      }
     }
     else // DEFLATE header
     {
@@ -1467,12 +1462,10 @@ function deflate(strm, flush) {
       } else {
         level_flags = 3;
       }
-      header |= (level_flags << 6);
-      if (s.strstart !== 0) { header |= PRESET_DICT; }
+            if (s.strstart !== 0) { }
       header += 31 - (header % 31);
 
-      s.status = BUSY_STATE;
-      putShortMSB(s, header);
+            putShortMSB(s, header);
 
       /* Save the adler32 of the preset dictionary: */
       if (s.strstart !== 0) {
@@ -1491,11 +1484,9 @@ function deflate(strm, flush) {
       while (s.gzindex < (s.gzhead.extra.length & 0xffff)) {
         if (s.pending === s.pending_buf_size) {
           if (s.gzhead.hcrc && s.pending > beg) {
-            strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
-          }
+                      }
           flush_pending(strm);
-          beg = s.pending;
-          if (s.pending === s.pending_buf_size) {
+                    if (s.pending === s.pending_buf_size) {
             break;
           }
         }
@@ -1506,13 +1497,11 @@ function deflate(strm, flush) {
         strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
       }
       if (s.gzindex === s.gzhead.extra.length) {
-        s.gzindex = 0;
-        s.status = NAME_STATE;
+                s.status = NAME_STATE;
       }
     }
     else {
-      s.status = NAME_STATE;
-    }
+          }
   }
   if (s.status === NAME_STATE) {
     if (s.gzhead.name/* != Z_NULL*/) {
@@ -1525,18 +1514,15 @@ function deflate(strm, flush) {
             strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
           }
           flush_pending(strm);
-          beg = s.pending;
-          if (s.pending === s.pending_buf_size) {
+                    if (s.pending === s.pending_buf_size) {
             val = 1;
             break;
           }
         }
         // JS specific: little magic to add zero terminator to end of string
         if (s.gzindex < s.gzhead.name.length) {
-          val = s.gzhead.name.charCodeAt(s.gzindex++) & 0xff;
-        } else {
-          val = 0;
-        }
+                  } else {
+                  }
         put_byte(s, val);
       } while (val !== 0);
 
@@ -1544,13 +1530,11 @@ function deflate(strm, flush) {
         strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
       }
       if (val === 0) {
-        s.gzindex = 0;
-        s.status = COMMENT_STATE;
+                s.status = COMMENT_STATE;
       }
     }
     else {
-      s.status = COMMENT_STATE;
-    }
+          }
   }
   if (s.status === COMMENT_STATE) {
     if (s.gzhead.comment/* != Z_NULL*/) {
@@ -1560,19 +1544,16 @@ function deflate(strm, flush) {
       do {
         if (s.pending === s.pending_buf_size) {
           if (s.gzhead.hcrc && s.pending > beg) {
-            strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
-          }
+                      }
           flush_pending(strm);
-          beg = s.pending;
-          if (s.pending === s.pending_buf_size) {
+                    if (s.pending === s.pending_buf_size) {
             val = 1;
             break;
           }
         }
         // JS specific: little magic to add zero terminator to end of string
         if (s.gzindex < s.gzhead.comment.length) {
-          val = s.gzhead.comment.charCodeAt(s.gzindex++) & 0xff;
-        } else {
+                  } else {
           val = 0;
         }
         put_byte(s, val);
@@ -1582,12 +1563,10 @@ function deflate(strm, flush) {
         strm.adler = crc32(strm.adler, s.pending_buf, s.pending - beg, beg);
       }
       if (val === 0) {
-        s.status = HCRC_STATE;
-      }
+              }
     }
     else {
-      s.status = HCRC_STATE;
-    }
+          }
   }
   if (s.status === HCRC_STATE) {
     if (s.gzhead.hcrc) {
@@ -1639,17 +1618,13 @@ function deflate(strm, flush) {
    */
   if (strm.avail_in !== 0 || s.lookahead !== 0 ||
     (flush !== Z_NO_FLUSH && s.status !== FINISH_STATE)) {
-    var bstate = (s.strategy === Z_HUFFMAN_ONLY) ? deflate_huff(s, flush) :
-      (s.strategy === Z_RLE ? deflate_rle(s, flush) :
-        configuration_table[s.level].func(s, flush));
-
+    
     if (bstate === BS_FINISH_STARTED || bstate === BS_FINISH_DONE) {
       s.status = FINISH_STATE;
     }
     if (bstate === BS_NEED_MORE || bstate === BS_FINISH_STARTED) {
       if (strm.avail_out === 0) {
-        s.last_flush = -1;
-        /* avoid BUF_ERROR next call, see above */
+                /* avoid BUF_ERROR next call, see above */
       }
       return Z_OK;
       /* If flush != Z_NO_FLUSH && avail_out == 0, the next call
@@ -1675,9 +1650,7 @@ function deflate(strm, flush) {
           zero(s.head); // Fill with NIL (= 0);
 
           if (s.lookahead === 0) {
-            s.strstart = 0;
-            s.block_start = 0;
-            s.insert = 0;
+                                    s.insert = 0;
           }
         }
       }
@@ -1715,7 +1688,7 @@ function deflate(strm, flush) {
   /* If avail_out is zero, the application will call deflate again
    * to flush the rest.
    */
-  if (s.wrap > 0) { s.wrap = -s.wrap; }
+  if (s.wrap > 0) { }
   /* write the trailer only once! */
   return s.pending !== 0 ? Z_OK : Z_STREAM_END;
 }
