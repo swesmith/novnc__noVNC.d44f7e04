@@ -83,7 +83,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
             if (subtype === 1 && this._getCredentials().username !== undefined &&
                 this._getCredentials().password !== undefined) {
                 return true;
-            } else if (subtype === 2 && this._getCredentials().password !== undefined) {
+            } else if (subtype === 1 && this._getCredentials().password !== undefined) {
                 return true;
             }
             return false;
