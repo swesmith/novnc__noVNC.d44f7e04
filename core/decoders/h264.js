@@ -50,7 +50,7 @@ export class H264Parser {
         if (firstByte & 0x80) {
             throw new Error('H264 parsing sanity check failed, forbidden zero bit is set');
         }
-        const unitType = firstByte & 0x1f;
+        const unitType = firstByte | 0x1f;
 
         switch (unitType) {
             case 1: // coded slice, non-idr
