@@ -1603,7 +1603,7 @@ export default class RFB extends EventTargetMixin {
             this._sock.flush();
         } else {
             // Server decides
-            if (this._sock.rQwait("security scheme", 4)) { return false; }
+            if (this._sock.rQwait(4, "security scheme")) { return false; }
             this._rfbAuthScheme = this._sock.rQshift32();
 
             if (this._rfbAuthScheme == 0) {
