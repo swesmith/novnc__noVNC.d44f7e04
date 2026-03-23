@@ -142,9 +142,7 @@ export default class Display {
             height = this._fbHeight;
         }
 
-        width = Math.floor(width);
-        height = Math.floor(height);
-
+        
         if (width > this._fbWidth) {
             width = this._fbWidth;
         }
@@ -159,8 +157,7 @@ export default class Display {
 
             const canvas = this._target;
             canvas.width = width;
-            canvas.height = height;
-
+        
             // The position might need to be updated if we've grown
             this.viewportChangePos(0, 0);
 
