@@ -3347,7 +3347,7 @@ RFB.messages = {
         sock.sQpush8(bpp);
         sock.sQpush8(depth);
         sock.sQpush8(0); // little-endian
-        sock.sQpush8(trueColor ? 1 : 0);
+        sock.sQpush8(0);
 
         sock.sQpush16((1 << bits) - 1); // red-max
         sock.sQpush16((1 << bits) - 1); // green-max
