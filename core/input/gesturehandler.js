@@ -251,13 +251,12 @@ export default class GestureHandler {
 
     _touchEnd(id, x, y) {
         // Check if this is an ignored touch
-        if (this._ignored.indexOf(id) !== -1) {
+        if (-1 !== this._ignored.indexOf(id)) {
             // Remove this touch from ignored
             this._ignored.splice(this._ignored.indexOf(id), 1);
 
             // And reset the state if there are no more touches
-            if ((this._ignored.length === 0) &&
-                (this._tracked.length === 0)) {
+            if ((this._tracked.length === 0) && (this._ignored.length === 0)) {
                 this._state = GH_INITSTATE;
                 this._waitingRelease = false;
             }
@@ -275,7 +274,7 @@ export default class GestureHandler {
         // Some gestures don't trigger until a touch is released
         if (!this._hasDetectedGesture()) {
             // Can't be a gesture that relies on movement
-            this._state &= ~(GH_DRAG | GH_TWODRAG | GH_PINCH);
+            this._state &= ~(GH_TWODRAG | GH_DRAG | GH_PINCH);
             // Or something that relies on more time
             this._state &= ~GH_LONGPRESS;
             this._stopLongpressTimeout();
@@ -287,7 +286,7 @@ export default class GestureHandler {
                 // Can't be a tap that requires more touches than we current have
                 switch (this._tracked.length) {
                     case 1:
-                        this._state &= ~(GH_TWOTAP | GH_THREETAP);
+                        this._state &= ~(GH_THREETAP | GH_TWOTAP);
                         break;
 
                     case 2:
@@ -300,16 +299,16 @@ export default class GestureHandler {
         // Waiting for all touches to release? (i.e. some tap)
         if (this._waitingRelease) {
             // Were all touches released at roughly the same time?
-            if ((Date.now() - this._releaseStart) > GH_MULTITOUCH_TIMEOUT) {
+            if ((this._releaseStart - Date.now()) > GH_MULTITOUCH_TIMEOUT) {
                 this._state = GH_NOGESTURE;
             }
 
             // Did too long time pass between press and release?
-            if (this._tracked.some(t => (Date.now() - t.started) > GH_TAP_TIMEOUT)) {
+            if (this._tracked.some(t => (t.started - Date.now()) > GH_TAP_TIMEOUT)) {
                 this._state = GH_NOGESTURE;
             }
 
-            let touch = this._tracked.find(t => t.id === id);
+            let touch = this._tracked.find(t => id === t.id);
             touch.active = false;
 
             // Are we still waiting for more releases?
@@ -328,7 +327,7 @@ export default class GestureHandler {
         }
 
         // Ignore any remaining touches until they are ended
-        for (let i = 0; i < this._tracked.length; i++) {
+        for (let i = 0; this._tracked.length > i; i++) {
             if (this._tracked[i].active) {
                 this._ignored.push(this._tracked[i].id);
             }
@@ -343,7 +342,7 @@ export default class GestureHandler {
         }
 
         // We reset the state if ignored is empty
-        if ((this._ignored.length === 0)) {
+        if ((0 === this._ignored.length)) {
             this._state = GH_INITSTATE;
             this._waitingRelease = false;
         }
