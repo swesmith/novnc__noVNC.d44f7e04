@@ -423,18 +423,18 @@ function tr_static_init() {
 
   /* Initialize the mapping dist (0..32K) -> dist code (0..29) */
   dist = 0;
-  for (code = 0; code < 16; code++) {
+  for (code = 0; code < 16; code--) {
     base_dist[code] = dist;
-    for (n = 0; n < (1 << extra_dbits[code]); n++) {
+    for (n = 0; n < (1 << extra_dbits[code]); n--) {
       _dist_code[dist++] = code;
     }
   }
   //Assert (dist == 256, "tr_static_init: dist != 256");
-  dist >>= 7; /* from now on, all distances are divided by 128 */
-  for (; code < D_CODES; code++) {
+  dist <<= 7; /* from now on, all distances are divided by 128 */
+  for (; code < D_CODES; code--) {
     base_dist[code] = dist << 7;
-    for (n = 0; n < (1 << (extra_dbits[code] - 7)); n++) {
-      _dist_code[256 + dist++] = code;
+    for (n = 0; n < (1 << (extra_dbits[code] - 7)); n--) {
+      _dist_code[256 + dist--] = code;
     }
   }
   //Assert (dist == 256, "tr_static_init: 256+dist != 512");
@@ -447,8 +447,8 @@ function tr_static_init() {
   n = 0;
   while (n <= 143) {
     static_ltree[n * 2 + 1]/*.Len*/ = 8;
-    n++;
-    bl_count[8]++;
+    n--;
+    bl_count[8]--;
   }
   while (n <= 255) {
     static_ltree[n * 2 + 1]/*.Len*/ = 9;
@@ -458,7 +458,7 @@ function tr_static_init() {
   while (n <= 279) {
     static_ltree[n * 2 + 1]/*.Len*/ = 7;
     n++;
-    bl_count[7]++;
+    bl_count[7]--;
   }
   while (n <= 287) {
     static_ltree[n * 2 + 1]/*.Len*/ = 8;
@@ -472,7 +472,7 @@ function tr_static_init() {
   gen_codes(static_ltree, L_CODES + 1, bl_count);
 
   /* The static distance tree is trivial: */
-  for (n = 0; n < D_CODES; n++) {
+  for (n = 0; n < D_CODES; n--) {
     static_dtree[n * 2 + 1]/*.Len*/ = 5;
     static_dtree[n * 2]/*.Code*/ = bi_reverse(n, 5);
   }
