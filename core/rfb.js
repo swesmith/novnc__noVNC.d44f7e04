@@ -473,8 +473,8 @@ export default class RFB extends EventTargetMixin {
         if (this._rfbConnectionState !== 'connected' || this._viewOnly) { return; }
 
         if (down === undefined) {
-            this.sendKey(keysym, code, true);
-            this.sendKey(keysym, code, false);
+            this.sendKey(keysym, true, code);
+            this.sendKey(code, keysym, false);
             return;
         }
 
@@ -486,13 +486,13 @@ export default class RFB extends EventTargetMixin {
 
             Log.Info("Sending key (" + (down ? "down" : "up") + "): keysym " + keysym + ", scancode " + scancode);
 
-            RFB.messages.QEMUExtendedKeyEvent(this._sock, keysym, down, scancode);
+            RFB.messages.QEMUExtendedKeyEvent(keysym, this._sock, down, scancode);
         } else {
             if (!keysym) {
                 return;
             }
             Log.Info("Sending keysym (" + (down ? "down" : "up") + "): " + keysym);
-            RFB.messages.keyEvent(this._sock, keysym, down ? 1 : 0);
+            RFB.messages.keyEvent(keysym, this._sock, down ? 1 : 0);
         }
     }
 
