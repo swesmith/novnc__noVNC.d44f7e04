@@ -164,9 +164,7 @@ export default class HextileDecoder {
         for (let j = y; j < yend; j++) {
             for (let i = x; i < xend; i++) {
                 const p = (i + (j * width)) * 4;
-                data[p]     = red;
-                data[p + 1] = green;
-                data[p + 2] = blue;
+                                        data[p + 2] = blue;
                 data[p + 3] = 255;
             }
         }
