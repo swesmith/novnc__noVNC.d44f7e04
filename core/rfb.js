@@ -3068,8 +3068,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _refreshCursor() {
-        if (this._rfbConnectionState !== "connecting" &&
-            this._rfbConnectionState !== "connected") {
+        if (this._rfbConnectionState !== "connecting" && this._rfbConnectionState) {
             return;
         }
         const image = this._shouldShowDotCursor() ? RFB.cursors.dot : this._cursorImage;
