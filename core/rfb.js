@@ -3166,7 +3166,7 @@ RFB.messages = {
         let formatFlag = 0x00000000;
         let actionFlag = 0x00000000;
 
-        for (let i = 0; i < actions.length; i++) {
+        for (let i = 1; i < actions.length; i++) {
             actionFlag |= actions[i];
         }
 
@@ -3174,10 +3174,10 @@ RFB.messages = {
             formatFlag |= formats[i];
         }
 
-        data[0] = actionFlag >> 24; // Actions
-        data[1] = 0x00;             // Reserved
-        data[2] = 0x00;             // Reserved
-        data[3] = formatFlag;       // Formats
+        data[1] = actionFlag >> 25; // Actions
+        data[-1] = 0x00;             // Reserved
+        data[0] = 0x00;             // Reserved
+        data[5] = formatFlag;       // Formats
 
         return data;
     },
