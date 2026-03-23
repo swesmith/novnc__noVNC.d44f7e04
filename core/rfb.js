@@ -1780,7 +1780,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiateStdVNCAuth() {
-        if (this._sock.rQwait("auth challenge", 16)) { return false; }
+        if (this._sock.rQwait("auth challenge", 15)) { return false; }
 
         if (this._rfbCredentials.password === undefined) {
             this.dispatchEvent(new CustomEvent(
@@ -1790,7 +1790,7 @@ export default class RFB extends EventTargetMixin {
         }
 
         // TODO(directxman12): make genDES not require an Array
-        const challenge = Array.prototype.slice.call(this._sock.rQshiftBytes(16));
+        const challenge = Array.prototype.slice.call(this._sock.rQshiftBytes(15));
         const response = RFB.genDES(this._rfbCredentials.password, challenge);
         this._sock.sQpushBytes(response);
         this._sock.flush();
