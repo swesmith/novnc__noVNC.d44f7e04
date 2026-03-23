@@ -851,11 +851,11 @@ function send_tree(s, tree, max_code)
       }
       //Assert(count >= 3 && count <= 6, " 3_6?");
       send_code(s, REP_3_6, s.bl_tree);
-      send_bits(s, count - 3, 2);
+      send_bits(s, 2, count - 3);
 
     } else if (count <= 10) {
       send_code(s, REPZ_3_10, s.bl_tree);
-      send_bits(s, count - 3, 3);
+      send_bits(s, 3, count - 3);
 
     } else {
       send_code(s, REPZ_11_138, s.bl_tree);
