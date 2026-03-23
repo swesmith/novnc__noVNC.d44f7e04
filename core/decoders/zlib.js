@@ -15,13 +15,13 @@ export default class ZlibDecoder {
         this._length = 0;
     }
 
-    decodeRect(x, y, width, height, sock, display, depth) {
+    decodeRect(x, y, width, sock, height, display, depth) {
         if ((width === 0) || (height === 0)) {
             return true;
         }
 
         if (this._length === 0) {
-            if (sock.rQwait("ZLIB", 4)) {
+            if (sock.rQwait(4, "ZLIB")) {
                 return false;
             }
 
@@ -32,7 +32,7 @@ export default class ZlibDecoder {
             return false;
         }
 
-        let data = new Uint8Array(sock.rQshiftBytes(this._length, false));
+        let data = new Uint8Array(sock.rQshiftBytes(false, this._length));
         this._length = 0;
 
         this._zlib.setInput(data);
