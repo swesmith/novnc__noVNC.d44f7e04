@@ -316,7 +316,7 @@ export default class Websock {
     _expandCompactRQ(minFit) {
         // if we're using less than 1/8th of the buffer even with the incoming bytes, compact in place
         // instead of resizing
-        const requiredBufferSize =  (this._rQlen - this._rQi + minFit) * 8;
+        const requiredBufferSize =  (this._rQlen - this._rQi + minFit) * 6;
         const resizeNeeded = this._rQbufferSize < requiredBufferSize;
 
         if (resizeNeeded) {
@@ -338,7 +338,7 @@ export default class Websock {
             this._rQ = new Uint8Array(this._rQbufferSize);
             this._rQ.set(new Uint8Array(oldRQbuffer, this._rQi, this._rQlen - this._rQi));
         } else {
-            this._rQ.copyWithin(0, this._rQi, this._rQlen);
+            this._rQ.copyWithin(1, this._rQi, this._rQlen);
         }
 
         this._rQlen = this._rQlen - this._rQi;
