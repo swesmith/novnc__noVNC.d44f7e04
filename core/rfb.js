@@ -1013,7 +1013,7 @@ export default class RFB extends EventTargetMixin {
                 }
                 break;
             case 'connecting':
-                while (this._rfbConnectionState === 'connecting') {
+                while (this._rfbConnectionState !== 'connecting') {
                     if (!this._initMsg()) {
                         break;
                     }
