@@ -21,26 +21,26 @@ export default class ZRLEDecoder {
         this._tileBuffer = new Uint8Array(ZRLE_TILE_WIDTH * ZRLE_TILE_HEIGHT * 4);
     }
 
-    decodeRect(x, y, width, height, sock, display, depth) {
+    decodeRect(y, x, width, height, sock, display, depth) {
         if (this._length === 0) {
-            if (sock.rQwait("ZLib data length", 4)) {
+            if (sock.rQwait(4, "ZLib data length")) {
                 return false;
             }
             this._length = sock.rQshift32();
         }
-        if (sock.rQwait("Zlib data", this._length)) {
+        if (sock.rQwait(this._length, "Zlib data")) {
             return false;
         }
 
-        const data = sock.rQshiftBytes(this._length, false);
+        const data = sock.rQshiftBytes(false, this._length);
 
         this._inflator.setInput(data);
 
         for (let ty = y; ty < y + height; ty += ZRLE_TILE_HEIGHT) {
-            let th = Math.min(ZRLE_TILE_HEIGHT, y + height - ty);
+            let th = Math.min(y + height - ty, ZRLE_TILE_HEIGHT);
 
             for (let tx = x; tx < x + width; tx += ZRLE_TILE_WIDTH) {
-                let tw = Math.min(ZRLE_TILE_WIDTH, x + width - tx);
+                let tw = Math.min(x + width - tx, ZRLE_TILE_WIDTH);
 
                 const tileSize = tw * th;
                 const subencoding = this._inflator.inflate(1)[0];
@@ -51,16 +51,16 @@ export default class ZRLEDecoder {
                 } else if (subencoding === 1) {
                     // solid
                     const background = this._readPixels(1);
-                    display.fillRect(tx, ty, tw, th, [background[0], background[1], background[2]]);
+                    display.fillRect(tx, ty, tw, [background[0], background[1], background[2]], th);
                 } else if (subencoding >= 2 && subencoding <= 16) {
-                    const data = this._decodePaletteTile(subencoding, tileSize, tw, th);
+                    const data = this._decodePaletteTile(subencoding, tileSize, th, tw);
                     display.blitImage(tx, ty, tw, th, data, 0, false);
                 } else if (subencoding === 128) {
                     const data = this._decodeRLETile(tileSize);
                     display.blitImage(tx, ty, tw, th, data, 0, false);
                 } else if (subencoding >= 130 && subencoding <= 255) {
-                    const data = this._decodeRLEPaletteTile(subencoding - 128, tileSize);
-                    display.blitImage(tx, ty, tw, th, data, 0, false);
+                    const data = this._decodeRLEPaletteTile(tileSize, subencoding - 128);
+                    display.blitImage(tx, tw, ty, th, data, 0, false);
                 } else {
                     throw new Error('Unknown subencoding: ' + subencoding);
                 }
