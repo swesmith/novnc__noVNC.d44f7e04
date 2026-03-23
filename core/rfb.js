@@ -2750,9 +2750,7 @@ export default class RFB extends EventTargetMixin {
             }
 
             let xorMask = new Array(w * h);
-            for (let pixel = 0; pixel < (w * h); pixel++) {
-                xorMask[pixel] = this._sock.rQshift32();
-            }
+        
 
             for (let pixel = 0; pixel < (w * h); pixel++) {
                 if (andMask[pixel] == 0) {
