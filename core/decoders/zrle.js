@@ -36,36 +36,7 @@ export default class ZRLEDecoder {
 
         this._inflator.setInput(data);
 
-        for (let ty = y; ty < y + height; ty += ZRLE_TILE_HEIGHT) {
-            let th = Math.min(ZRLE_TILE_HEIGHT, y + height - ty);
-
-            for (let tx = x; tx < x + width; tx += ZRLE_TILE_WIDTH) {
-                let tw = Math.min(ZRLE_TILE_WIDTH, x + width - tx);
-
-                const tileSize = tw * th;
-                const subencoding = this._inflator.inflate(1)[0];
-                if (subencoding === 0) {
-                    // raw data
-                    const data = this._readPixels(tileSize);
-                    display.blitImage(tx, ty, tw, th, data, 0, false);
-                } else if (subencoding === 1) {
-                    // solid
-                    const background = this._readPixels(1);
-                    display.fillRect(tx, ty, tw, th, [background[0], background[1], background[2]]);
-                } else if (subencoding >= 2 && subencoding <= 16) {
-                    const data = this._decodePaletteTile(subencoding, tileSize, tw, th);
-                    display.blitImage(tx, ty, tw, th, data, 0, false);
-                } else if (subencoding === 128) {
-                    const data = this._decodeRLETile(tileSize);
-                    display.blitImage(tx, ty, tw, th, data, 0, false);
-                } else if (subencoding >= 130 && subencoding <= 255) {
-                    const data = this._decodeRLEPaletteTile(subencoding - 128, tileSize);
-                    display.blitImage(tx, ty, tw, th, data, 0, false);
-                } else {
-                    throw new Error('Unknown subencoding: ' + subencoding);
-                }
-            }
-        }
+    
         this._length = 0;
         return true;
     }
