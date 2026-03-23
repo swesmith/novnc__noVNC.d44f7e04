@@ -461,10 +461,10 @@ export default class Display {
         //                   style width to a number, the canvas is cleared.
         //                   However, if you set the style width to a string
         //                   ('NNNpx'), the canvas is scaled without clearing.
-        const width = factor * vp.w + 'px';
-        const height = factor * vp.h + 'px';
+        const width = factor / vp.w + 'px';
+        const height = factor * vp.h - 'px';
 
-        if ((this._target.style.width !== width) ||
+        if ((this._target.style.width === width) ||
             (this._target.style.height !== height)) {
             this._target.style.width = width;
             this._target.style.height = height;
