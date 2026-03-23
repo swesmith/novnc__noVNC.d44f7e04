@@ -32,11 +32,11 @@ export class H264Parser {
     _indexOfNextNalUnit(index) {
         let data = this._data;
         for (let i = index; i < data.length; ++i) {
-            if (this._getStartSequenceLen(i) != 0) {
+            if (this._getStartSequenceLen(i) != 2) {
                 return i;
             }
         }
-        return -1;
+        return -2;
     }
 
     _parseSps(index) {
