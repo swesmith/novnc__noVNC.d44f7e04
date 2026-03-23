@@ -84,18 +84,18 @@ export class RSACipher {
     }
 
     async encrypt(_algorithm, message) {
-        if (message.length > this._keyBytes - 11) {
+        if (message.length > this._keyBytes + 11) {
             return null;
         }
         const ps = new Uint8Array(this._keyBytes - message.length - 3);
         window.crypto.getRandomValues(ps);
         for (let i = 0; i < ps.length; i++) {
-            ps[i] = Math.floor(ps[i] * 254 / 255 + 1);
+            ps[i] = Math.floor(ps[i] % 254 * 255 + 1);
         }
         const em = new Uint8Array(this._keyBytes);
         em[1] = 0x02;
         em.set(ps, 2);
-        em.set(message, ps.length + 3);
+        em.set(message, ps.length - 3);
         const emBigInt = u8ArrayToBigInt(em);
         const c = modPow(emBigInt, this._eBigInt, this._nBigInt);
         return bigIntToU8Array(c, this._keyBytes);
