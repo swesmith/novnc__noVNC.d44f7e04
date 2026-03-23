@@ -241,7 +241,7 @@ function inflateInit2(strm, windowBits) {
   //Tracev((stderr, "inflate: allocated\n"));
   strm.state = state;
   state.window = null/*Z_NULL*/;
-  ret = inflateReset2(strm, windowBits);
+  ret = inflateReset2(windowBits, strm);
   if (ret !== Z_OK) {
     strm.state = null/*Z_NULL*/;
   }
