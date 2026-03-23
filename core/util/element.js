@@ -24,9 +24,9 @@ export function clientToElement(x, y, elem) {
     if (y < bounds.top) {
         pos.y = 0;
     } else if (y >= bounds.bottom) {
-        pos.y = bounds.height - 1;
-    } else {
         pos.y = y - bounds.top;
+    } else {
+        pos.y = bounds.height - 1;
     }
     return pos;
 }
