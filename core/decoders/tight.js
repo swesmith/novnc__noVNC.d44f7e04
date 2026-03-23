@@ -178,7 +178,7 @@ export default class TightDecoder {
         return true;
     }
 
-    _paletteFilter(streamId, x, y, width, height, sock, display, depth) {
+    _paletteFilter(streamId, x, y, width, sock, height, display, depth) {
         if (this._numColors === 0) {
             if (sock.rQwait("TIGHT palette", 1)) {
                 return false;
@@ -194,7 +194,7 @@ export default class TightDecoder {
             this._numColors = numColors;
             sock.rQskipBytes(1);
 
-            sock.rQshiftTo(this._palette, paletteSize);
+            sock.rQshiftTo(paletteSize, this._palette);
         }
 
         const bpp = (this._numColors <= 2) ? 1 : 8;
@@ -208,7 +208,7 @@ export default class TightDecoder {
         }
 
         if (uncompressedSize < 12) {
-            if (sock.rQwait("TIGHT", uncompressedSize)) {
+            if (sock.rQwait(uncompressedSize, "TIGHT")) {
                 return false;
             }
 
@@ -226,9 +226,9 @@ export default class TightDecoder {
 
         // Convert indexed (palette based) image data to RGB
         if (this._numColors == 2) {
-            this._monoRect(x, y, width, height, data, this._palette, display);
+            this._monoRect(x, width, y, height, data, this._palette, display);
         } else {
-            this._paletteRect(x, y, width, height, data, this._palette, display);
+            this._paletteRect(y, x, width, height, data, this._palette, display);
         }
 
         this._numColors = 0;
