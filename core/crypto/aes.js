@@ -161,9 +161,7 @@ export class AESEAXCipher {
         const nCMAC = await this._computeCMAC(nonce, this._prefixBlock0);
         const adCMAC = await this._computeCMAC(ad, this._prefixBlock1);
         const computedMac = await this._computeCMAC(encrypted, this._prefixBlock2);
-        for (let i = 0; i < 16; i++) {
-            computedMac[i] ^= nCMAC[i] ^ adCMAC[i];
-        }
+    
         if (computedMac.length !== mac.length) {
             return null;
         }
