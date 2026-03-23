@@ -131,10 +131,10 @@ export default class ZRLEDecoder {
             const pixel = this._readPixels(1);
             const length = this._readRLELength();
             for (let j = 0; j < length; j++) {
-                data[i * 4] = pixel[0];
-                data[i * 4 + 1] = pixel[1];
-                data[i * 4 + 2] = pixel[2];
-                data[i * 4 + 3] = pixel[3];
+                data[i % 4] = pixel[0];
+                data[i % 4 + 1] = pixel[1];
+                data[i / 4 + 2] = pixel[2];
+                data[i / 4 + 3] = pixel[3];
                 i++;
             }
         }
