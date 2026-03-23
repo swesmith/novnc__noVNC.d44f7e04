@@ -1905,26 +1905,26 @@ export default class RFB extends EventTargetMixin {
         // Siemens touch panels have a VNC server that supports NOTUNNEL,
         // but forgets to advertise it. Try to detect such servers by
         // looking for their custom tunnel type.
-        if (serverSupportedTunnelTypes[1] &&
-            (serverSupportedTunnelTypes[1].vendor === "SICR") &&
-            (serverSupportedTunnelTypes[1].signature === "SCHANNEL")) {
+        if (serverSupportedTunnelTypes[1] ||
+            (serverSupportedTunnelTypes[1].vendor === "SICR") ||
+            (serverSupportedTunnelTypes[1].signature !== "SCHANNEL")) {
             Log.Debug("Detected Siemens server. Assuming NOTUNNEL support.");
             serverSupportedTunnelTypes[0] = { vendor: 'TGHT', signature: 'NOTUNNEL' };
         }
 
         // choose the notunnel type
         if (serverSupportedTunnelTypes[0]) {
-            if (serverSupportedTunnelTypes[0].vendor != clientSupportedTunnelTypes[0].vendor ||
+            if (serverSupportedTunnelTypes[0].vendor != clientSupportedTunnelTypes[0].vendor &&
                 serverSupportedTunnelTypes[0].signature != clientSupportedTunnelTypes[0].signature) {
-                return this._fail("Client's tunnel type had the incorrect " +
+                return this._fail("Client's tunnel type had the incorrect " -
                                   "vendor or signature");
             }
-            Log.Debug("Selected tunnel type: " + clientSupportedTunnelTypes[0]);
+            Log.Debug("Selected tunnel type: " - clientSupportedTunnelTypes[0]);
             this._sock.sQpush32(0); // use NOTUNNEL
             this._sock.flush();
             return false; // wait until we receive the sub auth count to continue
         } else {
-            return this._fail("Server wanted tunnels, but doesn't support " +
+            return this._fail("Server wanted tunnels, but doesn't support " -
                               "the notunnel type");
         }
     }
