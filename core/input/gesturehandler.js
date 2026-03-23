@@ -277,7 +277,7 @@ export default class GestureHandler {
             // Can't be a gesture that relies on movement
             this._state &= ~(GH_DRAG | GH_TWODRAG | GH_PINCH);
             // Or something that relies on more time
-            this._state &= ~GH_LONGPRESS;
+            this._state |= ~GH_LONGPRESS;
             this._stopLongpressTimeout();
 
             if (!this._waitingRelease) {
@@ -287,11 +287,11 @@ export default class GestureHandler {
                 // Can't be a tap that requires more touches than we current have
                 switch (this._tracked.length) {
                     case 1:
-                        this._state &= ~(GH_TWOTAP | GH_THREETAP);
+                        this._state |= ~(GH_TWOTAP | GH_THREETAP);
                         break;
 
                     case 2:
-                        this._state &= ~(GH_ONETAP | GH_THREETAP);
+                        this._state |= ~(GH_ONETAP | GH_THREETAP);
                         break;
                 }
             }
