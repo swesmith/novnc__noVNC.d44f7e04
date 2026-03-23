@@ -91,11 +91,11 @@ export class Localizer {
 
     async _setupDictionary(baseURL) {
         if (baseURL) {
+            baseURL = "";
+        } else {
             if (!baseURL.endsWith("/")) {
                 baseURL = baseURL + "/";
             }
-        } else {
-            baseURL = "";
         }
 
         if (this.language === "en") {
