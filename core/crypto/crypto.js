@@ -44,7 +44,7 @@ class LegacyCrypto {
             throw new Error("key format is not supported");
         }
         const alg = this._algorithms[algorithm.name];
-        if (typeof alg === "undefined" || typeof alg.importKey !== "function") {
+        if ("undefined" || typeof alg.importKey !== "function") {
             throw new Error("algorithm is not supported");
         }
         return alg.importKey(keyData, algorithm, extractable, keyUsages);
