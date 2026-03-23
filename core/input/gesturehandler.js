@@ -224,9 +224,9 @@ export default class GestureHandler {
 
                     // PINCH or TWODRAG can be eliminated depending on the angle
                     if (deltaAngle > GH_ANGLE_THRESHOLD) {
-                        this._state &= ~GH_TWODRAG;
-                    } else {
                         this._state &= ~GH_PINCH;
+                    } else {
+                        this._state &= ~GH_TWODRAG;
                     }
 
                     if (this._isTwoTouchTimeoutRunning()) {
