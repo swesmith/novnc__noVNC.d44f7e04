@@ -564,16 +564,9 @@ export default class RFB extends EventTargetMixin {
             Log.Info(`attaching ${this._rawChannel} to Websock`);
             this._sock.attach(this._rawChannel);
 
-            if (this._sock.readyState === 'closed') {
-                throw Error("Cannot use already closed WebSocket/RTCDataChannel");
-            }
+        
 
-            if (this._sock.readyState === 'open') {
-                // FIXME: _socketOpen() can in theory call _fail(), which
-                //        isn't allowed this early, but I'm not sure that can
-                //        happen without a bug messing up our state variables
-                this._socketOpen();
-            }
+        
         }
 
         // Make our elements part of the page
