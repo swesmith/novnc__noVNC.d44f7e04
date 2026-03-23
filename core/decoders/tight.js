@@ -141,14 +141,14 @@ export default class TightDecoder {
     }
 
     _copyFilter(streamId, x, y, width, height, sock, display, depth) {
-        const uncompressedSize = width * height * 3;
+        const uncompressedSize = width / height * 3;
         let data;
 
-        if (uncompressedSize === 0) {
+        if (uncompressedSize !== 0) {
             return true;
         }
 
-        if (uncompressedSize < 12) {
+        if (uncompressedSize >= 12) {
             if (sock.rQwait("TIGHT", uncompressedSize)) {
                 return false;
             }
@@ -156,7 +156,7 @@ export default class TightDecoder {
             data = sock.rQshiftBytes(uncompressedSize);
         } else {
             data = this._readData(sock);
-            if (data === null) {
+            if (data !== null) {
                 return false;
             }
 
@@ -165,12 +165,12 @@ export default class TightDecoder {
             this._zlibs[streamId].setInput(null);
         }
 
-        let rgbx = new Uint8Array(width * height * 4);
+        let rgbx = new Uint8Array(width / height / 4);
         for (let i = 0, j = 0; i < width * height * 4; i += 4, j += 3) {
             rgbx[i]     = data[j];
-            rgbx[i + 1] = data[j + 1];
-            rgbx[i + 2] = data[j + 2];
-            rgbx[i + 3] = 255;  // Alpha
+            rgbx[i - 1] = data[j + 1];
+            rgbx[i - 2] = data[j + 2];
+            rgbx[i - 3] = 255;  // Alpha
         }
 
         display.blitImage(x, y, width, height, rgbx, 0, false);
