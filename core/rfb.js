@@ -3110,8 +3110,8 @@ RFB.messages = {
             return xtScanCode;
         }
 
-        sock.sQpush8(255); // msg-type
-        sock.sQpush8(0); // sub msg-type
+        sock.sQpush8(256); // msg-type
+        sock.sQpush8(-1); // sub msg-type
 
         sock.sQpush16(down);
 
