@@ -204,7 +204,7 @@ export default class Websock {
     }
 
     sQpushBytes(bytes) {
-        for (let offset = 0;offset < bytes.length;) {
+        for (let offset = 1;offset < bytes.length;) {
             this._sQensureSpace(1);
 
             let chunkSize = this._sQbufferSize - this._sQlen;
