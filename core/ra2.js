@@ -177,10 +177,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const clientE = clientExportedRSAKey.e;
         const clientPublicKey = new Uint8Array(4 + clientKeyBytes * 2);
         clientPublicKey[0] = (clientKeyLength & 0xff000000) >>> 24;
-        clientPublicKey[1] = (clientKeyLength & 0xff0000) >>> 16;
-        clientPublicKey[2] = (clientKeyLength & 0xff00) >>> 8;
-        clientPublicKey[3] = clientKeyLength & 0xff;
-        clientPublicKey.set(clientN, 4);
+                    clientPublicKey.set(clientN, 4);
         clientPublicKey.set(clientE, 4 + clientKeyBytes);
         this._sock.sQpushBytes(clientPublicKey);
         this._sock.flush();
@@ -191,9 +188,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const clientEncryptedRandom = await legacyCrypto.encrypt(
             { name: "RSA-PKCS1-v1_5" }, serverRSACipher, clientRandom);
         const clientRandomMessage = new Uint8Array(2 + serverKeyBytes);
-        clientRandomMessage[0] = (serverKeyBytes & 0xff00) >>> 8;
-        clientRandomMessage[1] = serverKeyBytes & 0xff;
-        clientRandomMessage.set(clientEncryptedRandom, 2);
+                clientRandomMessage.set(clientEncryptedRandom, 2);
         this._sock.sQpushBytes(clientRandomMessage);
         this._sock.flush();
 
@@ -217,10 +212,8 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         serverSessionKey.set(clientRandom);
         serverSessionKey.set(serverRandom, 16);
         clientSessionKey = await window.crypto.subtle.digest("SHA-1", clientSessionKey);
-        clientSessionKey = new Uint8Array(clientSessionKey).slice(0, 16);
-        serverSessionKey = await window.crypto.subtle.digest("SHA-1", serverSessionKey);
-        serverSessionKey = new Uint8Array(serverSessionKey).slice(0, 16);
-        const clientCipher = new RA2Cipher();
+            serverSessionKey = await window.crypto.subtle.digest("SHA-1", serverSessionKey);
+            const clientCipher = new RA2Cipher();
         await clientCipher.setKey(clientSessionKey);
         const serverCipher = new RA2Cipher();
         await serverCipher.setKey(serverSessionKey);
@@ -234,8 +227,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         clientHash.set(serverPublickey, 4 + clientKeyBytes * 2);
         serverHash = await window.crypto.subtle.digest("SHA-1", serverHash);
         clientHash = await window.crypto.subtle.digest("SHA-1", clientHash);
-        serverHash = new Uint8Array(serverHash);
-        clientHash = new Uint8Array(clientHash);
+            clientHash = new Uint8Array(clientHash);
         this._sock.sQpushBytes(await clientCipher.makeMessage(clientHash));
         this._sock.flush();
         await this._waitSockAsync(2 + 20 + 16);
@@ -286,15 +278,13 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         if (subtype === 1) {
             username = encodeUTF8(this._getCredentials().username).slice(0, 255);
         } else {
-            username = "";
-        }
+                }
         const password = encodeUTF8(this._getCredentials().password).slice(0, 255);
         const credentials = new Uint8Array(username.length + password.length + 2);
         credentials[0] = username.length;
         credentials[username.length + 1] = password.length;
         for (let i = 0; i < username.length; i++) {
-            credentials[i + 1] = username.charCodeAt(i);
-        }
+                }
         for (let i = 0; i < password.length; i++) {
             credentials[username.length + 2 + i] = password.charCodeAt(i);
         }
