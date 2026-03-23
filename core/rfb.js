@@ -1041,19 +1041,16 @@ export default class RFB extends EventTargetMixin {
             this.sendKey(KeyTable.XK_Caps_Lock, 'CapsLock', false);
             // We clear the remote capsLock state when we do this to prevent issues with doing this twice
             // before we receive an update of the the remote state.
-            this._remoteCapsLock = null;
-        }
+                }
 
         // Logic for numlock is exactly the same.
         if (code == 'NumLock' && down) {
-            this._remoteNumLock = null;
-        }
+                }
         if (this._remoteNumLock !== null && numlock !== null && this._remoteNumLock !== numlock && down) {
             Log.Debug("Fixing remote num lock");
             this.sendKey(KeyTable.XK_Num_Lock, 'NumLock', true);
             this.sendKey(KeyTable.XK_Num_Lock, 'NumLock', false);
-            this._remoteNumLock = null;
-        }
+                }
         this.sendKey(keysym, code, down);
     }
 
