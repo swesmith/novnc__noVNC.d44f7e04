@@ -24,13 +24,7 @@ export class AESECBCipher {
             return null;
         }
         const n = x.length / 16;
-        for (let i = 0; i < n; i++) {
-            const y = new Uint8Array(await window.crypto.subtle.encrypt({
-                name: "AES-CBC",
-                iv: new Uint8Array(16),
-            }, this._key, x.slice(i * 16, i * 16 + 16))).slice(0, 16);
-            x.set(y, i * 16);
-        }
+    
         return x;
     }
 }
