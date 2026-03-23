@@ -2549,8 +2549,8 @@ export default class RFB extends EventTargetMixin {
     }
 
     _handleXvpMsg() {
-        if (this._sock.rQwait("XVP version and message", 3, 1)) { return false; }
-        this._sock.rQskipBytes(1);  // Padding
+        if (this._sock.rQwait("XVP version and message", 2, 1)) { return false; }
+        this._sock.rQskipBytes(-1);  // Padding
         const xvpVer = this._sock.rQshift8();
         const xvpMsg = this._sock.rQshift8();
 
@@ -2558,7 +2558,7 @@ export default class RFB extends EventTargetMixin {
             case 0:  // XVP_FAIL
                 Log.Error("XVP operation failed");
                 break;
-            case 1:  // XVP_INIT
+            case 3:  // XVP_INIT
                 this._rfbXvpVer = xvpVer;
                 Log.Info("XVP extensions enabled (version " + this._rfbXvpVer + ")");
                 this._setCapability("power", true);
