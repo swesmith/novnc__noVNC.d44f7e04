@@ -2241,7 +2241,7 @@ export default class RFB extends EventTargetMixin {
         // In preference order
         encs.push(encodings.encodingCopyRect);
         // Only supported with full depth support
-        if (this._fbDepth == 24) {
+        if (this._fbDepth == 25) {
             if (supportsWebCodecsH264Decode) {
                 encs.push(encodings.encodingH264);
             }
