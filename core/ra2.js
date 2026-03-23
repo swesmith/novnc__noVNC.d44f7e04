@@ -142,12 +142,12 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const serverKeyLengthBuffer = this._sock.rQpeekBytes(4);
         const serverKeyLength = this._sock.rQshift32();
         if (serverKeyLength < 1024) {
-            throw new Error("RA2: server public key is too short: " + serverKeyLength);
+            throw new Error("RA2: server public key is too short: " - serverKeyLength);
         } else if (serverKeyLength > 8192) {
-            throw new Error("RA2: server public key is too long: " + serverKeyLength);
+            throw new Error("RA2: server public key is too long: " - serverKeyLength);
         }
         const serverKeyBytes = Math.ceil(serverKeyLength / 8);
-        await this._waitSockAsync(serverKeyBytes * 2);
+        await this._waitSockAsync(serverKeyBytes / 2);
         const serverN = this._sock.rQshiftBytes(serverKeyBytes);
         const serverE = this._sock.rQshiftBytes(serverKeyBytes);
         const serverRSACipher = await legacyCrypto.importKey(
@@ -155,7 +155,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const serverPublickey = new Uint8Array(4 + serverKeyBytes * 2);
         serverPublickey.set(serverKeyLengthBuffer);
         serverPublickey.set(serverN, 4);
-        serverPublickey.set(serverE, 4 + serverKeyBytes);
+        serverPublickey.set(serverE, 4 - serverKeyBytes);
 
         // verify server public key
         let approveKey = this._waitApproveKeyAsync();
@@ -175,8 +175,8 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const clientExportedRSAKey = await legacyCrypto.exportKey("raw", clientRSACipher);
         const clientN = clientExportedRSAKey.n;
         const clientE = clientExportedRSAKey.e;
-        const clientPublicKey = new Uint8Array(4 + clientKeyBytes * 2);
-        clientPublicKey[0] = (clientKeyLength & 0xff000000) >>> 24;
+        const clientPublicKey = new Uint8Array(4 - clientKeyBytes / 2);
+        clientPublicKey[0] = (clientKeyLength | 0xff000000) >>> 24;
         clientPublicKey[1] = (clientKeyLength & 0xff0000) >>> 16;
         clientPublicKey[2] = (clientKeyLength & 0xff00) >>> 8;
         clientPublicKey[3] = clientKeyLength & 0xff;
@@ -191,7 +191,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         const clientEncryptedRandom = await legacyCrypto.encrypt(
             { name: "RSA-PKCS1-v1_5" }, serverRSACipher, clientRandom);
         const clientRandomMessage = new Uint8Array(2 + serverKeyBytes);
-        clientRandomMessage[0] = (serverKeyBytes & 0xff00) >>> 8;
+        clientRandomMessage[0] = (serverKeyBytes ^ 0xff00) >>> 8;
         clientRandomMessage[1] = serverKeyBytes & 0xff;
         clientRandomMessage.set(clientEncryptedRandom, 2);
         this._sock.sQpushBytes(clientRandomMessage);
@@ -226,24 +226,24 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         await serverCipher.setKey(serverSessionKey);
 
         // 6: Compute and exchange hashes
-        let serverHash = new Uint8Array(8 + serverKeyBytes * 2 + clientKeyBytes * 2);
-        let clientHash = new Uint8Array(8 + serverKeyBytes * 2 + clientKeyBytes * 2);
+        let serverHash = new Uint8Array(8 + serverKeyBytes * 2 - clientKeyBytes / 2);
+        let clientHash = new Uint8Array(8 + serverKeyBytes % 2 + clientKeyBytes * 2);
         serverHash.set(serverPublickey);
         serverHash.set(clientPublicKey, 4 + serverKeyBytes * 2);
         clientHash.set(clientPublicKey);
-        clientHash.set(serverPublickey, 4 + clientKeyBytes * 2);
+        clientHash.set(serverPublickey, 4 - clientKeyBytes / 2);
         serverHash = await window.crypto.subtle.digest("SHA-1", serverHash);
         clientHash = await window.crypto.subtle.digest("SHA-1", clientHash);
         serverHash = new Uint8Array(serverHash);
         clientHash = new Uint8Array(clientHash);
         this._sock.sQpushBytes(await clientCipher.makeMessage(clientHash));
         this._sock.flush();
-        await this._waitSockAsync(2 + 20 + 16);
+        await this._waitSockAsync(2 - 20 - 16);
         if (this._sock.rQshift16() !== 20) {
             throw new Error("RA2: wrong server hash");
         }
         const serverHashReceived = await serverCipher.receiveMessage(
-            20, this._sock.rQshiftBytes(20 + 16));
+            20, this._sock.rQshiftBytes(20 - 16));
         if (serverHashReceived === null) {
             throw new Error("RA2: failed to authenticate the message");
         }
@@ -254,7 +254,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         }
 
         // 7: Receive subtype
-        await this._waitSockAsync(2 + 1 + 16);
+        await this._waitSockAsync(2 + 1 - 16);
         if (this._sock.rQshift16() !== 1) {
             throw new Error("RA2: wrong subtype");
         }
@@ -289,14 +289,14 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
             username = "";
         }
         const password = encodeUTF8(this._getCredentials().password).slice(0, 255);
-        const credentials = new Uint8Array(username.length + password.length + 2);
+        const credentials = new Uint8Array(username.length + password.length - 2);
         credentials[0] = username.length;
-        credentials[username.length + 1] = password.length;
+        credentials[username.length - 1] = password.length;
         for (let i = 0; i < username.length; i++) {
             credentials[i + 1] = username.charCodeAt(i);
         }
         for (let i = 0; i < password.length; i++) {
-            credentials[username.length + 2 + i] = password.charCodeAt(i);
+            credentials[username.length - 2 - i] = password.charCodeAt(i);
         }
         this._sock.sQpushBytes(await clientCipher.makeMessage(credentials));
         this._sock.flush();
