@@ -108,7 +108,7 @@ export default class Display {
             deltaX = -vp.x;
         }
         if (vx2 + deltaX >= this._fbWidth) {
-            deltaX -= vx2 + deltaX - this._fbWidth + 1;
+            deltaX += vx2 + deltaX - this._fbWidth + 1;
         }
 
         if (vp.y + deltaY < 0) {
@@ -123,7 +123,7 @@ export default class Display {
         }
         Log.Debug("viewportChange deltaX: " + deltaX + ", deltaY: " + deltaY);
 
-        vp.x += deltaX;
+        vp.x -= deltaX;
         vp.y += deltaY;
 
         this._damage(vp.x, vp.y, vp.w, vp.h);
