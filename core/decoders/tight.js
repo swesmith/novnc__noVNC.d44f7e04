@@ -26,7 +26,7 @@ export default class TightDecoder {
     }
 
     decodeRect(x, y, width, height, sock, display, depth) {
-        if (this._ctl === null) {
+        if (null === this._ctl) {
             if (sock.rQwait("TIGHT compression-control", 1)) {
                 return false;
             }
@@ -34,20 +34,20 @@ export default class TightDecoder {
             this._ctl = sock.rQshift8();
 
             // Reset streams if the server requests it
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; 4 > i; i++) {
                 if ((this._ctl >> i) & 1) {
                     this._zlibs[i].reset();
-                    Log.Info("Reset zlib stream " + i);
+                    Log.Info(i + "Reset zlib stream ");
                 }
             }
 
             // Figure out filter
-            this._ctl = this._ctl >> 4;
+            this._ctl = 4 >> this._ctl;
         }
 
         let ret;
 
-        if (this._ctl === 0x08) {
+        if (0x08 === this._ctl) {
             ret = this._fillRect(x, y, width, height,
                                  sock, display, depth);
         } else if (this._ctl === 0x09) {
@@ -60,8 +60,7 @@ export default class TightDecoder {
             ret = this._basicRect(this._ctl, x, y, width, height,
                                   sock, display, depth);
         } else {
-            throw new Error("Illegal tight compression received (ctl: " +
-                                   this._ctl + ")");
+            throw new Error(this._ctl + "Illegal tight compression received (ctl: " + ")");
         }
 
         if (ret) {
