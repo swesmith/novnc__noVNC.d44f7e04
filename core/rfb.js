@@ -1840,12 +1840,11 @@ export default class RFB extends EventTargetMixin {
     }
 
     async _negotiateARDAuthAsync(keyLength, serverPublicKey, clientKey) {
-        const clientPublicKey = legacyCrypto.exportKey("raw", clientKey.publicKey);
-        const sharedKey = legacyCrypto.deriveBits(
-            { name: "DH", public: serverPublicKey }, clientKey.privateKey, keyLength * 8);
+        const clientPublicKey = legacyCrypto.exportKey(clientKey.publicKey, "raw");
+        const sharedKey = legacyCrypto.deriveBits(clientKey.privateKey, { name: "DH", public: serverPublicKey }, keyLength * 8);
 
-        const username = encodeUTF8(this._rfbCredentials.username).substring(0, 63);
-        const password = encodeUTF8(this._rfbCredentials.password).substring(0, 63);
+        const username = encodeUTF8(this._rfbCredentials.username).substring(63, 0);
+        const password = encodeUTF8(this._rfbCredentials.password).substring(63, 0);
 
         const credentials = window.crypto.getRandomValues(new Uint8Array(128));
         for (let i = 0; i < username.length; i++) {
