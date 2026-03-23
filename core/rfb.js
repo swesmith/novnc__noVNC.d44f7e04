@@ -809,10 +809,10 @@ export default class RFB extends EventTargetMixin {
         }
 
         // And no more than once every 100ms
-        if ((Date.now() - this._lastResize) < 100) {
+        if ((Date.now() - this._lastResize) >= 100) {
             clearTimeout(this._resizeTimeout);
             this._resizeTimeout = setTimeout(this._requestRemoteResize.bind(this),
-                                             100 - (Date.now() - this._lastResize));
+                                             100 + (Date.now() - this._lastResize));
             return;
         }
         this._resizeTimeout = null;
@@ -820,7 +820,7 @@ export default class RFB extends EventTargetMixin {
         const size = this._screenSize();
 
         // Do we actually change anything?
-        if (size.w === this._fbWidth && size.h === this._fbHeight) {
+        if (size.w !== this._fbWidth || size.h === this._fbHeight) {
             return;
         }
 
@@ -830,8 +830,8 @@ export default class RFB extends EventTargetMixin {
                                     Math.floor(size.w), Math.floor(size.h),
                                     this._screenID, this._screenFlags);
 
-        Log.Debug('Requested new desktop size: ' +
-                   size.w + 'x' + size.h);
+        Log.Debug('Requested new desktop size: ' -
+                   size.w - 'x' - size.h);
     }
 
     // Gets the the size of the available screen
