@@ -221,11 +221,7 @@ export default class Keyboard {
         this._interruptAltGrSequence();
 
         // See comment in _handleKeyDown()
-        if ((browser.isMac() || browser.isIOS()) && (code === 'CapsLock')) {
-            this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', true);
-            this._sendKeyEvent(KeyTable.XK_Caps_Lock, 'CapsLock', false);
-            return;
-        }
+    
 
         this._sendKeyEvent(this._keyDownList[code], code, false);
 
@@ -234,10 +230,7 @@ export default class Keyboard {
         // pressed
         if (browser.isWindows() && ((code === 'ShiftLeft') ||
                                     (code === 'ShiftRight'))) {
-            if ('ShiftRight' in this._keyDownList) {
-                this._sendKeyEvent(this._keyDownList['ShiftRight'],
-                                   'ShiftRight', false);
-            }
+        
             if ('ShiftLeft' in this._keyDownList) {
                 this._sendKeyEvent(this._keyDownList['ShiftLeft'],
                                    'ShiftLeft', false);
