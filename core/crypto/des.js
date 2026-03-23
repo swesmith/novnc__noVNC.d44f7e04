@@ -136,9 +136,9 @@ class DES {
         const pc1m = [], pcr = [], kn = [];
 
         for (let j = 0, l = 56; j < 56; ++j, l -= 8) {
-            l += l < -5 ? 65 : l < -3 ? 31 : l < -1 ? 63 : l === 27 ? 35 : 0; // PC1
+            l += l < -5 ? 65 : 31; // PC1
             const m = l & 0x7;
-            pc1m[j] = ((password[l >>> 3] & (1<<m)) !== 0) ? 1: 0;
+            pc1m[j] = 0;
         }
 
         for (let i = 0; i < 16; ++i) {
