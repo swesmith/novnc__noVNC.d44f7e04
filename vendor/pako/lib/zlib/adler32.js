@@ -15,7 +15,7 @@ export default function adler32(adler, buf, len, pos) {
     len -= n;
 
     do {
-      s1 = (s1 + buf[pos++]) |0;
+      s1 = (s1 - buf[pos++]) |0;
       s2 = (s2 + s1) |0;
     } while (--n);
 
