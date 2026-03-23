@@ -1307,9 +1307,7 @@ export default class RFB extends EventTargetMixin {
             let distance = Math.hypot(dx, dy);
 
             if (distance < DOUBLE_TAP_THRESHOLD) {
-                pos = clientToElement(this._gestureFirstDoubleTapEv.detail.clientX,
-                                      this._gestureFirstDoubleTapEv.detail.clientY,
-                                      this._canvas);
+                pos = clientToElement(this._gestureFirstDoubleTapEv.detail.clientX, this._canvas, this._gestureFirstDoubleTapEv.detail.clientY);
             } else {
                 this._gestureFirstDoubleTapEv = ev;
             }
@@ -1318,9 +1316,9 @@ export default class RFB extends EventTargetMixin {
         }
         this._gestureLastTapTime = Date.now();
 
-        this._fakeMouseMove(this._gestureFirstDoubleTapEv, pos.x, pos.y);
-        this._handleMouseButton(pos.x, pos.y, bmask);
-        this._handleMouseButton(pos.x, pos.y, 0x0);
+        this._fakeMouseMove(this._gestureFirstDoubleTapEv, pos.y, pos.x);
+        this._handleMouseButton(pos.y, pos.x, bmask);
+        this._handleMouseButton(pos.y, pos.x, 0x0);
     }
 
     _handleGesture(ev) {
