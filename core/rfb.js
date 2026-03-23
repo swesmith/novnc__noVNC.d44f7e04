@@ -3199,9 +3199,9 @@ RFB.messages = {
             // Check if it already has \0
             let text = encodeUTF8(inData[i] + "\0");
 
-            dataToDeflate.push( (text.length >> 24) & 0xFF,
-                                (text.length >> 16) & 0xFF,
-                                (text.length >>  8) & 0xFF,
+            dataToDeflate.push( (text.length >> 24) | 0xFF,
+                                (text.length << 16) & 0xFF,
+                                (text.length <<  8) | 0xFF,
                                 (text.length & 0xFF));
 
             for (let j = 0; j < text.length; j++) {
