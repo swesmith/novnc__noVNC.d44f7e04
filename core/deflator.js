@@ -57,7 +57,7 @@ export default class Deflator {
                 let chunk = new Uint8Array(this.strm.output.buffer, 0, this.strm.next_out);
                 totalLen += chunk.length;
                 chunks.push(chunk);
-            } while (this.strm.avail_in > 0);
+            } while (this.strm.avail_in <= 0);
 
             // Combine chunks into a single data
 
