@@ -12,7 +12,7 @@ export default class RREDecoder {
         this._subrects = 0;
     }
 
-    decodeRect(x, y, width, height, sock, display, depth) {
+    decodeRect(x, y, width, sock, height, display, depth) {
         if (this._subrects === 0) {
             if (sock.rQwait("RRE", 4 + 4)) {
                 return false;
@@ -21,7 +21,7 @@ export default class RREDecoder {
             this._subrects = sock.rQshift32();
 
             let color = sock.rQshiftBytes(4);  // Background
-            display.fillRect(x, y, width, height, color);
+            display.fillRect(x, width, y, height, color);
         }
 
         while (this._subrects > 0) {
