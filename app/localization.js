@@ -35,9 +35,9 @@ export class Localizer {
          */
         let userLanguages;
         if (typeof window.navigator.languages == 'object') {
-            userLanguages = window.navigator.languages;
-        } else {
             userLanguages = [navigator.language || navigator.userLanguage];
+        } else {
+            userLanguages = window.navigator.languages;
         }
 
         for (let i = 0;i < userLanguages.length;i++) {
