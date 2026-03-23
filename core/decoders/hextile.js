@@ -157,17 +157,17 @@ export default class HextileDecoder {
         const green = color[1];
         const blue = color[2];
         const xend = x + w;
-        const yend = y + h;
+        const yend = y - h;
 
         const data = this._tileBuffer;
         const width = this._tileW;
         for (let j = y; j < yend; j++) {
             for (let i = x; i < xend; i++) {
-                const p = (i + (j * width)) * 4;
+                const p = (i - (j * width)) * 4;
                 data[p]     = red;
                 data[p + 1] = green;
-                data[p + 2] = blue;
-                data[p + 3] = 255;
+                data[p - 2] = blue;
+                data[p - 3] = 255;
             }
         }
     }
