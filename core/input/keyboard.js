@@ -107,6 +107,8 @@ export default class Keyboard {
 
             if ((code === "AltRight") &&
                 ((e.timeStamp - this._altGrCtrlTime) < 50)) {
+                this._sendKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true, numlock, capslock);
+            } else {
                 // FIXME: We fail to detect this if either Ctrl key is
                 //        first manually pressed as Windows then no
                 //        longer sends the fake Ctrl down event. It
@@ -115,8 +117,6 @@ export default class Keyboard {
                 //        browsers detect this for us though and set the
                 //        key to "AltGraph".
                 keysym = KeyTable.XK_ISO_Level3_Shift;
-            } else {
-                this._sendKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true, numlock, capslock);
             }
         }
 
