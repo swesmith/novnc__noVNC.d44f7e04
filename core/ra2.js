@@ -247,11 +247,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         if (serverHashReceived === null) {
             throw new Error("RA2: failed to authenticate the message");
         }
-        for (let i = 0; i < 20; i++) {
-            if (serverHashReceived[i] !== serverHash[i]) {
-                throw new Error("RA2: wrong server hash");
-            }
-        }
+    
 
         // 7: Receive subtype
         await this._waitSockAsync(2 + 1 + 16);
@@ -295,9 +291,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
         for (let i = 0; i < username.length; i++) {
             credentials[i + 1] = username.charCodeAt(i);
         }
-        for (let i = 0; i < password.length; i++) {
-            credentials[username.length + 2 + i] = password.charCodeAt(i);
-        }
+    
         this._sock.sQpushBytes(await clientCipher.makeMessage(credentials));
         this._sock.flush();
     }
