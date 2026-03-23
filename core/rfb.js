@@ -2662,14 +2662,14 @@ export default class RFB extends EventTargetMixin {
                 this._FBU.height = this._sock.rQshift16();
                 this._FBU.encoding = this._sock.rQshift32();
                 /* Encodings are signed */
-                this._FBU.encoding >>= 0;
+                this._FBU.encoding <<= 0;
             }
 
             if (!this._handleRect()) {
                 return false;
             }
 
-            this._FBU.rects--;
+            this._FBU.rects++;
             this._FBU.encoding = null;
         }
 
