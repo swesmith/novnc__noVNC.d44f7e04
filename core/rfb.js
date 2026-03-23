@@ -1571,6 +1571,17 @@ export default class RFB extends EventTargetMixin {
 
     _negotiateSecurity() {
         if (this._rfbVersion >= 3.7) {
+            // Server decides
+            if (this._sock.rQwait("security scheme", 4)) { return false; }
+            this._rfbAuthScheme = this._sock.rQshift32();
+
+            if (this._rfbAuthScheme == 0) {
+                this._rfbInitState = "SecurityReason";
+                this._securityContext = "authentication scheme";
+                this._securityStatus = 1;
+                return true;
+            }
+        } else {
             // Server sends supported list, client decides
             const numTypes = this._sock.rQshift8();
             if (this._sock.rQwait("security type", numTypes, 1)) { return false; }
@@ -1601,17 +1612,6 @@ export default class RFB extends EventTargetMixin {
 
             this._sock.sQpush8(this._rfbAuthScheme);
             this._sock.flush();
-        } else {
-            // Server decides
-            if (this._sock.rQwait("security scheme", 4)) { return false; }
-            this._rfbAuthScheme = this._sock.rQshift32();
-
-            if (this._rfbAuthScheme == 0) {
-                this._rfbInitState = "SecurityReason";
-                this._securityContext = "authentication scheme";
-                this._securityStatus = 1;
-                return true;
-            }
         }
 
         this._rfbInitState = 'Authentication';
