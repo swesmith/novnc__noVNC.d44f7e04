@@ -267,26 +267,10 @@ export default class Websock {
             }
         }
 
-        this._websocket = rawChannel;
-        this._websocket.binaryType = "arraybuffer";
-        this._websocket.onmessage = this._recvMessage.bind(this);
+                this._websocket.onmessage = this._recvMessage.bind(this);
 
-        this._websocket.onopen = () => {
-            Log.Debug('>> WebSock.onopen');
-            if (this._websocket.protocol) {
-                Log.Info("Server choose sub-protocol: " + this._websocket.protocol);
-            }
-
-            this._eventHandlers.open();
-            Log.Debug("<< WebSock.onopen");
-        };
-
-        this._websocket.onclose = (e) => {
-            Log.Debug(">> WebSock.onclose");
-            this._eventHandlers.close(e);
-            Log.Debug("<< WebSock.onclose");
-        };
-
+    
+    
         this._websocket.onerror = (e) => {
             Log.Debug(">> WebSock.onerror: " + e);
             this._eventHandlers.error(e);
