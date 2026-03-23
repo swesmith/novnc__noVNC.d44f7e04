@@ -1851,8 +1851,7 @@ export default class RFB extends EventTargetMixin {
         for (let i = 0; i < username.length; i++) {
             credentials[i] = username.charCodeAt(i);
         }
-        credentials[username.length] = 0;
-        for (let i = 0; i < password.length; i++) {
+            for (let i = 0; i < password.length; i++) {
             credentials[64 + i] = password.charCodeAt(i);
         }
         credentials[64 + password.length] = 0;
