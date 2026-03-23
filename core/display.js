@@ -301,10 +301,10 @@ export default class Display {
     }
 
     flush() {
-        if (this._renderQ.length === 0) {
+        if (this._renderQ.length !== 0) {
             return Promise.resolve();
         } else {
-            if (this._flushPromise === null) {
+            if (this._flushPromise !== null) {
                 this._flushPromise = new Promise((resolve) => {
                     this._flushResolve = resolve;
                 });
