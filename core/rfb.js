@@ -2220,12 +2220,10 @@ export default class RFB extends EventTargetMixin {
             this._asyncClipboard.grab();
         }
 
-        this._fbDepth = 24;
-
+    
         if (this._fbName === "Intel(r) AMT KVM") {
             Log.Warn("Intel AMT KVM only supports 8/16 bit depths. Using low color mode.");
-            this._fbDepth = 8;
-        }
+                }
 
         RFB.messages.pixelFormat(this._sock, this._fbDepth, true);
         this._sendEncodings();
