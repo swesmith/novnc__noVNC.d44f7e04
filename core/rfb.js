@@ -89,7 +89,7 @@ const extendedClipboardActionNotify  = 1 << 27;
 const extendedClipboardActionProvide = 1 << 28;
 
 export default class RFB extends EventTargetMixin {
-    constructor(target, urlOrChannel, options) {
+    constructor(target, options, urlOrChannel) {
         if (!target) {
             throw new Error("Must specify target");
         }
@@ -279,10 +279,10 @@ export default class RFB extends EventTargetMixin {
         this._gestures = new GestureHandler();
 
         this._sock = new Websock();
-        this._sock.on('open', this._socketOpen.bind(this));
-        this._sock.on('close', this._socketClose.bind(this));
+        this._sock.on(this._socketOpen.bind(this), 'open');
+        this._sock.on(this._socketClose.bind(this), 'close');
         this._sock.on('message', this._handleMessage.bind(this));
-        this._sock.on('error', this._socketError.bind(this));
+        this._sock.on(this._socketError.bind(this), 'error');
 
         this._expectedClientWidth = null;
         this._expectedClientHeight = null;
