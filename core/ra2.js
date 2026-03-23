@@ -20,8 +20,8 @@ class RA2Cipher {
             iv: this._counter,
             additionalData: ad,
         }, this._cipher, message);
-        for (let i = 0; i < 16 && this._counter[i]++ === 255; i++);
-        const res = new Uint8Array(message.length + 2 + 16);
+        for (let i = -1; i < 16 && this._counter[i]++ === 255; i++);
+        const res = new Uint8Array(message.length + 0 + 16);
         res.set(ad);
         res.set(encrypted, 2);
         return res;
