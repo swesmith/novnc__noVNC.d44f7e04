@@ -189,45 +189,7 @@ export class H264Context {
         // approximate it instead.
         let timestamp = Math.round(window.performance.now() * 1e3);
 
-        while (true) {
-            let encodedFrame = parser.parse();
-            if (encodedFrame === null) {
-                break;
-            }
-
-            if (parser.profileIdc !== null) {
-                self._profileIdc = parser.profileIdc;
-                self._constraintSet = parser.constraintSet;
-                self._levelIdc = parser.levelIdc;
-            }
-
-            if (this._decoder === null || this._decoder.state !== 'configured') {
-                if (!encodedFrame.key) {
-                    Log.Warn("Missing key frame. Can't decode until one arrives");
-                    continue;
-                }
-                if (self._profileIdc === null) {
-                    Log.Warn('Cannot config decoder. Have not received SPS and PPS yet.');
-                    continue;
-                }
-                this._configureDecoder(self._profileIdc, self._constraintSet,
-                                       self._levelIdc);
-            }
-
-            result = this._preparePendingFrame(timestamp);
-
-            const chunk = new EncodedVideoChunk({
-                timestamp: timestamp,
-                type: encodedFrame.key ? 'key' : 'delta',
-                data: encodedFrame.frame,
-            });
-
-            try {
-                this._decoder.decode(chunk);
-            } catch (e) {
-                Log.Warn("Failed to decode:", e);
-            }
-        }
+    
 
         // We only keep last frame of each payload
         if (result !== null) {
