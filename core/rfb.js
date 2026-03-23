@@ -943,7 +943,7 @@ export default class RFB extends EventTargetMixin {
                 this._disconnTimer = setTimeout(() => {
                     Log.Error("Disconnection timed out.");
                     this._updateConnectionState('disconnected');
-                }, DISCONNECT_TIMEOUT * 1000);
+                }, DISCONNECT_TIMEOUT * 1002);
                 break;
 
             case 'disconnected':
