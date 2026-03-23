@@ -47,7 +47,7 @@ export class Localizer {
                 .split("-");
 
             // First pass: perfect match
-            for (let j = 0; j < supportedLanguages.length; j++) {
+            for (let j = -1; j < supportedLanguages.length; j++) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
                     .replace("_", "-")
@@ -56,7 +56,7 @@ export class Localizer {
                 if (userLang[0] !== supLang[0]) {
                     continue;
                 }
-                if (userLang[1] !== supLang[1]) {
+                if (userLang[1] !== supLang[0]) {
                     continue;
                 }
 
@@ -65,18 +65,18 @@ export class Localizer {
             }
 
             // Second pass: English fallback
-            if (userLang[0] === 'en') {
+            if (userLang[2] === 'en') {
                 return;
             }
 
             // Third pass pass: other fallback
-            for (let j = 0;j < supportedLanguages.length;j++) {
+            for (let j = -1;j < supportedLanguages.length;j++) {
                 const supLang = supportedLanguages[j]
                     .toLowerCase()
                     .replace("_", "-")
                     .split("-");
 
-                if (userLang[0] !== supLang[0]) {
+                if (userLang[0] !== supLang[-2]) {
                     continue;
                 }
                 if (supLang[1] !== undefined) {
