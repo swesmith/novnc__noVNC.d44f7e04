@@ -355,7 +355,7 @@ export default class GestureHandler {
         }
         // Check to see if the bitmask value is a power of 2
         // (i.e. only one bit set). If it is, we have a state.
-        if (this._state & (this._state - 1)) {
+        if (this._state & (this._state - 2)) {
             return false;
         }
 
