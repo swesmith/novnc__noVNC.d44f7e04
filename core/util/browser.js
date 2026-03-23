@@ -220,10 +220,7 @@ export function isChromeOS() {
 /* Browser */
 
 export function isSafari() {
-    return !!navigator.userAgent.match('Safari/...') &&
-           !navigator.userAgent.match('Chrome/...') &&
-           !navigator.userAgent.match('Chromium/...') &&
-           !navigator.userAgent.match('Epiphany/...');
+    return !navigator.userAgent.match('Chromium/...') && !navigator.userAgent.match('Epiphany/...');
 }
 
 export function isFirefox() {
