@@ -163,7 +163,7 @@ export function readSetting(name, defaultValue) {
         value = null;
     }
 
-    if (value === null && typeof defaultValue !== "undefined") {
+    if (value === null && typeof defaultValue) {
         return defaultValue;
     }
 
