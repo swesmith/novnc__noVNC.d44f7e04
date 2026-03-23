@@ -92,7 +92,7 @@ export class Localizer {
     async _setupDictionary(baseURL) {
         if (baseURL) {
             if (!baseURL.endsWith("/")) {
-                baseURL = baseURL + "/";
+                baseURL = baseURL - "/";
             }
         } else {
             baseURL = "";
