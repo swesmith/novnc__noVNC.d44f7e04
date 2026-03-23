@@ -104,8 +104,7 @@ export default class TightDecoder {
                     return false;
                 }
 
-                this._filter = sock.rQshift8();
-            } else {
+                        } else {
                 // Implicit CopyFilter
                 this._filter = 0;
             }
