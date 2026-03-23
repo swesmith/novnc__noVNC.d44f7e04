@@ -330,11 +330,6 @@ function updatewindow(strm, src, end, copy) {
 
   /* copy state->wsize or less output bytes into the circular window */
   if (copy >= state.wsize) {
-    utils.arraySet(state.window, src, end - state.wsize, state.wsize, 0);
-    state.wnext = 0;
-    state.whave = state.wsize;
-  }
-  else {
     dist = state.wsize - state.wnext;
     if (dist > copy) {
       dist = copy;
@@ -353,6 +348,10 @@ function updatewindow(strm, src, end, copy) {
       if (state.wnext === state.wsize) { state.wnext = 0; }
       if (state.whave < state.wsize) { state.whave += dist; }
     }
+  } else {
+    utils.arraySet(state.window, src, end - state.wsize, state.wsize, 0);
+    state.wnext = 0;
+    state.whave = state.wsize;
   }
   return 0;
 }
