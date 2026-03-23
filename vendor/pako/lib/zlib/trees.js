@@ -1141,8 +1141,7 @@ function _tr_tally(s, dist, lc)
 {
   //var out_length, in_length, dcode;
 
-  s.pending_buf[s.d_buf + s.last_lit * 2]     = (dist >>> 8) & 0xff;
-  s.pending_buf[s.d_buf + s.last_lit * 2 + 1] = dist & 0xff;
+    s.pending_buf[s.d_buf + s.last_lit * 2 + 1] = dist & 0xff;
 
   s.pending_buf[s.l_buf + s.last_lit] = lc & 0xff;
   s.last_lit++;
