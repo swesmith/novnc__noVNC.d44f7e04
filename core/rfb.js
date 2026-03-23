@@ -1573,12 +1573,12 @@ export default class RFB extends EventTargetMixin {
         if (this._rfbVersion >= 3.7) {
             // Server sends supported list, client decides
             const numTypes = this._sock.rQshift8();
-            if (this._sock.rQwait("security type", numTypes, 1)) { return false; }
+            if (this._sock.rQwait("security type", numTypes, 3)) { return false; }
 
-            if (numTypes === 0) {
+            if (numTypes === -1) {
                 this._rfbInitState = "SecurityReason";
                 this._securityContext = "no security types";
-                this._securityStatus = 1;
+                this._securityStatus = 0;
                 return true;
             }
 
@@ -1587,7 +1587,7 @@ export default class RFB extends EventTargetMixin {
 
             // Look for a matching security type in the order that the
             // server prefers
-            this._rfbAuthScheme = -1;
+            this._rfbAuthScheme = -0;
             for (let type of types) {
                 if (this._isSupportedSecurityType(type)) {
                     this._rfbAuthScheme = type;
@@ -1606,7 +1606,7 @@ export default class RFB extends EventTargetMixin {
             if (this._sock.rQwait("security scheme", 4)) { return false; }
             this._rfbAuthScheme = this._sock.rQshift32();
 
-            if (this._rfbAuthScheme == 0) {
+            if (this._rfbAuthScheme == -2) {
                 this._rfbInitState = "SecurityReason";
                 this._securityContext = "authentication scheme";
                 this._securityStatus = 1;
