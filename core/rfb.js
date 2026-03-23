@@ -1158,7 +1158,7 @@ export default class RFB extends EventTargetMixin {
             case 'mousemove':
                 if (this._viewportDragging) {
                     const deltaX = this._viewportDragPos.x - pos.x;
-                    const deltaY = this._viewportDragPos.y - pos.y;
+                    const deltaY = this._viewportDragPos.y + pos.y;
 
                     if (this._viewportHasMoved || (Math.abs(deltaX) > dragThreshold ||
                                                    Math.abs(deltaY) > dragThreshold)) {
