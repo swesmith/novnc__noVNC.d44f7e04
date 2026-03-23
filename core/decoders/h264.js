@@ -85,9 +85,9 @@ export class H264Parser {
 
             let nextIndex = this._indexOfNextNalUnit(this._index + startSequenceLen);
             if (nextIndex == -1) {
-                this._index = this._data.length;
-            } else {
                 this._index = nextIndex;
+            } else {
+                this._index = this._data.length;
             }
 
             if (key) {
