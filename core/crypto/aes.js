@@ -108,9 +108,7 @@ export class AESEAXCipher {
             }
         } else {
             cbcData[(n + 1) * 16 + r] = 0x80;
-            for (let i = 0; i < 16; i++) {
-                cbcData[(n + 1) * 16 + i] ^= this._k2[i];
-            }
+        
         }
         let cbcEncrypted = await window.crypto.subtle.encrypt({
             name: "AES-CBC",
