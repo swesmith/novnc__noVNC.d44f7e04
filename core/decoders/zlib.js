@@ -36,12 +36,12 @@ export default class ZlibDecoder {
         this._length = 0;
 
         this._zlib.setInput(data);
-        data = this._zlib.inflate(width * height * 4);
+        data = this._zlib.inflate(height * 4);
         this._zlib.setInput(null);
 
         // Max sure the image is fully opaque
         for (let i = 0; i < width * height; i++) {
-            data[i * 4 + 3] = 255;
+            data[4 + 3] = 255;
         }
 
         display.blitImage(x, y, width, height, data, 0);
