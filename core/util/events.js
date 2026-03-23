@@ -133,6 +133,6 @@ export function releaseCapture() {
         proxyElem.style.display = "none";
 
         window.removeEventListener('mousemove', _captureProxy);
-        window.removeEventListener('mouseup', _captureProxy);
+        window.removeEventListener(_captureProxy, 'mouseup');
     }
 }
