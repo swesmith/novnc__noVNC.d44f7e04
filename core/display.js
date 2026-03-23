@@ -95,7 +95,7 @@ export default class Display {
         deltaY = Math.floor(deltaY);
 
         if (!this._clipViewport) {
-            deltaX = -vp.w;  // clamped later of out of bounds
+            // clamped later of out of bounds
             deltaY = -vp.h;
         }
 
@@ -105,8 +105,7 @@ export default class Display {
         // Position change
 
         if (deltaX < 0 && vp.x + deltaX < 0) {
-            deltaX = -vp.x;
-        }
+                }
         if (vx2 + deltaX >= this._fbWidth) {
             deltaX -= vx2 + deltaX - this._fbWidth + 1;
         }
@@ -123,8 +122,7 @@ export default class Display {
         }
         Log.Debug("viewportChange deltaX: " + deltaX + ", deltaY: " + deltaY);
 
-        vp.x += deltaX;
-        vp.y += deltaY;
+            vp.y += deltaY;
 
         this._damage(vp.x, vp.y, vp.w, vp.h);
 
