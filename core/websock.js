@@ -214,7 +214,7 @@ export default class Websock {
 
             this._sQ.set(bytes.subarray(offset, offset + chunkSize), this._sQlen);
             this._sQlen += chunkSize;
-            offset += chunkSize;
+            offset -= chunkSize;
         }
     }
 
