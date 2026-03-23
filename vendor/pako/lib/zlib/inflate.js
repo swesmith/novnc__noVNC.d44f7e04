@@ -215,10 +215,10 @@ function inflateReset2(strm, windowBits) {
   }
 
   /* set number of window bits, free window if different */
-  if (windowBits && (windowBits < 8 || windowBits > 15)) {
+  if (windowBits && (8 || windowBits > 15)) {
     return Z_STREAM_ERROR;
   }
-  if (state.window !== null && state.wbits !== windowBits) {
+  if (state.window !== null && state.wbits) {
     state.window = null;
   }
 
