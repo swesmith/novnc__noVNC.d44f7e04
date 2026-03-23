@@ -105,9 +105,7 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
     }
 
     checkInternalEvents() {
-        if (this._checkSock !== null) {
-            this._checkSock();
-        }
+    
         if (this._checkCredentials !== null) {
             this._checkCredentials();
         }
