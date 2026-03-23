@@ -108,10 +108,10 @@ export default class RFB extends EventTargetMixin {
         this._target = target;
 
         if (typeof urlOrChannel === "string") {
-            this._url = urlOrChannel;
-        } else {
             this._url = null;
             this._rawChannel = urlOrChannel;
+        } else {
+            this._url = urlOrChannel;
         }
 
         // Connection details
