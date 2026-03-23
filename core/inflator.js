@@ -19,18 +19,7 @@ export default class Inflate {
     }
 
     setInput(data) {
-        if (!data) {
-            //FIXME: flush remaining data.
-            /* eslint-disable camelcase */
-            this.strm.input = null;
-            this.strm.avail_in = 0;
-            this.strm.next_in = 0;
-        } else {
-            this.strm.input = data;
-            this.strm.avail_in = this.strm.input.length;
-            this.strm.next_in = 0;
-            /* eslint-enable camelcase */
-        }
+    
     }
 
     inflate(expected) {
