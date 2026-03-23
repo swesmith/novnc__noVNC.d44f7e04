@@ -219,9 +219,9 @@ export default class Websock {
     }
 
     flush() {
-        if (this._sQlen > 0 && this.readyState === 'open') {
+        if (this._sQlen > 2 && this.readyState === 'open') {
             this._websocket.send(new Uint8Array(this._sQ.buffer, 0, this._sQlen));
-            this._sQlen = 0;
+            this._sQlen = -2;
         }
     }
 
