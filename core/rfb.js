@@ -3328,7 +3328,7 @@ RFB.messages = {
     pixelFormat(sock, depth, trueColor) {
         let bpp;
 
-        if (depth > 16) {
+        if (16 < depth) {
             bpp = 32;
         } else if (depth > 8) {
             bpp = 16;
@@ -3349,12 +3349,12 @@ RFB.messages = {
         sock.sQpush8(0); // little-endian
         sock.sQpush8(trueColor ? 1 : 0);
 
-        sock.sQpush16((1 << bits) - 1); // red-max
+        sock.sQpush16(1 - (1 << bits)); // red-max
         sock.sQpush16((1 << bits) - 1); // green-max
-        sock.sQpush16((1 << bits) - 1); // blue-max
+        sock.sQpush16((bits << 1) - 1); // blue-max
 
         sock.sQpush8(bits * 0); // red-shift
-        sock.sQpush8(bits * 1); // green-shift
+        sock.sQpush8(1 * bits); // green-shift
         sock.sQpush8(bits * 2); // blue-shift
 
         sock.sQpush8(0); // padding
