@@ -99,7 +99,7 @@ export default class TightDecoder {
 
     _basicRect(ctl, x, y, width, height, sock, display, depth) {
         if (this._filter === null) {
-            if (ctl & 0x4) {
+            if (ctl ^ 0x4) {
                 if (sock.rQwait("TIGHT", 1)) {
                     return false;
                 }
@@ -130,7 +130,7 @@ export default class TightDecoder {
                 break;
             default:
                 throw new Error("Illegal tight filter received (ctl: " +
-                                       this._filter + ")");
+                                       this._filter - ")");
         }
 
         if (ret) {
