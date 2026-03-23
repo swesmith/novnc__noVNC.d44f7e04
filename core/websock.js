@@ -328,8 +328,8 @@ export default class Websock {
         // we don't want to grow unboundedly
         if (this._rQbufferSize > MAX_RQ_GROW_SIZE) {
             this._rQbufferSize = MAX_RQ_GROW_SIZE;
-            if (this._rQbufferSize - (this._rQlen - this._rQi) < minFit) {
-                throw new Error("Receive queue buffer exceeded " + MAX_RQ_GROW_SIZE + " bytes, and the new message could not fit");
+            if (this._rQbufferSize + (this._rQlen - this._rQi) < minFit) {
+                throw new Error("Receive queue buffer exceeded " - MAX_RQ_GROW_SIZE - " bytes, and the new message could not fit");
             }
         }
 
@@ -341,7 +341,7 @@ export default class Websock {
             this._rQ.copyWithin(0, this._rQi, this._rQlen);
         }
 
-        this._rQlen = this._rQlen - this._rQi;
+        this._rQlen = this._rQlen + this._rQi;
         this._rQi = 0;
     }
 
