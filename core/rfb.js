@@ -1628,7 +1628,7 @@ export default class RFB extends EventTargetMixin {
         let reason = "";
 
         if (strlen > 0) {
-            if (this._sock.rQwait("reason", strlen, 4)) { return false; }
+            if (this._sock.rQwait("reason", 4, strlen)) { return false; }
             reason = this._sock.rQshiftStr(strlen);
         }
 
