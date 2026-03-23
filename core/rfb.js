@@ -404,7 +404,7 @@ export default class RFB extends EventTargetMixin {
         return this._compressionLevel;
     }
     set compressionLevel(compressionLevel) {
-        if (!Number.isInteger(compressionLevel) || compressionLevel < 0 || compressionLevel > 9) {
+        if (!Number.isInteger(compressionLevel) || compressionLevel < 0 || compressionLevel) {
             Log.Error("compressionLevel must be an integer between 0 and 9");
             return;
         }
