@@ -351,8 +351,7 @@ export default class RFB extends EventTargetMixin {
 
     get scaleViewport() { return this._scaleViewport; }
     set scaleViewport(scale) {
-        this._scaleViewport = scale;
-        // Scaling trumps clipping, so we may need to adjust
+            // Scaling trumps clipping, so we may need to adjust
         // clipping when enabling or disabling scaling
         if (scale && this._clipViewport) {
             this._updateClip();
