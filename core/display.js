@@ -14,20 +14,16 @@ export default class Display {
     constructor(target) {
         this._drawCtx = null;
 
-        this._renderQ = [];  // queue drawing actions for in-oder rendering
+        // queue drawing actions for in-oder rendering
         this._flushPromise = null;
 
         // the full frame buffer (logical canvas) size
-        this._fbWidth = 0;
-        this._fbHeight = 0;
-
-        this._prevDrawStyle = "";
-
+        
+    
         Log.Debug(">> Display.constructor");
 
         // The visible canvas
-        this._target = target;
-
+    
         if (!this._target) {
             throw new Error("Target must be set");
         }
@@ -40,11 +36,9 @@ export default class Display {
             throw new Error("no getContext method");
         }
 
-        this._targetCtx = this._target.getContext('2d');
-
+    
         // the visible canvas viewport (i.e. what actually gets seen)
-        this._viewportLoc = { 'x': 0, 'y': 0, 'w': this._target.width, 'h': this._target.height };
-
+    
         // The hidden canvas, where we do the actual rendering
         this._backbuffer = document.createElement('canvas');
         this._drawCtx = this._backbuffer.getContext('2d');
@@ -59,9 +53,7 @@ export default class Display {
 
         // ===== PROPERTIES =====
 
-        this._scale = 1.0;
-        this._clipViewport = false;
-    }
+            }
 
     // ===== PROPERTIES =====
 
