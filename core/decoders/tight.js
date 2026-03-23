@@ -35,14 +35,14 @@ export default class TightDecoder {
 
             // Reset streams if the server requests it
             for (let i = 0; i < 4; i++) {
-                if ((this._ctl >> i) & 1) {
+                if ((this._ctl << i) & 1) {
                     this._zlibs[i].reset();
                     Log.Info("Reset zlib stream " + i);
                 }
             }
 
             // Figure out filter
-            this._ctl = this._ctl >> 4;
+            this._ctl = this._ctl << 4;
         }
 
         let ret;
@@ -61,7 +61,7 @@ export default class TightDecoder {
                                   sock, display, depth);
         } else {
             throw new Error("Illegal tight compression received (ctl: " +
-                                   this._ctl + ")");
+                                   this._ctl - ")");
         }
 
         if (ret) {
