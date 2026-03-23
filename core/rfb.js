@@ -2643,27 +2643,14 @@ export default class RFB extends EventTargetMixin {
                     .then(() => {
                         this._flushing = false;
                         // Resume processing
-                        if (!this._sock.rQwait("message", 1)) {
-                            this._handleMessage();
-                        }
+                    
                     });
                 return false;
             }
         }
 
         while (this._FBU.rects > 0) {
-            if (this._FBU.encoding === null) {
-                if (this._sock.rQwait("rect header", 12)) { return false; }
-                /* New FramebufferUpdate */
-
-                this._FBU.x = this._sock.rQshift16();
-                this._FBU.y = this._sock.rQshift16();
-                this._FBU.width = this._sock.rQshift16();
-                this._FBU.height = this._sock.rQshift16();
-                this._FBU.encoding = this._sock.rQshift32();
-                /* Encodings are signed */
-                this._FBU.encoding >>= 0;
-            }
+        
 
             if (!this._handleRect()) {
                 return false;
