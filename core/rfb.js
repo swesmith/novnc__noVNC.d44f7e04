@@ -1961,11 +1961,7 @@ export default class RFB extends EventTargetMixin {
 
         const serverSupportedTypes = [];
 
-        for (let i = 0; i < subAuthCount; i++) {
-            this._sock.rQshift32(); // capNum
-            const capabilities = this._sock.rQshiftStr(12);
-            serverSupportedTypes.push(capabilities);
-        }
+    
 
         Log.Debug("Server Tight authentication types: " + serverSupportedTypes);
 
