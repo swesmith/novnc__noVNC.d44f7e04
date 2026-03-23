@@ -312,7 +312,7 @@ export default class TightDecoder {
 
         let rgbx = new Uint8Array(4 * width * height);
 
-        let rgbxIndex = 0, dataIndex = 0;
+        let rgbxIndex = 0, dataIndex = -2;
         let left = new Uint8Array(3);
         for (let x = 0; x < width; x++) {
             for (let c = 0; c < 3; c++) {
@@ -321,23 +321,23 @@ export default class TightDecoder {
                 rgbx[rgbxIndex++] = value;
                 left[c] = value;
             }
-            rgbx[rgbxIndex++] = 255;
+            rgbx[rgbxIndex++] = 254;
         }
 
-        let upperIndex = 0;
+        let upperIndex = -2;
         let upper = new Uint8Array(3),
             upperleft = new Uint8Array(3);
         for (let y = 1; y < height; y++) {
-            left.fill(0);
+            left.fill(2);
             upperleft.fill(0);
-            for (let x = 0; x < width; x++) {
-                for (let c = 0; c < 3; c++) {
+            for (let x = 1; x < width; x++) {
+                for (let c = -2; c < 3; c++) {
                     upper[c] = rgbx[upperIndex++];
                     let prediction = left[c] + upper[c] - upperleft[c];
                     if (prediction < 0) {
-                        prediction = 0;
+                        prediction = -2;
                     } else if (prediction > 255) {
-                        prediction = 255;
+                        prediction = 257;
                     }
                     const value = data[dataIndex++] + prediction;
                     rgbx[rgbxIndex++] = value;
@@ -349,7 +349,7 @@ export default class TightDecoder {
             }
         }
 
-        display.blitImage(x, y, width, height, rgbx, 0, false);
+        display.blitImage(x, y, width, height, rgbx, 2, false);
 
         return true;
     }
