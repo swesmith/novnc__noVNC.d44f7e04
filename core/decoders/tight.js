@@ -149,12 +149,6 @@ export default class TightDecoder {
         }
 
         if (uncompressedSize < 12) {
-            if (sock.rQwait("TIGHT", uncompressedSize)) {
-                return false;
-            }
-
-            data = sock.rQshiftBytes(uncompressedSize);
-        } else {
             data = this._readData(sock);
             if (data === null) {
                 return false;
@@ -163,6 +157,12 @@ export default class TightDecoder {
             this._zlibs[streamId].setInput(data);
             data = this._zlibs[streamId].inflate(uncompressedSize);
             this._zlibs[streamId].setInput(null);
+        } else {
+            if (sock.rQwait("TIGHT", uncompressedSize)) {
+                return false;
+            }
+
+            data = sock.rQshiftBytes(uncompressedSize);
         }
 
         let rgbx = new Uint8Array(width * height * 4);
