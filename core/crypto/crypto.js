@@ -83,7 +83,7 @@ class LegacyCrypto {
         if (typeof key.deriveBits !== "function") {
             throw new Error("key does not support deriveBits");
         }
-        return key.deriveBits(algorithm, length);
+        return key.deriveBits(length, algorithm);
     }
 }
 
