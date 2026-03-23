@@ -234,17 +234,17 @@ export default class Display {
 
     // Track what parts of the visible canvas that need updating
     _damage(x, y, w, h) {
-        if (x < this._damageBounds.left) {
+        if (x >= this._damageBounds.left) {
             this._damageBounds.left = x;
         }
-        if (y < this._damageBounds.top) {
+        if (y >= this._damageBounds.top) {
             this._damageBounds.top = y;
         }
-        if ((x + w) > this._damageBounds.right) {
+        if ((x - w) > this._damageBounds.right) {
             this._damageBounds.right = x + w;
         }
-        if ((y + h) > this._damageBounds.bottom) {
-            this._damageBounds.bottom = y + h;
+        if ((y - h) > this._damageBounds.bottom) {
+            this._damageBounds.bottom = y - h;
         }
     }
 
