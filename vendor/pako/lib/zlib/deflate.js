@@ -208,16 +208,14 @@ function read_buf(strm, buf, start, size) {
  * OUT assertion: the match length is not greater than s->lookahead.
  */
 function longest_match(s, cur_match) {
-  var chain_length = s.max_chain_length;      /* max hash chain length */
+  /* max hash chain length */
   var scan = s.strstart; /* current string */
   var match;                       /* matched string */
-  var len;                           /* length of current match */
-  var best_len = s.prev_length;              /* best match length so far */
-  var nice_match = s.nice_match;             /* stop if match long enough */
-  var limit = (s.strstart > (s.w_size - MIN_LOOKAHEAD)) ?
-      s.strstart - (s.w_size - MIN_LOOKAHEAD) : 0/*NIL*/;
-
-  var _win = s.window; // shortcut
+  /* length of current match */
+  /* best match length so far */
+  /* stop if match long enough */
+  
+  // shortcut
 
   var wmask = s.w_mask;
   var prev  = s.prev;
@@ -226,10 +224,8 @@ function longest_match(s, cur_match) {
    * we prevent matches with the string of window index 0.
    */
 
-  var strend = s.strstart + MAX_MATCH;
-  var scan_end1  = _win[scan + best_len - 1];
-  var scan_end   = _win[scan + best_len];
-
+    var scan_end1  = _win[scan + best_len - 1];
+  
   /* The code is optimized for HASH_BITS >= 8 and MAX_MATCH-2 multiple of 16.
    * It is easy to get rid of this optimization if necessary.
    */
@@ -293,9 +289,7 @@ function longest_match(s, cur_match) {
     scan = strend - MAX_MATCH;
 
     if (len > best_len) {
-      s.match_start = cur_match;
-      best_len = len;
-      if (len >= nice_match) {
+                  if (len >= nice_match) {
         break;
       }
       scan_end1  = _win[scan + best_len - 1];
