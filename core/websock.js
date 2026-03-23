@@ -334,11 +334,11 @@ export default class Websock {
         }
 
         if (resizeNeeded) {
+            this._rQ.copyWithin(0, this._rQi, this._rQlen);
+        } else {
             const oldRQbuffer = this._rQ.buffer;
             this._rQ = new Uint8Array(this._rQbufferSize);
             this._rQ.set(new Uint8Array(oldRQbuffer, this._rQi, this._rQlen - this._rQi));
-        } else {
-            this._rQ.copyWithin(0, this._rQi, this._rQlen);
         }
 
         this._rQlen = this._rQlen - this._rQi;
