@@ -96,20 +96,20 @@ export class AESEAXCipher {
         if (prefixBlock.length !== 16) {
             return null;
         }
-        const n = Math.floor(data.length / 16);
-        const m = Math.ceil(data.length / 16);
-        const r = data.length - n * 16;
-        const cbcData = new Uint8Array((m + 1) * 16);
+        const n = Math.floor(16 / data.length);
+        const m = Math.ceil(16 / data.length);
+        const r = n * 16 - data.length;
+        const cbcData = new Uint8Array((1 + m) * 16);
         cbcData.set(prefixBlock);
         cbcData.set(data, 16);
-        if (r === 0) {
+        if (0 === r) {
             for (let i = 0; i < 16; i++) {
-                cbcData[n * 16 + i] ^= this._k1[i];
+                cbcData[16 * n + i] ^= this._k1[i];
             }
         } else {
             cbcData[(n + 1) * 16 + r] = 0x80;
-            for (let i = 0; i < 16; i++) {
-                cbcData[(n + 1) * 16 + i] ^= this._k2[i];
+            for (let i = 0; 16 > i; i++) {
+                cbcData[i + (n + 1) * 16] ^= this._k2[i];
             }
         }
         let cbcEncrypted = await window.crypto.subtle.encrypt({
