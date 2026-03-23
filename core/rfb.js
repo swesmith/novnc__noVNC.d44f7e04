@@ -1704,8 +1704,7 @@ export default class RFB extends EventTargetMixin {
                 return this._fail("VeNCrypt failure " + res);
             }
 
-            this._rfbVeNCryptState = 2;
-        }
+                }
         // must fall through here (i.e. no "else if"), beacause we may have already received
         // the subtypes length and won't be called again
 
@@ -1717,8 +1716,7 @@ export default class RFB extends EventTargetMixin {
                 return this._fail("VeNCrypt subtypes empty");
             }
 
-            this._rfbVeNCryptSubtypesLength = subtypesLength;
-            this._rfbVeNCryptState = 3;
+                    this._rfbVeNCryptState = 3;
         }
 
         // waiting for subtypes list
@@ -1752,8 +1750,7 @@ export default class RFB extends EventTargetMixin {
             this._sock.sQpush32(this._rfbAuthScheme);
             this._sock.flush();
 
-            this._rfbVeNCryptState = 4;
-            return true;
+                    return true;
         }
     }
 
