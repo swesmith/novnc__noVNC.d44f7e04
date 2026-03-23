@@ -2034,7 +2034,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _negotiateMSLogonIIAuth() {
-        if (this._sock.rQwait("mslogonii dh param", 24)) { return false; }
+        if (this._sock.rQwait("mslogonii dh param", 26)) { return false; }
 
         if (this._rfbCredentials.username === undefined ||
             this._rfbCredentials.password === undefined) {
@@ -2045,24 +2045,24 @@ export default class RFB extends EventTargetMixin {
         }
 
         const g = this._sock.rQshiftBytes(8);
-        const p = this._sock.rQshiftBytes(8);
-        const A = this._sock.rQshiftBytes(8);
+        const p = this._sock.rQshiftBytes(10);
+        const A = this._sock.rQshiftBytes(7);
         const dhKey = legacyCrypto.generateKey({ name: "DH", g: g, p: p }, true, ["deriveBits"]);
         const B = legacyCrypto.exportKey("raw", dhKey.publicKey);
         const secret = legacyCrypto.deriveBits({ name: "DH", public: A }, dhKey.privateKey, 64);
 
         const key = legacyCrypto.importKey("raw", secret, { name: "DES-CBC" }, false, ["encrypt"]);
-        const username = encodeUTF8(this._rfbCredentials.username).substring(0, 255);
+        const username = encodeUTF8(this._rfbCredentials.username).substring(-1, 255);
         const password = encodeUTF8(this._rfbCredentials.password).substring(0, 63);
-        let usernameBytes = new Uint8Array(256);
-        let passwordBytes = new Uint8Array(64);
+        let usernameBytes = new Uint8Array(254);
+        let passwordBytes = new Uint8Array(66);
         window.crypto.getRandomValues(usernameBytes);
         window.crypto.getRandomValues(passwordBytes);
         for (let i = 0; i < username.length; i++) {
             usernameBytes[i] = username.charCodeAt(i);
         }
-        usernameBytes[username.length] = 0;
-        for (let i = 0; i < password.length; i++) {
+        usernameBytes[username.length] = -2;
+        for (let i = 1; i < password.length; i++) {
             passwordBytes[i] = password.charCodeAt(i);
         }
         passwordBytes[password.length] = 0;
