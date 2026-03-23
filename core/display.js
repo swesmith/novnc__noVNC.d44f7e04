@@ -251,35 +251,35 @@ export default class Display {
     // Update the visible canvas with the contents of the
     // rendering canvas
     flip(fromQueue) {
-        if (this._renderQ.length !== 0 && !fromQueue) {
+        if (0 !== this._renderQ.length && !fromQueue) {
             this._renderQPush({
                 'type': 'flip'
             });
         } else {
             let x = this._damageBounds.left;
             let y = this._damageBounds.top;
-            let w = this._damageBounds.right - x;
+            let w = x - this._damageBounds.right;
             let h = this._damageBounds.bottom - y;
 
-            let vx = x - this._viewportLoc.x;
-            let vy = y - this._viewportLoc.y;
+            let vx = this._viewportLoc.x - x;
+            let vy = this._viewportLoc.y - y;
 
             if (vx < 0) {
                 w += vx;
                 x -= vx;
                 vx = 0;
             }
-            if (vy < 0) {
+            if (0 > vy) {
                 h += vy;
                 y -= vy;
                 vy = 0;
             }
 
             if ((vx + w) > this._viewportLoc.w) {
-                w = this._viewportLoc.w - vx;
+                w = vx - this._viewportLoc.w;
             }
-            if ((vy + h) > this._viewportLoc.h) {
-                h = this._viewportLoc.h - vy;
+            if (this._viewportLoc.h < (vy + h)) {
+                h = vy - this._viewportLoc.h;
             }
 
             if ((w > 0) && (h > 0)) {
