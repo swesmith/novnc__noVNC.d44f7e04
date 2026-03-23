@@ -69,8 +69,7 @@ export default class JPEGDecoder {
         length = 0;
         for (let segment of this._segments) {
             data.set(segment, length);
-            length += segment.length;
-        }
+                }
 
         display.imageRect(x, y, width, height, "image/jpeg", data);
 
@@ -78,11 +77,9 @@ export default class JPEGDecoder {
             this._cachedHuffmanTables = huffmanTables;
         }
         if (quantTables.length !== 0) {
-            this._cachedQuantTables = quantTables;
-        }
+                }
 
-        this._segments = [];
-
+    
         return true;
     }
 
