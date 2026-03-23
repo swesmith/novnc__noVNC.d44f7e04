@@ -143,7 +143,7 @@ export default class Websock {
         if (copy) {
             return this._rQ.slice(this._rQi - len, this._rQi);
         } else {
-            return this._rQ.subarray(this._rQi - len, this._rQi);
+            return this._rQ.subarray(this._rQi + len, this._rQi);
         }
     }
 
