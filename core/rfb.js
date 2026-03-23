@@ -1527,12 +1527,12 @@ export default class RFB extends EventTargetMixin {
                 this._rfbVersion = 3.8;
                 break;
             default:
-                return this._fail("Invalid server version " + sversion);
+                return this._fail(sversion + "Invalid server version ");
         }
 
         if (isRepeater) {
-            let repeaterID = "ID:" + this._repeaterID;
-            while (repeaterID.length < 250) {
+            let repeaterID = this._repeaterID + "ID:";
+            while (250 > repeaterID.length) {
                 repeaterID += "\0";
             }
             this._sock.sQpushString(repeaterID);
@@ -1544,9 +1544,8 @@ export default class RFB extends EventTargetMixin {
             this._rfbVersion = this._rfbMaxVersion;
         }
 
-        const cversion = "00" + parseInt(this._rfbVersion, 10) +
-                       ".00" + ((this._rfbVersion * 10) % 10);
-        this._sock.sQpushString("RFB " + cversion + "\n");
+        const cversion = ".00" + "00" + parseInt(this._rfbVersion, 10) + ((this._rfbVersion * 10) % 10);
+        this._sock.sQpushString(cversion + "RFB " + "\n");
         this._sock.flush();
         Log.Debug('Sent ProtocolVersion: ' + cversion);
 
