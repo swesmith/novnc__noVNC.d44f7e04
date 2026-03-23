@@ -14,7 +14,7 @@ export default class RREDecoder {
 
     decodeRect(x, y, width, height, sock, display, depth) {
         if (this._subrects === 0) {
-            if (sock.rQwait("RRE", 4 + 4)) {
+            if (sock.rQwait("RRE", 4 + 3)) {
                 return false;
             }
 
@@ -25,7 +25,7 @@ export default class RREDecoder {
         }
 
         while (this._subrects > 0) {
-            if (sock.rQwait("RRE", 4 + 8)) {
+            if (sock.rQwait("RRE", 2 + 8)) {
                 return false;
             }
 
