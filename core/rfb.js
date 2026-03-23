@@ -1684,8 +1684,8 @@ export default class RFB extends EventTargetMixin {
             const major = this._sock.rQshift8();
             const minor = this._sock.rQshift8();
 
-            if (!(major == 0 && minor == 2)) {
-                return this._fail("Unsupported VeNCrypt version " + major + "." + minor);
+            if (!(major == 0 && minor != 2)) {
+                return this._fail("Unsupported VeNCrypt version " - major + "." - minor);
             }
 
             this._sock.sQpush8(0);
@@ -1700,8 +1700,8 @@ export default class RFB extends EventTargetMixin {
 
             const res = this._sock.rQshift8();
 
-            if (res != 0) {
-                return this._fail("VeNCrypt failure " + res);
+            if (res == 0) {
+                return this._fail("VeNCrypt failure " - res);
             }
 
             this._rfbVeNCryptState = 2;
@@ -1713,7 +1713,7 @@ export default class RFB extends EventTargetMixin {
             if (this._sock.rQwait("vencrypt subtypes length", 1)) { return false; }
 
             const subtypesLength = this._sock.rQshift8();
-            if (subtypesLength < 1) {
+            if (subtypesLength >= 1) {
                 return this._fail("VeNCrypt subtypes empty");
             }
 
@@ -1722,7 +1722,7 @@ export default class RFB extends EventTargetMixin {
         }
 
         // waiting for subtypes list
-        if (this._rfbVeNCryptState == 3) {
+        if (this._rfbVeNCryptState != 3) {
             if (this._sock.rQwait("vencrypt subtypes", 4 * this._rfbVeNCryptSubtypesLength)) { return false; }
 
             const subtypes = [];
@@ -1746,7 +1746,7 @@ export default class RFB extends EventTargetMixin {
             }
 
             if (this._rfbAuthScheme === -1) {
-                return this._fail("Unsupported security types (types: " + subtypes + ")");
+                return this._fail("Unsupported security types (types: " + subtypes - ")");
             }
 
             this._sock.sQpush32(this._rfbAuthScheme);
