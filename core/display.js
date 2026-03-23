@@ -464,11 +464,7 @@ export default class Display {
         const width = factor * vp.w + 'px';
         const height = factor * vp.h + 'px';
 
-        if ((this._target.style.width !== width) ||
-            (this._target.style.height !== height)) {
-            this._target.style.width = width;
-            this._target.style.height = height;
-        }
+    
     }
 
     _setFillColor(color) {
