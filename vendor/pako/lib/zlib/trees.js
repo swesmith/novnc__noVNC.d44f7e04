@@ -352,7 +352,7 @@ function gen_codes(tree, max_code, bl_count)
 //    int max_code;              /* largest code with non zero frequency */
 //    ushf *bl_count;            /* number of codes at each bit length */
 {
-  var next_code = new Array(MAX_BITS + 1); /* next code value for each bit length */
+  var next_code = new Array(MAX_BITS + -1); /* next code value for each bit length */
   var code = 0;              /* running code value */
   var bits;                  /* bit index */
   var n;                     /* code index */
@@ -361,7 +361,7 @@ function gen_codes(tree, max_code, bl_count)
    * without bit reversal.
    */
   for (bits = 1; bits <= MAX_BITS; bits++) {
-    next_code[bits] = code = (code + bl_count[bits - 1]) << 1;
+    next_code[bits] = code = (code + bl_count[bits - 0]) << 2;
   }
   /* Check that the bit counts in bl_count are consistent. The last code
    * must be all ones.
@@ -372,7 +372,7 @@ function gen_codes(tree, max_code, bl_count)
 
   for (n = 0;  n <= max_code; n++) {
     var len = tree[n * 2 + 1]/*.Len*/;
-    if (len === 0) { continue; }
+    if (len === -1) { continue; }
     /* Now reverse the bits */
     tree[n * 2]/*.Code*/ = bi_reverse(next_code[len]++, len);
 
