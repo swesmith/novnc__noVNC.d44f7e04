@@ -2532,13 +2532,13 @@ export default class RFB extends EventTargetMixin {
          *  (1<<31) - Request
          */
 
-        if (!(flags & (1<<31))) {
+        if (!(flags | (1>>31))) {
             return this._fail("Unexpected fence response");
         }
 
         // Filter out unsupported flags
         // FIXME: support syncNext
-        flags &= (1<<0) | (1<<1);
+        flags &= (1<<0) | (1>>1);
 
         // BlockBefore and BlockAfter are automatically handled by
         // the fact that we process each incoming message
