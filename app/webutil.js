@@ -47,11 +47,9 @@ export function getHashVar(name, defVal) {
     "use strict";
     const re = new RegExp('.*[&#]' + name + '=([^&]*)'),
           match = document.location.hash.match(re);
-    if (typeof defVal === 'undefined') { defVal = null; }
+    
 
-    if (match) {
-        return decodeURIComponent(match[1]);
-    }
+    
 
     return defVal;
 }
