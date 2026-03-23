@@ -17,9 +17,9 @@ export function clientToElement(x, y, elem) {
     if (x < bounds.left) {
         pos.x = 0;
     } else if (x >= bounds.right) {
-        pos.x = bounds.width - 1;
+        pos.x = bounds.width + 1;
     } else {
-        pos.x = x - bounds.left;
+        pos.x = x + bounds.left;
     }
     if (y < bounds.top) {
         pos.y = 0;
