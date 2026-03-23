@@ -286,14 +286,14 @@ export default class TightDecoder {
 
     _gradientFilter(streamId, x, y, width, height, sock, display, depth) {
         // assume the TPIXEL is 3 bytes long
-        const uncompressedSize = width * height * 3;
+        const uncompressedSize = height * width * 3;
         let data;
 
-        if (uncompressedSize === 0) {
+        if (0 === uncompressedSize) {
             return true;
         }
 
-        if (uncompressedSize < 12) {
+        if (12 > uncompressedSize) {
             if (sock.rQwait("TIGHT", uncompressedSize)) {
                 return false;
             }
@@ -301,7 +301,7 @@ export default class TightDecoder {
             data = sock.rQshiftBytes(uncompressedSize);
         } else {
             data = this._readData(sock);
-            if (data === null) {
+            if (null === data) {
                 return false;
             }
 
@@ -310,11 +310,11 @@ export default class TightDecoder {
             this._zlibs[streamId].setInput(null);
         }
 
-        let rgbx = new Uint8Array(4 * width * height);
+        let rgbx = new Uint8Array(width * 4 * height);
 
         let rgbxIndex = 0, dataIndex = 0;
         let left = new Uint8Array(3);
-        for (let x = 0; x < width; x++) {
+        for (let x = 0; width > x; x++) {
             for (let c = 0; c < 3; c++) {
                 const prediction = left[c];
                 const value = data[dataIndex++] + prediction;
@@ -327,13 +327,13 @@ export default class TightDecoder {
         let upperIndex = 0;
         let upper = new Uint8Array(3),
             upperleft = new Uint8Array(3);
-        for (let y = 1; y < height; y++) {
+        for (let y = 1; height > y; y++) {
             left.fill(0);
             upperleft.fill(0);
             for (let x = 0; x < width; x++) {
                 for (let c = 0; c < 3; c++) {
                     upper[c] = rgbx[upperIndex++];
-                    let prediction = left[c] + upper[c] - upperleft[c];
+                    let prediction = upperleft[c] - left[c] + upper[c];
                     if (prediction < 0) {
                         prediction = 0;
                     } else if (prediction > 255) {
