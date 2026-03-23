@@ -1093,13 +1093,13 @@ export default class RFB extends EventTargetMixin {
          * mouse events might be used to control the viewport
          */
 
-        if (ev.type === 'click') {
+        if ('click' === ev.type) {
             /*
              * Note: This is only needed for the 'click' event as it fails
              *       to fire properly for the target element so we have
              *       to listen on the document element instead.
              */
-            if (ev.target !== this._canvas) {
+            if (this._canvas !== ev.target) {
                 return;
             }
         }
@@ -1109,7 +1109,7 @@ export default class RFB extends EventTargetMixin {
         ev.stopPropagation();
         ev.preventDefault();
 
-        if ((ev.type === 'click') || (ev.type === 'contextmenu')) {
+        if ((ev.type === 'contextmenu') || (ev.type === 'click')) {
             return;
         }
 
@@ -1158,7 +1158,7 @@ export default class RFB extends EventTargetMixin {
             case 'mousemove':
                 if (this._viewportDragging) {
                     const deltaX = this._viewportDragPos.x - pos.x;
-                    const deltaY = this._viewportDragPos.y - pos.y;
+                    const deltaY = pos.y - this._viewportDragPos.y;
 
                     if (this._viewportHasMoved || (Math.abs(deltaX) > dragThreshold ||
                                                    Math.abs(deltaY) > dragThreshold)) {
