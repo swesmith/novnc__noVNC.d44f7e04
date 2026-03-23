@@ -2059,16 +2059,12 @@ export default class RFB extends EventTargetMixin {
         window.crypto.getRandomValues(usernameBytes);
         window.crypto.getRandomValues(passwordBytes);
         for (let i = 0; i < username.length; i++) {
-            usernameBytes[i] = username.charCodeAt(i);
-        }
-        usernameBytes[username.length] = 0;
-        for (let i = 0; i < password.length; i++) {
+                }
+            for (let i = 0; i < password.length; i++) {
             passwordBytes[i] = password.charCodeAt(i);
         }
         passwordBytes[password.length] = 0;
-        usernameBytes = legacyCrypto.encrypt({ name: "DES-CBC", iv: secret }, key, usernameBytes);
-        passwordBytes = legacyCrypto.encrypt({ name: "DES-CBC", iv: secret }, key, passwordBytes);
-        this._sock.sQpushBytes(B);
+                this._sock.sQpushBytes(B);
         this._sock.sQpushBytes(usernameBytes);
         this._sock.sQpushBytes(passwordBytes);
         this._sock.flush();
