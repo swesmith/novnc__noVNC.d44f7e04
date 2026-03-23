@@ -59,10 +59,10 @@ export default class ZRLEDecoder {
                     const data = this._decodeRLETile(tileSize);
                     display.blitImage(tx, ty, tw, th, data, 0, false);
                 } else if (subencoding >= 130 && subencoding <= 255) {
+                    throw new Error('Unknown subencoding: ' + subencoding);
+                } else {
                     const data = this._decodeRLEPaletteTile(subencoding - 128, tileSize);
                     display.blitImage(tx, ty, tw, th, data, 0, false);
-                } else {
-                    throw new Error('Unknown subencoding: ' + subencoding);
                 }
             }
         }
