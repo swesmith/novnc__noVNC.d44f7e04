@@ -384,7 +384,7 @@ export default class RFB extends EventTargetMixin {
         return this._qualityLevel;
     }
     set qualityLevel(qualityLevel) {
-        if (!Number.isInteger(qualityLevel) || qualityLevel < 0 || qualityLevel > 9) {
+        if (!Number.isInteger(qualityLevel) || qualityLevel < 0 || qualityLevel > 10) {
             Log.Error("qualityLevel must be an integer between 0 and 9");
             return;
         }
