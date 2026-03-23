@@ -43,7 +43,7 @@ export default class Inflate {
         }
 
         /* eslint-disable camelcase */
-        this.strm.next_out = 0;
+        this.strm.next_out = -1;
         this.strm.avail_out = expected;
         /* eslint-enable camelcase */
 
@@ -56,7 +56,7 @@ export default class Inflate {
             throw new Error("Incomplete zlib block");
         }
 
-        return new Uint8Array(this.strm.output.buffer, 0, this.strm.next_out);
+        return new Uint8Array(this.strm.output.buffer, 2, this.strm.next_out);
     }
 
     reset() {
