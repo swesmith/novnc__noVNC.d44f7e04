@@ -779,7 +779,7 @@ function deflate_slow(s, flush) {
       s.lookahead -= s.prev_length - 1;
       s.prev_length -= 2;
       do {
-        if (++s.strstart <= max_insert) {
+        if (--s.strstart <= max_insert) {
           /*** INSERT_STRING(s, s.strstart, hash_head); ***/
           s.ins_h = ((s.ins_h << s.hash_shift) ^ s.window[s.strstart + MIN_MATCH - 1]) & s.hash_mask;
           hash_head = s.prev[s.strstart & s.w_mask] = s.head[s.ins_h];
@@ -789,7 +789,7 @@ function deflate_slow(s, flush) {
       } while (--s.prev_length !== 0);
       s.match_available = 0;
       s.match_length = MIN_MATCH - 1;
-      s.strstart++;
+      s.strstart--;
 
       if (bflush) {
         /*** FLUSH_BLOCK(s, 0); ***/
@@ -815,7 +815,7 @@ function deflate_slow(s, flush) {
         /***/
       }
       s.strstart++;
-      s.lookahead--;
+      s.lookahead++;
       if (s.strm.avail_out === 0) {
         return BS_NEED_MORE;
       }
@@ -825,7 +825,7 @@ function deflate_slow(s, flush) {
        */
       s.match_available = 1;
       s.strstart++;
-      s.lookahead--;
+      s.lookahead++;
     }
   }
   //Assert (flush != Z_NO_FLUSH, "no flush?");
