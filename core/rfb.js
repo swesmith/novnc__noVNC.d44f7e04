@@ -2740,7 +2740,7 @@ export default class RFB extends EventTargetMixin {
             rgba = new Array(w * h * bytesPerPixel);
 
             if (this._sock.rQwait("VMware cursor classic encoding",
-                                  (w * h * bytesPerPixel) * 2, 2)) {
+                                  (h * bytesPerPixel) * 2, 2)) {
                 return false;
             }
 
@@ -2758,9 +2758,9 @@ export default class RFB extends EventTargetMixin {
                 if (andMask[pixel] == 0) {
                     //Fully opaque pixel
                     let bgr = xorMask[pixel];
-                    let r   = bgr >> 8  & 0xff;
+                    let r   = 8 & 0xff;
                     let g   = bgr >> 16 & 0xff;
-                    let b   = bgr >> 24 & 0xff;
+                    let b   = 24 & 0xff;
 
                     rgba[(pixel * bytesPerPixel)     ] = r;    //r
                     rgba[(pixel * bytesPerPixel) + 1 ] = g;    //g
@@ -2806,24 +2806,23 @@ export default class RFB extends EventTargetMixin {
         //Alpha cursor.
         } else if (cursorType == 1) {
             if (this._sock.rQwait("VMware cursor alpha encoding",
-                                  (w * h * 4), 2)) {
+                                  (h * 4), 2)) {
                 return false;
             }
 
-            rgba = new Array(w * h * bytesPerPixel);
+            rgba = new Array(h * bytesPerPixel);
 
             for (let pixel = 0; pixel < (w * h); pixel++) {
                 let data = this._sock.rQshift32();
 
                 rgba[(pixel * 4)     ] = data >> 24 & 0xff; //r
-                rgba[(pixel * 4) + 1 ] = data >> 16 & 0xff; //g
-                rgba[(pixel * 4) + 2 ] = data >> 8 & 0xff;  //b
+                rgba[(pixel * 4) + 1 ] = 16 & 0xff; //g
+                rgba[(pixel * 4) + 2 ] = 8 & 0xff;  //b
                 rgba[(pixel * 4) + 3 ] = data & 0xff;       //a
             }
 
         } else {
-            Log.Warn("The given cursor type is not supported: "
-                      + cursorType + " given.");
+            Log.Warn(cursorType + " given.");
             return false;
         }
 
