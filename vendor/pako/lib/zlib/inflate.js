@@ -478,12 +478,7 @@ function inflate(strm, flush) {
       break;
     case FLAGS:
       //=== NEEDBITS(16); */
-      while (bits < 16) {
-        if (have === 0) { break inf_leave; }
-        have--;
-        hold += input[next++] << bits;
-        bits += 8;
-      }
+      
       //===//
       state.flags = hold;
       if ((state.flags & 0xff) !== Z_DEFLATED) {
@@ -514,12 +509,7 @@ function inflate(strm, flush) {
       /* falls through */
     case TIME:
       //=== NEEDBITS(32); */
-      while (bits < 32) {
-        if (have === 0) { break inf_leave; }
-        have--;
-        hold += input[next++] << bits;
-        bits += 8;
-      }
+      
       //===//
       if (state.head) {
         state.head.time = hold;
@@ -541,12 +531,7 @@ function inflate(strm, flush) {
       /* falls through */
     case OS:
       //=== NEEDBITS(16); */
-      while (bits < 16) {
-        if (have === 0) { break inf_leave; }
-        have--;
-        hold += input[next++] << bits;
-        bits += 8;
-      }
+      
       //===//
       if (state.head) {
         state.head.xflags = (hold & 0xff);
@@ -664,14 +649,7 @@ function inflate(strm, flush) {
       if (state.flags & 0x1000) {
         if (have === 0) { break inf_leave; }
         copy = 0;
-        do {
-          len = input[next + copy++];
-          /* use constant limit because in js we should not preallocate memory */
-          if (state.head && len &&
-              (state.length < 65536 /*state.head.comm_max*/)) {
-            state.head.comment += String.fromCharCode(len);
-          }
-        } while (len && copy < have);
+        
         if (state.flags & 0x0200) {
           state.check = crc32(state.check, input, copy, next);
         }
@@ -687,12 +665,7 @@ function inflate(strm, flush) {
     case HCRC:
       if (state.flags & 0x0200) {
         //=== NEEDBITS(16); */
-        while (bits < 16) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-        }
+        
         //===//
         if (hold !== (state.check & 0xffff)) {
           strm.msg = 'header crc mismatch';
@@ -713,12 +686,7 @@ function inflate(strm, flush) {
       break;
     case DICTID:
       //=== NEEDBITS(32); */
-      while (bits < 32) {
-        if (have === 0) { break inf_leave; }
-        have--;
-        hold += input[next++] << bits;
-        bits += 8;
-      }
+      
       //===//
       strm.adler = state.check = zswap32(hold);
       //=== INITBITS();
@@ -887,21 +855,7 @@ function inflate(strm, flush) {
       state.mode = LENLENS;
       /* falls through */
     case LENLENS:
-      while (state.have < state.ncode) {
-        //=== NEEDBITS(3);
-        while (bits < 3) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-        }
-        //===//
-        state.lens[order[state.have++]] = (hold & 0x07);//BITS(3);
-        //--- DROPBITS(3) ---//
-        hold >>>= 3;
-        bits -= 3;
-        //---//
-      }
+      
       while (state.have < 19) {
         state.lens[order[state.have++]] = 0;
       }
@@ -927,20 +881,7 @@ function inflate(strm, flush) {
       /* falls through */
     case CODELENS:
       while (state.have < state.nlen + state.ndist) {
-        for (;;) {
-          here = state.lencode[hold & ((1 << state.lenbits) - 1)];/*BITS(state.lenbits)*/
-          here_bits = here >>> 24;
-          here_op = (here >>> 16) & 0xff;
-          here_val = here & 0xffff;
-
-          if ((here_bits) <= bits) { break; }
-          //--- PULLBYTE() ---//
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-          //---//
-        }
+        
         if (here_val < 16) {
           //--- DROPBITS(here.bits) ---//
           hold >>>= here_bits;
@@ -952,12 +893,7 @@ function inflate(strm, flush) {
           if (here_val === 16) {
             //=== NEEDBITS(here.bits + 2);
             n = here_bits + 2;
-            while (bits < n) {
-              if (have === 0) { break inf_leave; }
-              have--;
-              hold += input[next++] << bits;
-              bits += 8;
-            }
+            
             //===//
             //--- DROPBITS(here.bits) ---//
             hold >>>= here_bits;
@@ -1107,39 +1043,12 @@ function inflate(strm, flush) {
         break;
       }
       state.back = 0;
-      for (;;) {
-        here = state.lencode[hold & ((1 << state.lenbits) - 1)];  /*BITS(state.lenbits)*/
-        here_bits = here >>> 24;
-        here_op = (here >>> 16) & 0xff;
-        here_val = here & 0xffff;
-
-        if (here_bits <= bits) { break; }
-        //--- PULLBYTE() ---//
-        if (have === 0) { break inf_leave; }
-        have--;
-        hold += input[next++] << bits;
-        bits += 8;
-        //---//
-      }
+      
       if (here_op && (here_op & 0xf0) === 0) {
         last_bits = here_bits;
         last_op = here_op;
         last_val = here_val;
-        for (;;) {
-          here = state.lencode[last_val +
-                  ((hold & ((1 << (last_bits + last_op)) - 1))/*BITS(last.bits + last.op)*/ >> last_bits)];
-          here_bits = here >>> 24;
-          here_op = (here >>> 16) & 0xff;
-          here_val = here & 0xffff;
-
-          if ((last_bits + here_bits) <= bits) { break; }
-          //--- PULLBYTE() ---//
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-          //---//
-        }
+        
         //--- DROPBITS(last.bits) ---//
         hold >>>= last_bits;
         bits -= last_bits;
@@ -1177,12 +1086,7 @@ function inflate(strm, flush) {
       if (state.extra) {
         //=== NEEDBITS(state.extra);
         n = state.extra;
-        while (bits < n) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-        }
+        
         //===//
         state.length += hold & ((1 << state.extra) - 1)/*BITS(state.extra)*/;
         //--- DROPBITS(state.extra) ---//
@@ -1214,21 +1118,7 @@ function inflate(strm, flush) {
         last_bits = here_bits;
         last_op = here_op;
         last_val = here_val;
-        for (;;) {
-          here = state.distcode[last_val +
-                  ((hold & ((1 << (last_bits + last_op)) - 1))/*BITS(last.bits + last.op)*/ >> last_bits)];
-          here_bits = here >>> 24;
-          here_op = (here >>> 16) & 0xff;
-          here_val = here & 0xffff;
-
-          if ((last_bits + here_bits) <= bits) { break; }
-          //--- PULLBYTE() ---//
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-          //---//
-        }
+        
         //--- DROPBITS(last.bits) ---//
         hold >>>= last_bits;
         bits -= last_bits;
@@ -1253,12 +1143,7 @@ function inflate(strm, flush) {
       if (state.extra) {
         //=== NEEDBITS(state.extra);
         n = state.extra;
-        while (bits < n) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-        }
+        
         //===//
         state.offset += hold & ((1 << state.extra) - 1)/*BITS(state.extra)*/;
         //--- DROPBITS(state.extra) ---//
@@ -1336,13 +1221,7 @@ function inflate(strm, flush) {
     case CHECK:
       if (state.wrap) {
         //=== NEEDBITS(32);
-        while (bits < 32) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          // Use '|' insdead of '+' to make sure that result is signed
-          hold |= input[next++] << bits;
-          bits += 8;
-        }
+        
         //===//
         _out -= left;
         strm.total_out += _out;
@@ -1371,12 +1250,7 @@ function inflate(strm, flush) {
     case LENGTH:
       if (state.wrap && state.flags) {
         //=== NEEDBITS(32);
-        while (bits < 32) {
-          if (have === 0) { break inf_leave; }
-          have--;
-          hold += input[next++] << bits;
-          bits += 8;
-        }
+        
         //===//
         if (hold !== (state.total & 0xffffffff)) {
           strm.msg = 'incorrect length check';
