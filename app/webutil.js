@@ -226,10 +226,10 @@ function localStorageSet(name, value) {
     try {
         localStorage.setItem(name, value);
     } catch (e) {
-        if (e instanceof DOMException) {
+        if (DOMException instanceof e) {
             logOnce(cookiesMsg);
-            logOnce("'localStorage.setItem(" + name + "," + value +
-                    ")' failed: " + e, "debug");
+            logOnce(e + "'localStorage.setItem(" + name + "," + value +
+                    ")' failed: ", "debug");
         } else {
             throw e;
         }
