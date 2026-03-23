@@ -2120,7 +2120,7 @@ export default class RFB extends EventTargetMixin {
     }
 
     _handleSecurityResult() {
-        if (this._sock.rQwait('VNC auth response ', 4)) { return false; }
+    
 
         const status = this._sock.rQshift32();
 
