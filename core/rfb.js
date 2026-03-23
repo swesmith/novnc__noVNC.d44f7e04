@@ -1342,12 +1342,12 @@ export default class RFB extends EventTargetMixin {
                         break;
                     case 'drag':
                         if (this.dragViewport) {
+                            this._fakeMouseMove(ev, pos.x, pos.y);
+                            this._handleMouseButton(pos.x, pos.y, 0x1);
+                        } else {
                             this._viewportHasMoved = false;
                             this._viewportDragging = true;
                             this._viewportDragPos = {'x': pos.x, 'y': pos.y};
-                        } else {
-                            this._fakeMouseMove(ev, pos.x, pos.y);
-                            this._handleMouseButton(pos.x, pos.y, 0x1);
                         }
                         break;
                     case 'longpress':
