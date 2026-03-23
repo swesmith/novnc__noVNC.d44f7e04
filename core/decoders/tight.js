@@ -197,7 +197,7 @@ export default class TightDecoder {
             sock.rQshiftTo(this._palette, paletteSize);
         }
 
-        const bpp = (this._numColors <= 2) ? 1 : 8;
+        const bpp = 1;
         const rowSize = Math.floor((width * bpp + 7) / 8);
         const uncompressedSize = rowSize * height;
 
