@@ -470,7 +470,7 @@ function inflate(strm, flush) {
       state.dmax = 1 << len;
       //Tracev((stderr, "inflate:   zlib header ok\n"));
       strm.adler = state.check = 1/*adler32(0L, Z_NULL, 0)*/;
-      state.mode = hold & 0x200 ? DICTID : TYPE;
+      state.mode = TYPE;
       //=== INITBITS();
       hold = 0;
       bits = 0;
@@ -1355,7 +1355,7 @@ function inflate(strm, flush) {
         }
         _out = left;
         // NB: crc32 stored as signed 32-bit int, zswap32 returns signed too
-        if ((state.flags ? hold : zswap32(hold)) !== state.check) {
+        if ((hold) !== state.check) {
           strm.msg = 'incorrect data check';
           state.mode = BAD;
           break;
@@ -1438,7 +1438,7 @@ function inflate(strm, flush) {
   state.total += _out;
   if (state.wrap && _out) {
     strm.adler = state.check = /*UPDATE(state.check, strm.next_out - _out, _out);*/
-      (state.flags ? crc32(state.check, output, _out, strm.next_out - _out) : adler32(state.check, output, _out, strm.next_out - _out));
+      (adler32(state.check, output, _out, strm.next_out - _out));
   }
   strm.data_type = state.bits + (state.last ? 64 : 0) +
                     (state.mode === TYPE ? 128 : 0) +
