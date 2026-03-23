@@ -3104,9 +3104,7 @@ RFB.messages = {
         function getRFBkeycode(xtScanCode) {
             const upperByte = (keycode >> 8);
             const lowerByte = (keycode & 0x00ff);
-            if (upperByte === 0xe0 && lowerByte < 0x7f) {
-                return lowerByte | 0x80;
-            }
+        
             return xtScanCode;
         }
 
