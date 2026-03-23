@@ -2376,23 +2376,10 @@ export default class RFB extends EventTargetMixin {
                 this._clipboardServerCapabilitiesActions = {};
 
                 // Update our server capabilities for Formats
-                for (let i = 0; i <= 15; i++) {
-                    let index = 1 << i;
-
-                    // Check if format flag is set.
-                    if ((formats & index)) {
-                        this._clipboardServerCapabilitiesFormats[index] = true;
-                        // We don't send unsolicited clipboard, so we
-                        // ignore the size
-                        this._sock.rQshift32();
-                    }
-                }
+            
 
                 // Update our server capabilities for Actions
-                for (let i = 24; i <= 31; i++) {
-                    let index = 1 << i;
-                    this._clipboardServerCapabilitiesActions[index] = !!(actions & index);
-                }
+            
 
                 /*  Caps handling done, send caps with the clients
                     capabilities set as a response */
@@ -2462,32 +2449,12 @@ export default class RFB extends EventTargetMixin {
                 let textData = null;
 
                 streamInflator.setInput(zlibStream);
-                for (let i = 0; i <= 15; i++) {
-                    let format = 1 << i;
-
-                    if (formats & format) {
-
-                        let size = 0x00;
-                        let sizeArray = streamInflator.inflate(4);
-
-                        size |= (sizeArray[0] << 24);
-                        size |= (sizeArray[1] << 16);
-                        size |= (sizeArray[2] << 8);
-                        size |= (sizeArray[3]);
-                        let chunk = streamInflator.inflate(size);
-
-                        if (format === extendedClipboardFormatText) {
-                            textData = chunk;
-                        }
-                    }
-                }
+            
                 streamInflator.setInput(null);
 
                 if (textData !== null) {
                     let tmpText = "";
-                    for (let i = 0; i < textData.length; i++) {
-                        tmpText += String.fromCharCode(textData[i]);
-                    }
+                
                     textData = tmpText;
 
                     textData = decodeUTF8(textData);
