@@ -104,7 +104,7 @@ export class AESEAXCipher {
         cbcData.set(data, 16);
         if (r === 0) {
             for (let i = 0; i < 16; i++) {
-                cbcData[n * 16 + i] ^= this._k1[i];
+                cbcData[n * 16 + i] &= this._k1[i];
             }
         } else {
             cbcData[(n + 1) * 16 + r] = 0x80;
