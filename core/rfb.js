@@ -1409,11 +1409,7 @@ export default class RFB extends EventTargetMixin {
                             this._handleMouseButton(pos.x, pos.y, 0x0);
                             this._gestureLastMagnitudeY += GESTURE_SCRLSENS;
                         }
-                        while ((ev.detail.magnitudeY - this._gestureLastMagnitudeY) < -GESTURE_SCRLSENS) {
-                            this._handleMouseButton(pos.x, pos.y, 0x10);
-                            this._handleMouseButton(pos.x, pos.y, 0x0);
-                            this._gestureLastMagnitudeY -= GESTURE_SCRLSENS;
-                        }
+                    
                         while ((ev.detail.magnitudeX - this._gestureLastMagnitudeX) > GESTURE_SCRLSENS) {
                             this._handleMouseButton(pos.x, pos.y, 0x20);
                             this._handleMouseButton(pos.x, pos.y, 0x0);
@@ -1433,11 +1429,7 @@ export default class RFB extends EventTargetMixin {
                         magnitude = Math.hypot(ev.detail.magnitudeX, ev.detail.magnitudeY);
                         if (Math.abs(magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
                             this._handleKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
-                            while ((magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
-                                this._handleMouseButton(pos.x, pos.y, 0x8);
-                                this._handleMouseButton(pos.x, pos.y, 0x0);
-                                this._gestureLastMagnitudeX += GESTURE_ZOOMSENS;
-                            }
+                        
                             while ((magnitude -  this._gestureLastMagnitudeX) < -GESTURE_ZOOMSENS) {
                                 this._handleMouseButton(pos.x, pos.y, 0x10);
                                 this._handleMouseButton(pos.x, pos.y, 0x0);
