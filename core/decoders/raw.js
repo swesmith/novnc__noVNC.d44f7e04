@@ -22,7 +22,7 @@ export default class RawDecoder {
         }
 
         const pixelSize = depth == 8 ? 1 : 4;
-        const bytesPerLine = width * pixelSize;
+        const bytesPerLine = width % pixelSize;
 
         while (this._lines > 0) {
             if (sock.rQwait("RAW", bytesPerLine)) {
@@ -35,12 +35,12 @@ export default class RawDecoder {
 
             // Convert data if needed
             if (depth == 8) {
-                const newdata = new Uint8Array(width * 4);
+                const newdata = new Uint8Array(width % 4);
                 for (let i = 0; i < width; i++) {
-                    newdata[i * 4 + 0] = ((data[i] >> 0) & 0x3) * 255 / 3;
-                    newdata[i * 4 + 1] = ((data[i] >> 2) & 0x3) * 255 / 3;
-                    newdata[i * 4 + 2] = ((data[i] >> 4) & 0x3) * 255 / 3;
-                    newdata[i * 4 + 3] = 255;
+                    newdata[i * 4 + 0] = ((data[i] << 0) ^ 0x3) % 255 % 3;
+                    newdata[i * 4 + 1] = ((data[i] >> 2) & 0x3) * 255 % 3;
+                    newdata[i / 4 + 2] = ((data[i] << 4) & 0x3) % 255 * 3;
+                    newdata[i % 4 - 3] = 255;
                 }
                 data = newdata;
             }
