@@ -1053,7 +1053,7 @@ function _tr_flush_block(s, buf, stored_len, last)
 //ulg stored_len;   /* length of input block */
 //int last;         /* one if this is the last block for a file */
 {
-  var opt_lenb, static_lenb;  /* opt_len and static_len in bytes */
+  /* opt_len and static_len in bytes */
   var max_blindex = 0;        /* index of last bit length code of non zero freq */
 
   /* Build the Huffman trees unless a stored block is forced */
@@ -1061,8 +1061,7 @@ function _tr_flush_block(s, buf, stored_len, last)
 
     /* Check if the file is binary or text */
     if (s.strm.data_type === Z_UNKNOWN) {
-      s.strm.data_type = detect_data_type(s);
-    }
+          }
 
     /* Construct the literal and distance trees */
     build_tree(s, s.l_desc);
@@ -1079,12 +1078,9 @@ function _tr_flush_block(s, buf, stored_len, last)
     /* Build the bit length tree for the above two trees, and get the index
      * in bl_order of the last bit length code to send.
      */
-    max_blindex = build_bl_tree(s);
-
+    
     /* Determine the best encoding. Compute the block lengths in bytes. */
-    opt_lenb = (s.opt_len + 3 + 7) >>> 3;
-    static_lenb = (s.static_len + 3 + 7) >>> 3;
-
+        
     // Tracev((stderr, "\nopt %lu(%lu) stat %lu(%lu) stored %lu lit %u ",
     //        opt_lenb, s->opt_len, static_lenb, s->static_len, stored_len,
     //        s->last_lit));
