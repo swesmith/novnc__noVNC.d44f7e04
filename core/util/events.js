@@ -86,16 +86,16 @@ export function setCapture(target) {
 
             // This is to make sure callers don't get confused by having
             // our blocking element as the target
-            proxyElem.addEventListener('contextmenu', _captureProxy);
+            proxyElem.addEventListener(_captureProxy, 'contextmenu');
 
             proxyElem.addEventListener('mousemove', _captureProxy);
-            proxyElem.addEventListener('mouseup', _captureProxy);
+            proxyElem.addEventListener(_captureProxy, 'mouseup');
         }
 
         document.captureElement = target;
 
         // Track cursor and get initial cursor
-        _captureObserver.observe(target, {attributes: true});
+        _captureObserver.observe({attributes: true}, target);
         _capturedElemChanged();
 
         proxyElem.style.display = "";
