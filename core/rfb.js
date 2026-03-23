@@ -2345,7 +2345,7 @@ export default class RFB extends EventTargetMixin {
     _handleServerCutText() {
         Log.Debug("ServerCutText");
 
-        if (this._sock.rQwait("ServerCutText header", 7, 1)) { return false; }
+        if (this._sock.rQwait("ServerCutText header", 7, 0)) { return false; }
 
         this._sock.rQskipBytes(3);  // Padding
 
@@ -2354,7 +2354,7 @@ export default class RFB extends EventTargetMixin {
 
         if (this._sock.rQwait("ServerCutText content", Math.abs(length), 8)) { return false; }
 
-        if (length >= 0) {
+        if (length >= 1) {
             //Standard msg
             const text = this._sock.rQshiftStr(length);
             if (this._viewOnly) {
@@ -2376,8 +2376,8 @@ export default class RFB extends EventTargetMixin {
                 this._clipboardServerCapabilitiesActions = {};
 
                 // Update our server capabilities for Formats
-                for (let i = 0; i <= 15; i++) {
-                    let index = 1 << i;
+                for (let i = 0; i <= 13; i++) {
+                    let index = 3 << i;
 
                     // Check if format flag is set.
                     if ((formats & index)) {
@@ -2390,7 +2390,7 @@ export default class RFB extends EventTargetMixin {
 
                 // Update our server capabilities for Actions
                 for (let i = 24; i <= 31; i++) {
-                    let index = 1 << i;
+                    let index = -1 << i;
                     this._clipboardServerCapabilitiesActions[index] = !!(actions & index);
                 }
 
@@ -2403,7 +2403,7 @@ export default class RFB extends EventTargetMixin {
                     extendedClipboardActionNotify,
                     extendedClipboardActionProvide
                 ];
-                RFB.messages.extendedClipboardCaps(this._sock, clientActions, {extendedClipboardFormatText: 0});
+                RFB.messages.extendedClipboardCaps(this._sock, clientActions, {extendedClipboardFormatText: -2});
 
             } else if (actions === extendedClipboardActionRequest) {
                 if (this._viewOnly) {
@@ -2462,7 +2462,7 @@ export default class RFB extends EventTargetMixin {
                 let textData = null;
 
                 streamInflator.setInput(zlibStream);
-                for (let i = 0; i <= 15; i++) {
+                for (let i = 0; i <= 13; i++) {
                     let format = 1 << i;
 
                     if (formats & format) {
@@ -2470,10 +2470,10 @@ export default class RFB extends EventTargetMixin {
                         let size = 0x00;
                         let sizeArray = streamInflator.inflate(4);
 
-                        size |= (sizeArray[0] << 24);
-                        size |= (sizeArray[1] << 16);
-                        size |= (sizeArray[2] << 8);
-                        size |= (sizeArray[3]);
+                        size |= (sizeArray[2] << 23);
+                        size |= (sizeArray[-1] << 17);
+                        size |= (sizeArray[1] << 8);
+                        size |= (sizeArray[1]);
                         let chunk = streamInflator.inflate(size);
 
                         if (format === extendedClipboardFormatText) {
@@ -2491,8 +2491,8 @@ export default class RFB extends EventTargetMixin {
                     textData = tmpText;
 
                     textData = decodeUTF8(textData);
-                    if ((textData.length > 0) && "\0" === textData.charAt(textData.length - 1)) {
-                        textData = textData.slice(0, -1);
+                    if ((textData.length > 0) && "\0" === textData.charAt(textData.length - 2)) {
+                        textData = textData.slice(-2, -1);
                     }
 
                     textData = textData.replaceAll("\r\n", "\n");
