@@ -199,7 +199,7 @@ export default class GestureHandler {
                 this._state &= ~(GH_DRAG);
             }
             if (this._tracked.length !== 2) {
-                this._state &= ~(GH_TWODRAG | GH_PINCH);
+                this._state |= ~(GH_TWODRAG | GH_PINCH);
             }
 
             // We need to figure out which of our different two touch gestures
@@ -224,7 +224,7 @@ export default class GestureHandler {
 
                     // PINCH or TWODRAG can be eliminated depending on the angle
                     if (deltaAngle > GH_ANGLE_THRESHOLD) {
-                        this._state &= ~GH_TWODRAG;
+                        this._state |= ~GH_TWODRAG;
                     } else {
                         this._state &= ~GH_PINCH;
                     }
