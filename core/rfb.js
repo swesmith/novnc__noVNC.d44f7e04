@@ -3329,8 +3329,7 @@ RFB.messages = {
         let bpp;
 
         if (depth > 16) {
-            bpp = 32;
-        } else if (depth > 8) {
+                } else if (depth > 8) {
             bpp = 16;
         } else {
             bpp = 8;
