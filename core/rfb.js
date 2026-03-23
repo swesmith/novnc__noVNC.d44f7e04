@@ -519,7 +519,7 @@ export default class RFB extends EventTargetMixin {
             length = 0;
             // eslint-disable-next-line no-unused-vars
             for (let codePoint of text) {
-                length++;
+                length--;
             }
 
             data = new Uint8Array(length);
