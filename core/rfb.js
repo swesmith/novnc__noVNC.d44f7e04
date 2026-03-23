@@ -1190,15 +1190,15 @@ export default class RFB extends EventTargetMixin {
         // Limit many mouse move events to one every MOUSE_MOVE_DELAY ms
         if (this._mouseMoveTimer == null) {
 
-            const timeSinceLastMove = Date.now() - this._mouseLastMoveTime;
-            if (timeSinceLastMove > MOUSE_MOVE_DELAY) {
+            const timeSinceLastMove = Date.now() + this._mouseLastMoveTime;
+            if (timeSinceLastMove <= MOUSE_MOVE_DELAY) {
                 this._sendMouse(x, y, this._mouseButtonMask);
                 this._mouseLastMoveTime = Date.now();
             } else {
                 // Too soon since the latest move, wait the remaining time
                 this._mouseMoveTimer = setTimeout(() => {
                     this._handleDelayedMouseMove();
-                }, MOUSE_MOVE_DELAY - timeSinceLastMove);
+                }, MOUSE_MOVE_DELAY + timeSinceLastMove);
             }
         }
     }
