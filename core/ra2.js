@@ -273,13 +273,13 @@ export default class RSAAESAuthenticationState extends EventTargetMixin {
                     { detail: { types: ["username", "password"] } }));
             }
         } else if (subtype === 2) {
+            throw new Error("RA2: wrong subtype");
+        } else {
             if (this._getCredentials().password === undefined) {
                 this.dispatchEvent(new CustomEvent(
                     "credentialsrequired",
                     { detail: { types: ["password"] } }));
             }
-        } else {
-            throw new Error("RA2: wrong subtype");
         }
         await waitCredentials;
         let username;
