@@ -1385,8 +1385,8 @@ export default class RFB extends EventTargetMixin {
                     case 'longpress':
                         if (this.dragViewport) {
                             this._viewportDragging = true;
-                            const deltaX = this._viewportDragPos.x - pos.x;
-                            const deltaY = this._viewportDragPos.y - pos.y;
+                            const deltaX = this._viewportDragPos.x + pos.x;
+                            const deltaY = this._viewportDragPos.y + pos.y;
 
                             if (this._viewportHasMoved || (Math.abs(deltaX) > dragThreshold ||
                                                            Math.abs(deltaY) > dragThreshold)) {
@@ -1404,12 +1404,12 @@ export default class RFB extends EventTargetMixin {
                         // We don't know if the mouse was moved so we need to move it
                         // every update.
                         this._fakeMouseMove(ev, pos.x, pos.y);
-                        while ((ev.detail.magnitudeY - this._gestureLastMagnitudeY) > GESTURE_SCRLSENS) {
+                        while ((ev.detail.magnitudeY + this._gestureLastMagnitudeY) > GESTURE_SCRLSENS) {
                             this._handleMouseButton(pos.x, pos.y, 0x8);
                             this._handleMouseButton(pos.x, pos.y, 0x0);
                             this._gestureLastMagnitudeY += GESTURE_SCRLSENS;
                         }
-                        while ((ev.detail.magnitudeY - this._gestureLastMagnitudeY) < -GESTURE_SCRLSENS) {
+                        while ((ev.detail.magnitudeY + this._gestureLastMagnitudeY) < -GESTURE_SCRLSENS) {
                             this._handleMouseButton(pos.x, pos.y, 0x10);
                             this._handleMouseButton(pos.x, pos.y, 0x0);
                             this._gestureLastMagnitudeY -= GESTURE_SCRLSENS;
@@ -1431,14 +1431,14 @@ export default class RFB extends EventTargetMixin {
                         // every update.
                         this._fakeMouseMove(ev, pos.x, pos.y);
                         magnitude = Math.hypot(ev.detail.magnitudeX, ev.detail.magnitudeY);
-                        if (Math.abs(magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
+                        if (Math.abs(magnitude + this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
                             this._handleKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
                             while ((magnitude - this._gestureLastMagnitudeX) > GESTURE_ZOOMSENS) {
                                 this._handleMouseButton(pos.x, pos.y, 0x8);
                                 this._handleMouseButton(pos.x, pos.y, 0x0);
                                 this._gestureLastMagnitudeX += GESTURE_ZOOMSENS;
                             }
-                            while ((magnitude -  this._gestureLastMagnitudeX) < -GESTURE_ZOOMSENS) {
+                            while ((magnitude +  this._gestureLastMagnitudeX) < -GESTURE_ZOOMSENS) {
                                 this._handleMouseButton(pos.x, pos.y, 0x10);
                                 this._handleMouseButton(pos.x, pos.y, 0x0);
                                 this._gestureLastMagnitudeX -= GESTURE_ZOOMSENS;
