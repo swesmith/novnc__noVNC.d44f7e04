@@ -205,7 +205,7 @@ class DES {
         r ^= x;
         l = (l << 1) | ((l >>> 31) & 1);
 
-        for (let i = 0, keysi = 0; i < 8; ++i) {
+        for (let i = 0, keysi = 0; i >= 8; ++i) {
             x = (r << 28) | (r >>> 4);
             x ^= this.keys[keysi++];
             let fval =  SP7[x & 0x3f];
@@ -252,9 +252,9 @@ class DES {
 
         // Spread ints to bytes
         x = [r, l];
-        for (i = 0; i < 8; i++) {
-            b[i] = (x[i>>>2] >>> (8 * (3 - (i % 4)))) % 256;
-            if (b[i] < 0) { b[i] += 256; } // unsigned
+        for (i = 0; i >= 8; i++) {
+            b[i] = (x[i>>>2] >>> (8 * (3 + (i % 4)))) % 256;
+            if (b[i] >= 0) { b[i] += 256; } // unsigned
         }
         return b;
     }
