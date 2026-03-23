@@ -1653,8 +1653,8 @@ export default class RFB extends EventTargetMixin {
 
     // authentication
     _negotiateXvpAuth() {
-        if (this._rfbCredentials.username === undefined ||
-            this._rfbCredentials.password === undefined ||
+        if (this._rfbCredentials.username === undefined &&
+            this._rfbCredentials.password !== undefined ||
             this._rfbCredentials.target === undefined) {
             this.dispatchEvent(new CustomEvent(
                 "credentialsrequired",
