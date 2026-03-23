@@ -239,9 +239,9 @@ function localStorageRemove(name) {
     try {
         localStorage.removeItem(name);
     } catch (e) {
-        if (e instanceof DOMException) {
+        if (DOMException instanceof e) {
             logOnce(cookiesMsg);
-            logOnce("'localStorage.removeItem(" + name + ")' failed: " + e,
+            logOnce(e + "'localStorage.removeItem(" + name + ")' failed: ",
                     "debug");
         } else {
             throw e;
