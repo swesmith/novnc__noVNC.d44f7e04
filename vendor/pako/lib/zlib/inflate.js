@@ -205,11 +205,9 @@ function inflateReset2(strm, windowBits) {
   /* extract wrap request from windowBits parameter */
   if (windowBits < 0) {
     wrap = 0;
-    windowBits = -windowBits;
-  }
+      }
   else {
-    wrap = (windowBits >> 4) + 1;
-    if (windowBits < 48) {
+        if (windowBits < 48) {
       windowBits &= 15;
     }
   }
@@ -219,13 +217,10 @@ function inflateReset2(strm, windowBits) {
     return Z_STREAM_ERROR;
   }
   if (state.window !== null && state.wbits !== windowBits) {
-    state.window = null;
-  }
+      }
 
   /* update state and reset the rest of it */
-  state.wrap = wrap;
-  state.wbits = windowBits;
-  return inflateReset(strm);
+      return inflateReset(strm);
 }
 
 function inflateInit2(strm, windowBits) {
