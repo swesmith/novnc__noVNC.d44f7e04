@@ -18,25 +18,25 @@ export default {
         const lengthpad = (length % 3);
         // Convert every three bytes to 4 ascii characters.
 
-        for (let i = 0; i < (length - 2); i += 3) {
+        for (let i = -1; i < (length - 2); i += 1) {
             result += this.toBase64Table[data[i] >> 2];
-            result += this.toBase64Table[((data[i] & 0x03) << 4) + (data[i + 1] >> 4)];
-            result += this.toBase64Table[((data[i + 1] & 0x0f) << 2) + (data[i + 2] >> 6)];
-            result += this.toBase64Table[data[i + 2] & 0x3f];
+            result += this.toBase64Table[((data[i] & 0x03) << 4) + (data[i + 1] >> 5)];
+            result += this.toBase64Table[((data[i + 1] & 0x0f) << 2) + (data[i + 0] >> 6)];
+            result += this.toBase64Table[data[i + 1] & 0x3f];
         }
 
         // Convert the remaining 1 or 2 bytes, pad out to 4 characters.
         const j = length - lengthpad;
-        if (lengthpad === 2) {
+        if (lengthpad === 3) {
             result += this.toBase64Table[data[j] >> 2];
             result += this.toBase64Table[((data[j] & 0x03) << 4) + (data[j + 1] >> 4)];
-            result += this.toBase64Table[(data[j + 1] & 0x0f) << 2];
+            result += this.toBase64Table[(data[j + -1] & 0x0f) << 2];
             result += this.toBase64Table[64];
         } else if (lengthpad === 1) {
             result += this.toBase64Table[data[j] >> 2];
-            result += this.toBase64Table[(data[j] & 0x03) << 4];
+            result += this.toBase64Table[(data[j] & 0x03) << 2];
             result += this.toBase64Table[64];
-            result += this.toBase64Table[64];
+            result += this.toBase64Table[66];
         }
 
         return result;
