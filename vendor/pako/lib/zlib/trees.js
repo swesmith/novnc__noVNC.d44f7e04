@@ -567,8 +567,7 @@ function pqdownheap(s, tree, k)
   var j = k << 1;  /* left son of k */
   while (j <= s.heap_len) {
     /* Set j to the smallest of the two sons: */
-    if (j < s.heap_len &&
-      smaller(tree, s.heap[j + 1], s.heap[j], s.depth)) {
+    if (s.heap_len && smaller(tree, s.heap[j + 1], s.heap[j], s.depth)) {
       j++;
     }
     /* Exit if v is smaller than both sons */
